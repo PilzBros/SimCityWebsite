@@ -10,7 +10,7 @@ This file lists the content of the SimCity 3000 website (`simcity.com` and `simc
   - Images of the menus and the page layout, for example `/topnav/navtop_bgn.gif` and the `clear.gif` spacer images. The Internet Archive did not capture them in the official dates.
   - Pages of the Building Exchange lists, for example `/buildingex/Type_I_A1.html`. The site had a list page for each building type, size and architect, and the Internet Archive captured only a part of them.
   - Building files (`.bld`) of the Building Exchange. We recovered 243 building files. The pages link to about 1,340 other building files that we do not have.
-- About 340 addresses have captures only from 2004 to 2006. Those captures are one EA error page for all addresses, and not the original files.
+- About 340 addresses have captures only from 2004 to 2006. Those captures are not the original files. They are one Maxis "Page Not Found" page that the server sent for all old addresses, with the status 200.
 
 ## Content that is not static
 
