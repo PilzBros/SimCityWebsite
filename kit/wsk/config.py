@@ -30,6 +30,7 @@ DEFAULTS = {
         "case_insensitive": False,
         "ignore_query": [],
         "host_prefix": {},
+        "host_origin": {},
         "origin": "",
     },
     "official": {"start": "19900101", "end": "20991231"},
@@ -62,6 +63,7 @@ DEFAULTS = {
         "label": "",
         "era": "",
         "text": "",
+        "sections": [],
     },
     "seo": {
         "site_name": "",

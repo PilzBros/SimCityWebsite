@@ -57,6 +57,8 @@ SiteRepo/
 
 All downloads go through the lanes: the direct lane and the NordVPN SOCKS exits. Each lane waits about 3 seconds between requests and has its own backoff. The tools test each lane before they start.
 
+You can run downloads for many sites at the same time. All downloads use the same lanes, thus each lane has a gate file in `<raw store>/_lanes/`. The gate keeps the requests in one lane a minimum of 3 seconds apart for all downloads together. When the Internet Archive refuses a request in a lane, all downloads wait for that lane. All downloads must use the same raw store folder for the gate to work. More downloads at the same time do not make the total faster; they divide the same rate.
+
 1. Set the raw store folder and the NordVPN service credentials:
 
    ```bash
@@ -227,6 +229,29 @@ Settings for old servers, in `[site]` and `[versions]`:
 - `index_to_dir = "always"`: `dir/default.asp`, `dir/index.html` and the like are the page `dir/`, also when `dir/` has no capture. The other addresses get redirect pages.
 - `[download] scope` and `exclude` also set which pages belong to the site. On a shared host, put only the folder of the site in `scope`.
 
+### More than one original site on one host
+
+One of our sites can have more than one original site. The first host in `original_hosts` goes at the root. Each other host goes in a folder:
+
+```toml
+[site]
+original_hosts = ["legend.example.com"]
+host_prefix = { "dev.example.com" = "/dev", "korea.example.co.kr" = "/korea" }
+host_origin = { "korea.example.co.kr" = "http://korea.example.co.kr" }   # default: http://www.<host>
+
+[[banner.sections]]
+prefix = "/korea/"
+host = "korea.example.co.kr"
+era = "2002 to 2004"
+wayback = "https://web.archive.org/web/2003/http://korea.example.co.kr/"
+```
+
+- A page of `korea.example.co.kr/img/a.htm` is at `/korea/img/a.htm`.
+- The build resolves the links of a page on its own original host. Thus `/img/a.gif` on a page in `/korea/` goes to `/korea/img/a.gif`.
+- The SEO original address and the links to the Wayback Machine use the original host of the page.
+- `[[banner.sections]]` gives the pages in a folder their own original host, era and Wayback link in the archive notice.
+- In `linkmap.toml`, `to_prefix` sends the links of another site to the folder, for example `to_prefix = "/korea"`.
+
 ## Missing content
 
 ### Images that were not archived
@@ -279,6 +304,7 @@ Old download pages often link to files on a different host, for example `downloa
 
 - Only entries with `live = true` are used. Set `live = true` only after the site is deployed and answers correctly.
 - A link goes to the same path on our host. When we do not have that page, the link goes to the home page of our host.
+- `to_prefix` puts the path in a folder of our host, for an original site that is in a folder (see [More than one original site on one host](#more-than-one-original-site-on-one-host)).
 - To tell the kit which pages another site has, put its path list in `linkmap.d/<host>.paths`. Make the list with `bash kit/wsk.sh crosslinks <site> --export-paths`.
 
 ## Settings
