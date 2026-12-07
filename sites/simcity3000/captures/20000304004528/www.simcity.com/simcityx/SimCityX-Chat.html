@@ -1,0 +1,622 @@
+<!--
+SimCity Classic
+Copyright 1998, Electronic Arts, Inc.
+
+SimCity Designed by Will Wright
+Web Version Designed and Programmed by Michael Perry
+Art and Layout by Bonnie Boruki
+-->
+
+<html>
+
+<head>
+
+<title>SimCity Classic Chat</title>
+
+<LINK REL=StyleSheet HREF="SimCityX.css" TYPE="text/css">
+
+<SCRIPT LANGUAGE="JavaScript" FOR="SimCityX" EVENT="UpdateCityInfo()">
+
+	theDate.innerText = SimCityX.GetCityDate();
+	funds.innerText = SimCityX.GetFunds();
+	population.innerText = SimCityX.GetCityPopulation();
+        
+
+</SCRIPT>
+
+<SCRIPT LANGUAGE="JavaScript" FOR="SimCityX" EVENT="AutoGoto()">
+
+	AutoGotoReturn.style.visibility = "visible";
+
+</script>
+
+<SCRIPT LANGUAGE="JavaScript">
+
+var     SellInterval = 0;
+
+function setTool(toolSelected)
+{
+
+	SimCityX.toolSelected = toolSelected;
+
+}
+
+function setSimSpeed(speed)
+{
+        SimCityX.SimSpeed = speed;
+
+	if (speed == 0)
+	{
+                simMessage.innerText = "*** PAUSED ***";
+                clearInterval(SellInterval);
+                SellInterval = 0;
+	}
+        else
+        {
+                simMessage.innerText = " ";
+                if (SellInterval == 0)
+		        SellInterval = setInterval("updatePromo()", 8000);
+        }
+
+}
+
+function newCity()
+{
+        var newCity;
+        var oldSpeed;
+        newCity = window.confirm("Are you sure you want to start a new city?");
+        if (newCity)
+        {
+		oldSpeed = SimCityX.SimSpeed;
+	        SimCityX.StartNewCity();
+	        SimCityX.CityName = parent.LoginInfo.document.LoginInfo.UserName.value;
+		setSimSpeed(oldSpeed);
+        }
+
+}
+
+function loadCity()
+{
+
+	SimCityX.LoadSavedCity();
+	setSimSpeed(SimCityX.SimSpeed);
+
+}
+function saveCityAs()
+{
+        if (SimCityX.CityName == "")
+	        SimCityX.CityName = parent.LoginInfo.document.LoginInfo.UserName.value;
+
+	SimCityX.SaveCityAs();
+	setSimSpeed(SimCityX.SimSpeed);
+
+}
+
+function scrollX(x)
+{
+        SimCityX.ScrollEditX(x);
+}
+
+function scrollY(y)
+{
+        SimCityX.ScrollEditY(y);
+}
+
+
+function autoGotoReturn()
+{
+
+	SimCityX.ReturnFromAutoGoto();
+	AutoGotoReturn.style.visibility = "hidden";
+
+}
+
+function CheckValidLocation()
+{
+
+        if (parent.LoginInfo.document.LoginInfo.BrowserType.value == "Unknown")
+        {
+                window.location = "DetectBrowser.html";
+        }
+
+	SimCityX.SetValidLocation(document.CheckValidLoc.ValidateLocation());
+	//LoginUser();
+        ResizeEverything();
+        //setInterval("updatePromo()", 8000);
+
+}
+
+function ResizeEverything()
+{
+        scwidth = 0;
+        scheight = 0;
+        leftside = 0;
+        toolheight = 0;
+        toolwidth = 0;
+
+
+        scwidth = document.body.clientWidth;
+        scheight = document.body.clientHeight;
+
+        HeaderBar.style.width = scwidth + document.body.clientLeft;
+
+        BetaText.style.left = 144;
+        BetaText.style.width = scwidth + document.body.clientLeft - 144 - 10;
+        BetaText.style.visibility = "visible";
+
+        LoadingText.style.visibility = "hidden";
+
+        NewBox.style.left = 10;
+        NewBox.style.top = 50;
+        NewBox.style.width = 64;
+        NewBox.style.height = 22;
+        NewBox.style.visibility ="visible";
+
+        SaveBox.style.left = 10;
+        SaveBox.style.top = 50 + 22 + 4;
+        SaveBox.style.width = 64;
+        SaveBox.style.height = 22;
+        SaveBox.style.visibility ="visible";
+
+        LoadBox.style.left = 10;
+        LoadBox.style.top = 50 + 22 + 22 + 4 + 4;
+        LoadBox.style.width = 64;
+        LoadBox.style.height = 22;
+        LoadBox.style.visibility ="visible";
+
+        DateBox.style.left = 10;
+        DateBox.style.top = 132;
+        DateBox.style.width = 144;
+        DateBox.style.height = 16;
+        DateBox.style.visibility ="visible";
+
+        FundsBox.style.left = 10;
+        FundsBox.style.top = 132 + 16 + 2;
+        FundsBox.style.width = 144;
+        FundsBox.style.height = 16;
+        FundsBox.style.visibility ="visible";
+
+        PopBox.style.left = 10;
+        PopBox.style.top = 132 + 16 + 16 + 2 + 2;
+        PopBox.style.width = 144;
+        PopBox.style.height = 16;
+        PopBox.style.visibility ="visible";
+
+        BudgetBox.style.left = 10 + 64;
+        BudgetBox.style.top = 50;
+        BudgetBox.style.width = 64;
+        BudgetBox.style.height = 22;
+        BudgetBox.style.visibility ="visible";
+
+        RatingBox.style.left = 10 + 64;
+        RatingBox.style.top = 50 + 22 + 4;
+        RatingBox.style.width = 64;
+        RatingBox.style.height = 22;
+        RatingBox.style.visibility ="visible";
+
+        HelpBox.style.left = 10 + 64;
+        HelpBox.style.top = 50 + 22 + 22 + 4 + 4;
+        HelpBox.style.width = 64;
+        HelpBox.style.height = 22;
+        HelpBox.style.visibility ="visible";
+
+        leftside = 144 + 10 + 10;
+        toolheight = scheight - 64;
+        //toolheight = (scheight/2);
+        //if (toolheight > 360)
+//        {
+//                toolheight = 360;
+//        }
+        toolwidth = 26;
+
+        if (toolheight < 360)
+        {
+                // hack for CSS IMG bug
+		a = document.all.item("col2");
+		if (a!=null) {
+		    if (a.length!=null) {
+		        for (i=0; i<a.length; i++) {
+		            a(i).innerHTML = "<br>";
+		        }
+		    } else
+		        a.innerHTML = "<br>";
+		}
+		a = document.all.item("col3");
+		if (a!=null) {
+		    if (a.length!=null) {
+		        for (i=0; i<a.length; i++) {
+		            a(i).innerHTML = "";
+		        }
+		    } else
+		        a.innerHTML = "";
+		}
+                toolwidth = 26 + 26 + 4;
+        }
+        if (toolheight < (360 /2) )
+        {
+                // hack for CSS IMG bug
+		a = document.all.item("col2");
+		if (a!=null) {
+		    if (a.length!=null) {
+		        for (i=0; i<a.length; i++) {
+		            a(i).innerHTML = "";
+		        }
+		    } else
+		        a.innerHTML = "";
+		}
+		a = document.all.item("col3");
+		if (a!=null) {
+		    if (a.length!=null) {
+		        for (i=0; i<a.length; i++) {
+		            a(i).innerHTML = "<br>";
+		        }
+		    } else
+		        a.innerHTML = "<br>";
+		}
+                toolwidth = 26 + 26 + 26 + 4 + 4;
+                if (toolheight < 48)
+                {
+                        toolheight = 48;
+                }
+        }
+        if (scwidth < (leftside + toolwidth))
+        {
+                scwidth = leftside + toolwidth + 40;
+        }
+
+        messageboxwidth = scwidth - leftside - (toolwidth + 10);
+        if (messageboxwidth < 20)
+        {
+                messageboxwidth = 20;
+        }
+        MessageBox.style.left = leftside + toolwidth + 2;
+        MessageBox.style.top = 27;
+        MessageBox.style.width = messageboxwidth;
+        MessageBox.style.height = 18;
+        MessageBox.style.visibility = "visible";
+
+        CityTools.style.left = leftside;
+        CityTools.style.top = 27;
+        CityTools.style.width = toolwidth;
+        CityTools.style.height = toolheight;
+        CityTools.style.visibility = "visible";
+
+        CityBox.style.left = leftside + toolwidth + 2;
+        CityBox.style.top = 44;
+        CityBox.style.width = scwidth - leftside - (toolwidth + 10);
+        CityBox.style.height = toolheight - 20 - 20 + 31;
+        CityBox.style.visibility = "visible";
+
+        AutoGotoReturnBox.style.left = leftside + toolwidth + 2;
+        AutoGotoReturnBox.style.top = 47 + toolheight - 20 - 21 + 28;
+        AutoGotoReturnBox.style.width = ((scwidth - leftside - (toolwidth + 10)) / 2) + 2;
+        AutoGotoReturnBox.style.height = 20;
+        AutoGotoReturnBox.style.visibility = "visible";
+
+        SimSpeedBox.style.left = leftside + toolwidth + 2 + ((scwidth - leftside - (toolwidth + 10)) / 2) + 1;
+        SimSpeedBox.style.top = 47 + toolheight - 20 - 21 + 28;
+        SimSpeedBox.style.width = (scwidth - leftside - (toolwidth + 10)) / 2;
+        SimSpeedBox.style.height = 20;
+        SimSpeedBox.style.visibility = "visible";
+
+        AdBox.style.left = 10;
+        adtmp = 47 + toolheight - 37 - 21 + 28;
+        if (adtmp < 186)
+        {
+                adtmp = 186;
+        }
+        AdBox.style.top = adtmp;
+       	AdBox.style.width = 144;
+        AdBox.style.height = 37;
+        AdBox.style.visibility ="visible";
+
+
+}
+
+
+
+
+
+
+window.onresize = ResizeEverything;
+
+// load all of the button images
+numImages = 24;  //add a fake image to force the 0-based array to match the gif name
+scImages = new Array((numImages*2))
+for(i = 0; i < numImages; i++)
+{
+	scImages[i] = new Image();
+	scImages[i+numImages] = new Image();
+	scImages[i].src = "scgfx/a"+i+".gif";
+	scImages[i+numImages].src = "scgfx/l"+i+".gif";
+}
+
+function on_image(loc, img)
+{
+	img+=numImages;
+	document.images[loc].src=scImages[img].src;
+}
+
+function off_image(loc, img)
+{
+	document.images[loc].src=scImages[img].src;
+}
+
+var helpwindow;
+var budgetwindow;
+var ratingswindow;
+
+function popwin(URL, Name, Props, thisWin)
+{
+	var newwin = open(URL, Name, Props);
+        if (newwin.opener == null)
+        	newwin.opener = window;
+        newwin.opener.name = thisWin;
+        return newwin;
+}
+
+function popHelp()
+{
+
+	helpwindow = window.open("help/index.html", "Help", "width=450,height=400,resizable=1,scrollbars=1,status=0,toolbar=0");
+
+}
+function popSc3k()
+{
+
+	window.open("http://www.simcity.com/3000/3000cont.html", "SimCity", "width=700,height=500,resizable=1,scrollbars=1,status=1,toolbar=1");
+
+}
+function popBudget()
+{
+
+	budgetwindow = popwin("SimCityX-Budget.html", "Budget", "width=400,height=300,resizable=1,scrollbars=0,status=0,toolbar=0", "CityWindow");
+
+}
+
+function popRatings()
+{
+
+        ratingswindow = popwin("SimCityX-Ratings.html", "Ratings", "width=400,height=400,resizable=1,scrollbars=0,status=0,toolbar=0", "CityWindow");
+
+}
+
+numpromos = 11;
+promotext = new Array(numpromos);
+promotext[0] = "Experience the future of SimCity with SimCity 3000...";
+promotext[1] = "Click on the icon below for more info...";
+promotext[2] = "You're playing your daddy's SimCity...";
+promotext[3] = "Build your own future with SimCity 3000. Click below.";
+promotext[4] = "You're experiencing the historic SimCity...";
+promotext[5] = "... now, experience the future of SimCity";
+promotext[6] = "... click on the icon below to tour SimCity 3000";
+promotext[7] = "More power than ever before to build your city your way...";
+promotext[8] = "Click on the icon below to tour SimCity 3000...";
+promotext[9] = "SimCity then...";
+promotext[10] = "SimCity now... click below to tour SimCity 3000.";
+
+currentpromo = 0;
+var lastsimmessage;
+
+function updatePromo()
+{
+
+        simMessage.innerText = promotext[currentpromo];
+        currentpromo = currentpromo + 1;
+        if (currentpromo >= numpromos)
+                currentpromo = 0;
+}
+
+zoomlevel = 1;
+
+function zoomOut()
+{
+
+        if (zoomlevel < 3)
+        {
+                zoomlevel++;
+                SimCityX.ZoomLevel = zoomlevel;
+        }
+
+}
+
+function zoomIn()
+{
+
+        if (zoomlevel > 1)
+        {
+                zoomlevel--;
+                SimCityX.ZoomLevel = zoomlevel;
+        }
+
+
+}
+
+</script>
+
+</head>
+
+<!--
+
+BULLDOZER 0
+ROAD      1
+LTRAIL    2   /* Light Rail */
+UTIL      3
+GREEN     4
+RES       5
+COM       6
+INDST     7
+FIRED     8
+POLICED   9
+
+POWER    10
+STADIUM  11
+APORT    12
+OPORT    13
+NukePower	14
+
+-->
+
+<BODY onload="CheckValidLocation()">
+
+<applet
+name=CheckValidLoc
+code=CheckLocation.class
+width = 1
+height = 1>
+</applet>
+
+<div id=HeaderBar class=ColorBox style="position:absolute; top:0; left:0;  height:22; width=120%">
+</div>
+
+<div id=HeaderGraphic style="position:absolute; top:0; left:10">
+<img src=scgfx/classiclogo2.gif>
+</div>
+<div class=TitleText style="position:absolute; top:0; left:118"> </div>
+
+<div id=BetaText class=TitleText style="text-align:right; position:absolute; top:5;width:418;visibility:hidden">
+<img src=scgfx/tagline.gif>
+</div>
+
+<div id=LoadingText style="position:absolute; top:72; left:8">Starting SimCity - Hang in there...</div>
+
+<div nowrap id=DateBox class=YellowBorderBox style="position:absolute;visibility:hidden">
+<span id=theDate></span>
+</div>
+<div nowrap id=FundsBox class=YellowBorderBox style="position:absolute;visibility:hidden">
+<span id=funds></span>
+</div>
+<div nowrap id=PopBox class=YellowBorderBox style="position:absolute;visibility:hidden">
+<span id=population></span>
+</div>
+
+<div id=CityTools style="position:absolute;visibility:hidden">
+<!-- Sheesh!  Look at all these gawdawful spans I need to use because of the CSS IMG tag bug! -->
+<span style="width=28;height=24">
+<a href=javascript:setTool(0)><img width=26 height=24 id=doze src="scgfx/a1.gif" onMouseOver="on_image('doze', 1)" onMouseOut="off_image('doze', 1)" hspace=0 vspace=0 border=0 alt="Bulldoze - $1"></a>
+</span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(1)><img width=26 height=24 id=road src="scgfx/a2.gif" onMouseOver="on_image('road', 2)" onMouseOut="off_image('road', 2)" hspace=0 vspace=0 border=0 alt="Roads - $10"></a>
+</span>
+<span id=col2></span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(2)><img width=26 height=24 id=rail src="scgfx/a3.gif" onMouseOver="on_image('rail', 3)" onMouseOut="off_image('rail', 3)" hspace=0 vspace=0 border=0 alt="Rail - $20"></a>
+</span>
+<span id=col3></span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(3)><img width=26 height=24 id=power src="scgfx/a4.gif" onMouseOver="on_image('power', 4)" onMouseOut="off_image('power', 4)" hspace=0 vspace=0 border=0 alt="Power Lines - $5"></a>
+</span>
+<span id=col2></span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(10)><img width=26 height=24 id=coal src="scgfx/a5.gif" onMouseOver="on_image('coal', 5)" onMouseOut="off_image('coal', 5)" hspace=0 vspace=0 border=0 alt="Coal Power Plant - $3000"></a>
+</span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(14)><img width=26 height=24 id=nuke src="scgfx/a6.gif" onMouseOver="on_image('nuke', 6)" onMouseOut="off_image('nuke', 6)" hspace=0 vspace=0 border=0 alt="Nuclear Power Plant - $5000"></a>
+</span>
+<span id=col2></span>
+<span id=col3></span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(5)><img width=26 height=24 id=res src="scgfx/a7.gif" onMouseOver="on_image('res', 7)" onMouseOut="off_image('res', 7)" hspace=0 vspace=0 border=0 alt="Residential Zone - $100"></a>
+</span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(6)><img width=26 height=24 id=com src="scgfx/a8.gif" onMouseOver="on_image('com', 8)" onMouseOut="off_image('com', 8)" hspace=0 vspace=0 border=0 alt="Commercial Zone - $100"></a>
+</span>
+<span id=col2></span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(7)><img width=26 height=24 id=ind src="scgfx/a9.gif" onMouseOver="on_image('ind', 9)" onMouseOut="off_image('ind', 9)" hspace=0 vspace=0 border=0 alt="Industrial Zone - $100"></a>
+</span>
+<span id=col3></span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(13)><img width=26 height=24 id=sea src="scgfx/a10.gif" onMouseOver="on_image('sea', 10)" onMouseOut="off_image('sea', 10)" hspace=0 vspace=0 border=0 alt="Seaport - $5000"></a>
+</span>
+<span id=col2></span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(12)><img width=26 height=24 id=air src="scgfx/a11.gif" onMouseOver="on_image('air', 11)" onMouseOut="off_image('air', 11)" hspace=0 vspace=0 border=0 alt="Airport - $10000"></a>
+</span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(4)><img width=26 height=24 id=park src="scgfx/a12.gif" onMouseOver="on_image('park', 12)" onMouseOut="off_image('park', 12)" hspace=0 vspace=0 border=0 alt="Park - $10"></a>
+</span>
+<span id=col2></span>
+<span id=col3></span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(9)><img width=26 height=24 id=cop src="scgfx/a13.gif" onMouseOver="on_image('cop', 13)" onMouseOut="off_image('cop', 13)" hspace=0 vspace=0 border=0 alt="Police Station - $500"></a>
+</span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(8)><img width=26 height=24 id=fire src="scgfx/a14.gif" onMouseOver="on_image('fire', 14)" onMouseOut="off_image('fire', 14)" hspace=0 vspace=0 border=0 alt="Fire Station - $500"></a>
+</span>
+<span id=col2></span>
+<span style="width=28;height=24">
+<a href=javascript:setTool(11)><img width=26 height=24 id=stadium src="scgfx/a15.gif" onMouseOver="on_image('stadium', 15)" onMouseOut="off_image('stadium', 15)" hspace=0 vspace=0 border=0 alt="Stadium - $3000"></a>
+</span>
+
+</div>
+
+<div nowrap id=NewBox style="position:absolute; visibility:hidden">
+<a href=javascript:newCity()><img width=26 height=24 id=new src="scgfx/a23.gif"  onMouseOver="on_image('new', 23)" onMouseOut="off_image('new', 23)" border=0></a> New
+</div>
+<div nowrap id=SaveBox style="position:absolute; visibility:hidden">
+<a href=javascript:saveCityAs()><img width=26 height=24 id=save src="scgfx/a16.gif"  onMouseOver="on_image('save', 16)" onMouseOut="off_image('save', 16)" border=0></a> Save
+</div>
+<div nowrap id=LoadBox style="position:absolute; visibility:hidden">
+<a href=javascript:loadCity()><img width=26 height=24 id=load src="scgfx/a17.gif" onMouseOver="on_image('load', 17)" onMouseOut="off_image('load', 17)"  border=0></a> Load
+</div>
+<div nowrap id=HelpBox style="position:absolute; visibility:hidden">
+<a href=javascript:popHelp()><img width=26 height=24 id=help src="scgfx/a18.gif" onMouseOver="on_image('help', 18)" onMouseOut="off_image('help', 18)"  border=0></a> Help
+</div>
+<div nowrap id=BudgetBox style="position:absolute; visibility:hidden">
+<a href=javascript:popBudget()><img width=26 height=24 id=budget src="scgfx/a19.gif" onMouseOver="on_image('budget', 19)" onMouseOut="off_image('budget', 19)"  border=0></a> Budget
+</div>
+<div nowrap id=RatingBox style="position:absolute; visibility:hidden">
+<a href=javascript:popRatings()><img width=26 height=24 id=rating src="scgfx/a20.gif" onMouseOver="on_image('rating', 20)" onMouseOut="off_image('rating', 20)"  border=0></a> Rating
+</div>
+<div nowrap id=AdBox style="position:absolute; visibility:hidden">
+<a href=javascript:popSc3k()><img width=144 height=37 border=0 src="scgfx/tour3k.gif"></a>
+</div>
+
+
+<div nowrap id=SimSpeedBox class=BlueBorderBox
+style="position:absolute; visibility:hidden;overflow:hidden">
+<table width=100% cellspacing=0 cellpadding=0>
+<tr>
+<td width=50% align=left valign=middle style="font-weight:normal">
+Speed:
+<a href=Javascript:setSimSpeed(3)>Start</a>/
+<a href=Javascript:setSimSpeed(0)>Pause</a>
+
+</td>
+<td width=50% align=right valign=middle>
+<a href=Javascript:scrollX(-3)><img border=0 valign=middle src=scgfx/arrowl.gif></a>
+<a href=Javascript:scrollY(-3)><img border=0 valign=middle src=scgfx/arrowu.gif></a>
+<a href=Javascript:scrollY(3)><img border=0 valign=middle src=scgfx/arrowd.gif></a>
+<a href=Javascript:scrollX(3)><img border=0 valign=middle src=scgfx/arrowr.gif></a>
+</td></tr>
+</table>
+
+</div>
+
+<div nowrap id=MessageBox class=BlueBorderBox style="position:absolute; visibility:hidden">
+<span id=simMessage>*** PAUSED *** (Right-click to scroll around the map)</span>
+</div>
+
+<div id=CityBox class=BlueBorderBox	style="position:absolute;
+	top:10%; left:55%; width:45%; height:80%;
+	visibility = hidden">
+<OBJECT ID="SimCityX" WIDTH="100%" HEIGHT="100%"
+	CLASSID="CLSID:BF985246-09BF-11D2-BE62-006097DF57F6"
+	CODEBASE="SimCityX.cab#Version=1,0,0,18">
+</OBJECT>
+</div>
+
+<div nowrap id=AutoGotoReturnBox class=BlueBorderBox
+style="position:absolute;visibility:hidden;overflow:hidden">
+Zoom
+<a href=javascript:zoomOut()><img align=absbottom vspace=0 width=20 height=19 id=zoomout src="scgfx/a21.gif" onMouseOver="on_image('zoomout', 21)" onMouseOut="off_image('zoomout', 21)" alt="Zoom Out" border=0></a>
+<a href=javascript:zoomIn()><img align=absbottom vspace=0 width=20 height=19 id=zoomin src="scgfx/a22.gif" onMouseOver="on_image('zoomin', 22)" onMouseOut="off_image('zoomin', 22)" alt="Zoom In" border=0></a>
+<span id=AutoGotoReturn style="visibility:hidden">
+<a href=javascript:autoGotoReturn()>Return</a>
+</span>
+</div>
+
+
+</BODY>
+</html>

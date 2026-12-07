@@ -1,0 +1,881 @@
+<!doctype html public "-//w3c//dtd html 3.2 final//en">
+
+
+
+<html>
+
+<head>
+
+	<title>CityCam</title>
+
+		<script language="JavaScript">
+
+<!--
+
+bName = navigator.appName;
+
+  bVer = parseInt(navigator.appVersion);
+
+  if((bName == "Netscape" && bVer >=3)||
+
+  	(bName == "Microsoft Internet Explorer" && bVer >=4)) br = "n3";
+
+  else br = "n2";
+
+  
+
+  if ( br == "n3") {
+
+  	img1on = new Image();
+
+	img1on.src = "../images/nav_3000_h.jpg";
+
+	img2on = new Image();
+
+	img2on.src = "../images/nav_3000txt_h.gif";
+
+	img3on = new Image();
+
+	img3on.src = "../images/nav_chattxt_h.gif";
+
+	img4on = new Image();
+
+	img4on.src = "../images/nav_chat_h.jpg";
+
+	img5on = new Image();
+
+	img5on.src = "../images/nav_features_h.jpg";
+
+	img6on = new Image();
+
+	img6on.src = "../images/nav_featurestxt_h.gif";
+
+	img7on = new Image();
+
+	img7on.src = "../images/nav_extrastxt_h.gif";
+
+	img8on = new Image();
+
+	img8on.src = "../images/nav_extras_h.jpg";
+
+	img9on = new Image();
+
+	img9on.src = "../images/nav_cam_h.jpg";
+
+	img10on = new Image();
+
+	img10on.src = "../images/nav_camtxt_h.gif";
+
+	img11on = new Image();
+
+	img11on.src = "../images/nav_classictxt_h.gif";
+
+	img12on = new Image();
+
+	img12on.src = "../images/nav_classic_h.jpg";
+
+	img13on = new Image();
+
+	img13on.src = "../topnav/nav_register_on.gif";
+
+	img14on = new Image();
+
+	img14on.src = "../topnav/nav_support_on.gif";
+
+	img15on = new Image();
+
+	img15on.src = "../topnav/nav_sitemap_on.gif";
+
+	img16on = new Image();
+
+	img16on.src = "../topnav/nav_contactus_on.gif";
+
+	img17on = new Image();
+
+	img17on.src = "../topnav/nav_eahome_on.gif";
+
+
+
+    img31on = new Image();
+
+	img31on.src = "../topnav/maxsim_h.gif";
+
+	
+
+
+
+
+
+
+
+	
+
+	img1off = new Image();
+
+	img1off.src = "../images/nav_3000.jpg";
+
+	img2off = new Image();
+
+	img2off.src = "../images/nav_3000txt.gif";
+
+	img3off = new Image();
+
+	img3off.src = "../images/nav_chattxt.gif";
+
+	img4off = new Image();
+
+	img4off.src = "../images/nav_chat.jpg";
+
+	img5off = new Image();
+
+	img5off.src = "../images/nav_features.jpg";
+
+	img6off = new Image();
+
+	img6off.src = "../images/nav_featurestxt.gif";
+
+	img7off = new Image();
+
+	img7off.src = "../images/nav_extrastxt.gif";
+
+	img8off = new Image();
+
+	img8off.src = "../images/nav_extras.jpg";
+
+	img9off = new Image();
+
+	img9off.src = "../images/nav_cam.jpg";
+
+	img10off = new Image();
+
+	img10off.src = "../images/nav_camtxt_h.gif";
+
+    img11off = new Image();
+
+	img11off.src = "../images/nav_classictxt.gif";
+
+    img12off = new Image();
+
+	img12off.src = "../images/nav_classic.jpg";
+
+	img13off = new Image();
+
+	img13off.src = "../topnav/nav_register.gif";
+
+	img14off = new Image();
+
+	img14off.src = "../topnav/nav_support.gif";
+
+	img15off = new Image();
+
+	img15off.src = "../topnav/nav_sitemap.gif";
+
+	img16off = new Image();
+
+	img16off.src = "../topnav/nav_contactus.gif";
+
+	img17off = new Image();
+
+	img17off.src = "../topnav/nav_eahome.gif";
+
+
+
+	img31off = new Image();
+
+	img31off.src = "../topnav/maxsim.gif";
+
+	
+
+
+
+
+
+	}
+
+<!--
+
+//////
+// THESE ARE THE NUMBERS THAT DETERMINE THE CELL DIMENSIONS
+// Make sure these numbers match the size of the citycam cell image size
+//
+
+var cellwidth = 225;
+var cellheight = 150;
+
+// Make sure that the upper-left image actaully exists!
+// The script cannot autodetect this and will generate a JavaScript error.
+// The image usually is not 00000000.jpg - in this case it is 00001002.jpg
+var cellx = 3;
+var celly = 4;
+var cellxstr = "003";
+var cellystr = "004";
+
+//
+//////
+
+var zoom = 0;
+var zoomstr = "00";
+var maxzoom = 3; // Not sure yet
+
+var upok = true;
+var downok = true;
+var leftok = true;
+var rightok = true;
+var plusok = true;
+var minusok = false;
+
+var rightBlankCount = 0;
+var topBlankCount = 0;
+var leftBlankCount = 0;
+var bottomBlankCount = 0;
+
+
+upon = new Image();
+upon.src = "camnav/up-r.GIF";
+upoff = new Image();
+upoff.src = "camnav/up.GIF";
+upgray = new Image();
+upgray.src = "camnav/up-g.GIF";
+downon = new Image();
+downon.src = "camnav/down-r.GIF";
+downoff = new Image();
+downoff.src = "camnav/down.GIF";
+downgray = new Image();
+downgray.src = "camnav/down-g.GIF";
+lefton = new Image();
+lefton.src = "camnav/left-r.GIF";
+leftoff = new Image();
+leftoff.src = "camnav/left.GIF";
+leftgray = new Image();
+leftgray.src = "camnav/left-g.GIF";
+righton = new Image();
+righton.src = "camnav/right-r.GIF";
+rightoff = new Image();
+rightoff.src = "camnav/right.GIF";
+rightgray = new Image();
+rightgray.src = "camnav/right-g.GIF";
+pluson = new Image();
+pluson.src = "camnav/plus-r.GIF";
+plusoff = new Image();
+plusoff.src = "camnav/plus.GIF";
+plusgray = new Image();
+plusgray.src = "camnav/plus-g.GIF";
+minuson = new Image();
+minuson.src = "camnav/minus-r.GIF";
+minusoff = new Image();
+minusoff.src = "camnav/minus.GIF";
+minusgray = new Image();
+minusgray.src = "camnav/minus-g.GIF";
+
+function imgCamNavAct(imgName)
+{
+	var ok;
+        ok = eval(imgName + "ok");
+
+        if (ok == true)
+	        document[imgName].src = eval(imgName + "on.src");
+        else
+	        document[imgName].src = eval(imgName + "gray.src");
+
+}
+
+function imgCamNavInact(imgName)
+{
+	var ok;
+        ok = eval(imgName + "ok");
+
+        if (ok == true)
+		document[imgName].src = eval(imgName + "off.src");
+        else
+	        document[imgName].src = eval(imgName + "gray.src");
+}
+
+
+function scrollleft()
+{
+        if (leftok == true)
+        {
+	        cellx = cellx - 1;
+		cellxstr = addLeadingZeroes(cellx);
+		rightok = true;
+	        updateimage();
+        }
+
+}
+
+function scrollright()
+{
+        if (rightok == true)
+        {
+	        cellx = cellx + 1;
+		cellxstr = addLeadingZeroes(cellx);
+	        leftok = true;
+	       	updateimage();
+        }
+}
+
+function scrollup()
+{
+        if (upok == true)
+        {
+	        celly = celly - 1;
+		cellystr = addLeadingZeroes(celly);
+		downok = true;
+	        updateimage();
+        }
+
+}
+
+function scrolldown()
+{
+        if (downok == true)
+        {
+	        celly = celly + 1;
+		cellystr = addLeadingZeroes(celly);
+	        upok = true;
+	        updateimage();
+        }
+}
+
+function zoomin()
+{
+        if (plusok == true)
+        {
+	        zoom = zoom + 1;
+	        celly = celly * 2;
+	        cellx = cellx * 2;
+                if (zoom < 10)
+                	zoomstr = "0" + zoom;
+                else
+                	zoomstr = zoom;
+		cellxstr = addLeadingZeroes(cellx);
+		cellystr = addLeadingZeroes(celly);
+
+                minusok = true;
+                updateimage();
+	}
+
+}
+
+function zoomout()
+{
+
+        if (minusok == true)
+        {
+	        zoom = zoom - 1;
+	        celly = Math.round(celly / 2);
+	        cellx = Math.round(cellx / 2);
+                if (zoom < 10)
+                	zoomstr = "0" + zoom;
+                else
+                	zoomstr = zoom;
+		cellxstr = addLeadingZeroes(cellx);
+		cellystr = addLeadingZeroes(celly);
+                plusok = true;
+	        updateimage();
+	}
+	
+}
+
+function updateNavButtons()
+{
+
+        if ( cellx < 1)
+                leftok = false;
+
+        if ( celly < 1)
+                upok = false;
+
+        if ( zoom > (maxzoom - 1))
+                plusok = false;
+
+        if ( zoom < 1)
+                minusok = false;
+
+	if (rightBlankCount > 1)
+                rightok = false;
+
+	if (bottomBlankCount > 1)
+                downok = false;
+
+	if (topBlankCount > 1)
+                upok = false;
+
+	if (leftBlankCount > 1)
+                leftok = false;
+
+        imgCamNavInact("left");
+	imgCamNavInact("right");
+	imgCamNavInact("up");
+	imgCamNavInact("down");
+	imgCamNavInact("plus");
+	imgCamNavInact("minus");
+
+}
+
+function showimage()
+{
+        var thecell, nextx, nexty, nextxstr, nextystr;
+        nextx = cellx + 1;
+        nexty = celly + 1;
+
+        nextxstr = addLeadingZeroes(nextx);
+        nextystr = addLeadingZeroes(nexty);
+
+
+        thecell = "camdata/" + zoomstr + cellxstr + cellystr + ".JPG";
+        document.write("<img name=camcell1 src=");
+        document.write(thecell);
+        document.write(" width=" + cellwidth + " height=" + cellheight + " onerror=noimage('camcell1')>");
+
+        thecell = "camdata/" + zoomstr + nextxstr + cellystr + ".JPG";
+        document.write("<img name=camcell2 src=");
+        document.write(thecell);
+        document.write(" width=" + cellwidth + " height=" + cellheight + " onerror=noimage('camcell2')>");
+
+        document.write("<br>");
+
+        thecell = "camdata/" + zoomstr + cellxstr + nextystr + ".JPG";
+        document.write("<img name=camcell3 src=");
+        document.write(thecell);
+        document.write(" width=" + cellwidth + " height=" + cellheight + " onerror=noimage('camcell3')>");
+
+        thecell = "camdata/" + zoomstr + nextxstr + nextystr + ".JPG";
+        document.write("<img name=camcell4 src=");
+        document.write(thecell);
+        document.write(" width=" + cellwidth + " height=" + cellheight + " onerror=noimage('camcell4')>");
+}
+
+function updateimage()
+{
+        var thecell, nextx, nexty
+        nextx = cellx + 1;
+        nexty = celly + 1;
+
+        nextxstr = addLeadingZeroes(nextx);
+        nextystr = addLeadingZeroes(nexty);
+
+        // reset the count for the blank cells
+        rightBlankCount = 0;
+        topBlankCount = 0;
+        leftBlankCount = 0;
+        bottomBlankCount = 0;
+	upok = true;
+	downok = true;
+	leftok = true;
+	rightok = true;
+	plusok = true;
+	minusok = true;
+
+
+       	thecell = "camdata/" + zoomstr + cellxstr + cellystr + ".JPG";
+        document['camcell1'].src = thecell;
+        thecell = "camdata/" + zoomstr + nextxstr + cellystr + ".JPG";
+        document['camcell2'].src = thecell;
+        thecell = "camdata/" + zoomstr + cellxstr + nextystr + ".JPG";
+        document['camcell3'].src = thecell;
+        thecell = "camdata/" + zoomstr + nextxstr + nextystr + ".JPG";
+        document['camcell4'].src = thecell;
+
+        updateNavButtons();
+}
+
+function noimage(imagereplace)
+{
+
+	document.images[imagereplace].src = "blank.jpg";
+
+        if (imagereplace == "camcell2" || imagereplace == "camcell4")
+                rightBlankCount++;
+        if (imagereplace == "camcell3" || imagereplace == "camcell4")
+                bottomBlankCount++;
+        if (imagereplace == "camcell1" || imagereplace == "camcell2")
+                topBlankCount++;
+        if (imagereplace == "camcell1" || imagereplace == "camcell3")
+                leftBlankCount++;
+        
+        updateNavButtons();
+}
+
+function addLeadingZeroes(num)
+{
+
+        numstr = num;
+
+        if (num < 100)
+                numstr = "0" + num;
+        if (num < 10)
+                numstr = "00" + num;
+
+        return numstr;
+
+}
+
+	function imgAct(imgName,imgName2) {
+
+		if (br == "n3") {
+
+			document[imgName].src = eval(imgName + "on.src");
+
+			document[imgName2].src = eval(imgName2 + "on.src");
+
+			}
+
+		}
+
+		
+
+	function imgInact(imgName,imgName2) {
+
+		if (br == "n3") {
+
+			document[imgName].src = eval(imgName + "off.src");
+
+			document[imgName2].src = eval(imgName2 + "off.src");
+
+			}
+
+		}
+
+		function imgAct1(imgName) {
+
+		if (br == "n3") {
+
+			document[imgName].src = eval(imgName + "on.src");
+
+			}
+
+		}
+
+		
+
+	function imgInact1(imgName) {
+
+		if (br == "n3") {
+
+			document[imgName].src = eval(imgName + "off.src");
+
+			}
+
+		}
+
+
+
+//-->
+
+</script>
+
+</head>
+
+
+
+<body bgcolor="#ffffcc" text="#336699" link="#cc0000" vlink="#996633" alink="#ff6600">
+
+<table border="0" cellpadding="0" cellspacing="0" width=600>
+
+  <tr>
+
+    <td colspan="4">
+
+    <table cellpadding="0" cellspacing="0" border="0" width=600>
+
+	<tr>
+
+	<td colspan="2" align=center>
+
+
+
+<!-- AD BANNER -->
+
+<!-- +++++++++ -->
+
+
+
+<table border="0" cellspacing="0" cellpadding="0" width=559>
+
+  <tr> 
+
+    <td><img src="../topnav/billboardtop.gif" width="554" height="5"></td>
+
+  </tr>
+
+  <tr> 
+
+    <td>
+
+      <table bgcolor="#ffffff" border="0" cellspacing="0" cellpadding="0">
+
+        <tr> 
+
+          <td valign="middle"><img src="../topnav/billboardleft.gif" width="77" height="62"></td>
+		  <td><IFRAME WIDTH=468 HEIGHT=60 NORESIZE SCROLLING=No FRAMEBORDER=0 MARGINHEIGHT=0 MARGINWIDTH=0
+SRC="http://adforce.imgis.com/?adiframe|2.0|2|20972|1|1|ADFORCE;">
+<a href="http://adforce.imgis.com/?adlink|2.0|2|20972|1|1|ADFORCE;loc=300;" target=_top>
+<img src="http://adforce.imgis.com/?adserv|2.0|2|20972|1|1|ADFORCE;loc=300;" border=0 width=468 height=60></a></IFRAME></td>
+<td><img src="images/clear.gif" width="8" height="62" border="0" hspace="0" vspace="0"><img src="../topnav/pixdarkgrey.gif" width="1" height="62" border="0" hspace="0" vspace="0"></td>
+
+        </tr>
+
+      </table>
+
+    </td>
+
+  </tr>
+
+  <tr> 
+
+    <td><img src="../topnav/billboardbtm.gif" width="559" height="8"></td>
+
+  </tr>
+
+</table></td>
+
+</tr>
+
+  
+
+<!-- TOP NAV -->
+
+<!-- +++++++ -->  
+
+  
+
+  <tr>
+
+          <td width="216"><a href="../index.shtml" onmouseover="imgAct1('img31')" onmouseout="imgInact1('img31')"><img src="../topnav/maxsim.gif" width="216" height="36" hspace="0" vspace="0" border="0" name="img31" alt="SimCity Home"></a></td>
+
+          <td width="384" bgcolor="#669933" align=left valign=bottom><img src="../topnav/clear.gif" width="5" height="1" hspace="0" vspace="0"><img src="../topnav/navtop_bgn.gif" width="14" height="18" hspace="0" vspace="6"><a href="/servlet/Register?goesto=anypage" onMouseOver="imgAct1('img13')" onMouseOut="imgInact1('img13')"><IMG src="../topnav/nav_register.gif" width="46" height="12" vspace="10" name="img13" border="0" alt="Register"></a><img src="../topnav/navtop_line.gif" width="26" height="12" hspace="0" vspace="10"><a href="http://www.ea.com/techsupp/maxis" onMouseOver="imgAct1('img14')" onMouseOut="imgInact1('img14')" target="_blank"><img src="../topnav/nav_support.gif" width="46" height="12" hspace="0" vspace="10" border="0" name="img14" alt="Support"></a><img src="../topnav/navtop_line.gif" width="24" height="12" hspace="0" vspace="10"><a href="../sitemap.html" onMouseOver="imgAct1('img15')" onMouseOut="imgInact1('img15')"><img src="../topnav/nav_sitemap.gif" width="47" height="12" hspace="0" vspace="10" border="0" name="img15" alt="Sitemap"></a><img src="../topnav/navtop_line.gif" width="22" height="12" hspace="0" vspace="10"><a href="../contact.html" onMouseOver="imgAct1('img16')" onMouseOut="imgInact1('img16')"><img src="../topnav/nav_contactus.gif" width="61" height="12" hspace="0" vspace="10" name="img16" border="0" alt="Contact Us"></a><img src="../topnav/navtop_line.gif" width="23" height="12" hspace="0" vspace="10"><a href="http://www.eastore.ea.com" onMouseOver="imgAct1('img17')" onMouseOut="imgInact1('img17')" target="_blank"><img src="../topnav/nav_eahome.gif" width="50" height="12" hspace="0" vspace="10" name="img17" border="0" alt="EA Store"></a><img src="../topnav/navtop_end.gif" width="14" height="18" hspace="0" vspace="6"></td>
+
+  </tr>
+
+</table>
+
+  </td>
+
+  </tr>
+
+  
+
+<!-- LEFT NAV -->
+
+<!-- ++++++++ --> 
+
+  
+
+  <tr>
+
+    <td valign="top"  width="112"><img src="../images/clear.gif" width="1" height="4"><br>
+
+   <table border="0" width="112" cellspacing="0" cellpadding="0" bgcolor="#ffffcd">
+
+      <tr>
+
+          <td width="56" valign="top"><img src="../images/clear.gif" width="14" height="1"><a href="../3000/3000.html" onmouseover="imgAct('img1','img2')" onmouseout="imgInact('img1','img2')"><img src="../images/nav_3000.jpg" width="42" height="97" border="0" name="img1" alt="SimCity 3000"></a><br>
+
+      <img src="../images/clear.gif" width="56" height="10"><br>
+
+            <img src="../images/clear.gif" width="4" height="1"><a href="../chatbbs/chatbbs.html" onmouseover="imgAct('img3','img4')" onmouseout="imgInact('img3','img4')"><img src="../images/nav_chattxt.gif" width="52" height="11" name="img3" border="0" alt="Chat/BBS"></a><br>
+
+      <img src="../images/clear.gif" width="1" height="17"><br>
+
+            <img src="../images/clear.gif" width="13" height="1"><A href="../features/features.html" onMouseOver="imgAct('img5','img6')" onMouseOut="imgInact('img5','img6')"><IMG src="../images/nav_features.jpg" width="43" height="46" name="img5" border="0" alt="Features"></A><br>
+
+      <img src="../images/clear.gif" width="1" height="10"><br>
+
+            <IMG src="../images/clear.gif" width="4" height="1"><a href="../extras/extras.html" onmouseover="imgAct('img7','img8')" onmouseout="imgInact('img7','img8')"><img src="../images/nav_extrastxt.gif" width="52" height="10" name="img7" border="0" alt="Extras"></a><br>
+
+      <img src="../images/clear.gif" width="1" height="8"><br>
+
+            <IMG src="../images/clear.gif" width="14" height="1"><a href="../citycam/citycammain.html" onmouseover="imgAct('img9','img10')" onmouseout="imgInact('img9','img10')"><img src="../images/nav_cam.jpg" width="42" height="59" name="img9" border="0" alt="Citycam"></a><br>
+
+      <img src="../images/clear.gif" width="1" height="10"><br>
+
+            <IMG src="../images/clear.gif" width="4" height="1"><a href="../classic/classic.html" onmouseover="imgAct('img11','img12')" onmouseout="imgInact('img11','img12')"><IMG src="../images/nav_classictxt.gif" width="52" height="27" border="0" name="img11" alt="Classic Live"></a></td>
+
+    <td width="56" valign="top"><img src="../images/clear.gif" width="1" height="50"><br>
+
+            <a href="../3000/3000.html" onmouseover="imgAct('img1','img2')" onmouseout="imgInact('img1','img2')"><img src="../images/nav_3000txt.gif" width="44" height="25" border="0" name="img2" alt="SimCity 3000"></a><br>
+
+      <img src="../images/clear.gif" width="54" height="14"><br>
+
+            <a href="../chatbbs/chatbbs.html" onmouseover="imgAct('img4','img3')" onmouseout="imgInact('img4','img3')"><img src="../images/nav_chat.jpg" width="47" height="51" name="img4" border="0" alt="Chat/BBS"></a><br>
+
+      <img src="../images/clear.gif" width="1" height="12"><br>
+
+            <a href="../features/features.html" onmouseover="imgAct('img6','img5')" onmouseout="imgInact('img6','img5')"><img src="../images/nav_featurestxt.gif" width="50" height="10" border="0" name="img6" alt="Features"></a><br>
+
+      <img src="../images/clear.gif" width="1" height="20"><br>
+
+            <a href="../extras/extras.html" onmouseover="imgAct('img8','img7')" onmouseout="imgInact('img8','img7')"><img src="../images/nav_extras.jpg" width="47" height="32" border="0" name="img8" alt="Extras"></a><br>
+
+      <img src="../images/clear.gif" width="1" height="20"><br>
+
+            <a href="../citycam/citycammain.html" onmouseover="imgAct('img9','img10')" onmouseout="imgInact('img9','img10')"><img src="../images/nav_camtxt_h.gif" width="44" height="13" border="0" name="img10" alt="Citycam"></a><br>
+
+      <img src="../images/clear.gif" width="1" height="20"><br>
+
+            <a href="../classic/classic.html" onmouseover="imgAct('img12','img11')" onmouseout="imgInact('img12','img11')"><IMG src="../images/nav_classic.jpg" width="56" height="41" border="0" name="img12" alt="Classic Live"></a></td>
+
+    </tr>
+<tr><td colspan=2>
+<img src="../images/clear.gif" width="1" height="40" border=0><br>
+<font size=1 face="arial, helvetica">Download Past<br>
+CityCam Cities:<br>
+<img src="../images/clear.gif" width="1" height="10" border=0><br>
+<a href="citycam_centropolis.html">Centropolis</a><br>
+<img src="../images/clear.gif" width="1" height="10" border=0><br>
+<a href="citycam_twilight.html">Twilight to Starlight</a><br>
+</td></tr>
+</table>
+
+    </td>
+
+	
+
+<!-- PAGE CONTENT -->
+
+<!-- ++++++++++++ -->	
+
+	
+
+    <td valign="top"><img src="../images/clear.gif" width="1" height="15"><br>
+
+        <table border="0" cellspacing="0" cellpadding="0">
+
+            <tr> 
+
+                <td rowspan="2" width="13" valign="top"><img src="images/hdr_bgn.gif" width="13" height="317"></td><td valign="top" colspan=5><img src="images/hdr_citycammain.gif" width="149" height="18" alt="Citycam" border=0><img src="images/hdr_end.gif" width="87" height="18" border=0></td>
+
+            </tr>
+
+            <tr>
+<td width=450 align=center colspan=2>
+<img src="images/clear.gif" height="7" width="450" border=0><br>
+<script>
+showimage()
+</script>
+</td>
+
+                <td width=7><img src="../images/clear.gif" height="1" width="7"></td>
+
+                <td align=left valign=middle width=152>
+
+<table border=0 cellpadding=0 cellspacing=0><tr cellpadding=0 cellspacing=0><td align=right valign=middle cellpadding=0 cellspacing=0><a href="javascript:scrollleft()" onmouseover="imgCamNavAct('left')" onmouseout="imgCamNavInact('left')"><img src="camnav/left.GIF" hspace="0" vspace="0" border="0" name="left" alt="Scroll Left"></a></td><td align=center valign=bottom cellpadding=0 cellspacing=0><a href="javascript:scrollup()" onmouseover="imgCamNavAct('up')" onmouseout="imgCamNavInact('up')"><img src="camnav/up.GIF" hspace="0" vspace="0" border="0" name="up" alt="Scroll Up"></a><br><a href="javascript:zoomin()" onmouseover="imgCamNavAct('plus')" onmouseout="imgCamNavInact('plus')"><img src="camnav/plus.GIF" hspace="0" vspace="0" border="0" name="plus" alt="Zoom In"></a><a href="javascript:zoomout()" onmouseover="imgCamNavAct('minus')" onmouseout="imgCamNavInact('minus')"><img src="camnav/minus-g.GIF" hspace="0" vspace="0" border="0" name="minus" alt="Zoom Out"></a><br><a href="javascript:scrolldown()" onmouseover="imgCamNavAct('down')" onmouseout="imgCamNavInact('down')"><img src="camnav/down.GIF" hspace="0" vspace="0" border="0" name="down" alt="Scroll Down"></a></td><td align=left valign=middle cellpadding=0 cellspacing=0><a href="javascript:scrollright()" onmouseover="imgCamNavAct('right')" onmouseout="imgCamNavInact('right')"><img src="camnav/right.GIF" hspace="0" vspace="0" border="0" name="right" alt="Scroll Right"></a></td></tr></table>
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td valign="top" width=15><img src="../images/clear.gif" height="1" width="5"></td>
+
+                <td width=200><img src="images/clear.gif" height="15" width="1" border=0><br>
+<a href="files/Manhattim.sc3"><img src="images/manhattim.jpg" width=150 height=150 border=0 hspace=25 vspace=10></a><br>
+<img src="images/clear.gif" height="15" width="1" border=0></td>
+
+                <td valign=middle width=290>
+
+<font size=2 face="arial, helvetica, sans-serif" color=#cc0000><b>Build Manhattan Contest Winner:<br>
+Tim Prentiss'</font><br><font size=5 face="arial, helvetica, sans-serif">Manhattim</b></font><br>
+
+<img src="images/clear.gif" height="10" width="1" border=0><br>
+
+<font size=2 face="arial, helvetica, sans-serif"><b>Mayor Name:</b> Tim Prentiss</font><br>
+
+<font size=2 face="arial, helvetica, sans-serif"><b>Population:</b> 1,502,089</font><br>
+
+<font size=2 face="arial, helvetica, sans-serif"><b>City Funds:</b> &#167;15,151,697</font><br>
+
+<font size=2 face="arial, helvetica, sans-serif"><b>Date:</b> 9/8/2414</font><br>
+
+<a href="files/Manhattim.sc3"><font size=1 face="arial, helvetica, sans-serif">Download Manhattim<nobr> (683 Kb)</nobr></a></td>
+
+            </tr>
+
+            <tr>
+
+                <td valign="top" align=left width=15><img src="images/clear.gif" height="1" width="15"></td>
+
+                <td align=left colspan=2 width=450>
+
+<img src="images/clear.gif" height="1" width="450" border=0><br>
+
+<font size="2" face="Arial, Helvetica, sans-serif">
+
+<p>The winner -- Tim Prentiss!!!
+
+<p>Here at Maxis we were impressed with so many of the Manhattans that were submitted for the CityCam contest.  It was fun to see how differently players approached creating their version of the heart of the Big Apple.  What drew us to Tim’s “Manhattim” was his mixed use of zones, high to low density, commercial to residential.  We especially liked his version of Central Park; he even put Geyser Park right in its center!  Although the judging was not based on strict realism, he did such a nice job of capturing the feeling of NYC in his city.  His subway system was top of the line, and check out the Aura. Manhattim certainly has a bunch of happy sims.   
+
+<p>Thanks to everyone who entered.  We liked so many of your cities, we’ve printed them out as thumbnails and are using them to wallpaper our team area.  It looks great!  Keep tuned for more contests.  
+
+<p>--Lucy Bradshaw<br>
+Executive Producer, SimCity
+  
+</font></td>
+            </tr>
+        <tr> 
+          <td colspan="3"><img src="images/clear.gif" width="1" height="25"></td>
+        </tr>
+        <tr> 
+          <td colspan="3"><center><a href="http://www.eastore.ea.com/cgi-bin/eastore.storefront/EN/addtobasket/15001" target="_blank"><img src="images/adbanner.gif" width="236" height="60" alt="SimCity Ad" border="0"></a></center></td>
+        </tr>
+      </table>
+
+    </td>
+
+  </tr>
+
+</table>
+
+
+
+<SCRIPT LANGUAGE="javascript">
+
+
+
+<!-- hide
+
+
+
+	function shots(desktopURL)
+
+	{
+
+	desktop =window.open(desktopURL,"winname","toolbar=no,location=no,status=no,menubar=no,scrollbars=no,width=300,height=150,resizable=no");
+
+	}
+
+
+
+// -->
+
+</SCRIPT>
+
+
+
+<!-- COPYRIGHT INFO -->
+
+<!-- ++++++++++++++ -->
+
+
+
+<table width="600" cellpadding="0" cellspacing="0" border="0">
+
+<tr><td width="374">&nbsp;</td> 
+
+    <td width="226" align="center"><img src="images/clear.gif" width="1" height="25"><br>
+
+      <img src="../images/copyright.gif" width="226" height="4"><br>
+
+      <font size="1" face="Arial, Helvetica, sans-serif" color="#000066"><b><a href="javascript:shots('../copyright_info.html')">&copy; 
+
+       1999 Electronic Arts. All Rights Reserved</a>.</b></font></td>
+
+  </tr>
+
+</table>
+
+</body>
+
+</html>

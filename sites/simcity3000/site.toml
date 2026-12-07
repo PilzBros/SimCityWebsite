@@ -1,0 +1,146 @@
+# Settings of the site "simcity3000" for the WaybackSiteKit build.
+# The kit README tells what each value does. Text that we write here
+# (banner, descriptions) must obey ASD-STE100 (see the kit STE-CHECKLIST.md).
+
+[site]
+id = "simcity3000"
+name = "SimCity 3000 Archive"               # site name for search engines
+game = "SimCity 3000"                       # game name in the banner and the JSON-LD
+host = "simcity3000.pilzbros.com"   # our host
+original_hosts = ["simcity.com", "simcity3000.com"]
+language = "en"
+hugo = true                           # false: copy static/ only, no Hugo
+case_insensitive = false              # true: the old server ignored the case of paths (IIS); use lowercase paths
+ignore_query = []                     # query parameters that do not change the page, for example ["sid"]
+origin = ""                           # for Wayback links (default: http://www.simcity.com)
+
+[official]
+# The time when the site was official. Captures outside these dates are not
+# used as page versions (for example parked or spam pages after the domain lapsed).
+start = "1998-12-01"
+# In August 2000 the home page changed to the SimCity 3000 Unlimited site
+# (index.phtml and /us/). That site is in a different folder of this repo.
+end = "2000-08-14"
+
+[paths]
+versions = "versions.json"
+captures = "captures"
+known_missing = "known_missing.txt"
+public = "public"
+
+[rights]
+holder = "Electronic Arts Inc."
+companies = ["Electronic Arts", "Maxis"]
+wayback = "https://web.archive.org/web/19990501000000*/simcity.com"
+
+[theme]
+# Colours, font and width of the banner and the PAGE HISTORY bar.
+# From the 1999 and 2000 pages: <body bgcolor="#ffffcc" text="#336699"
+# link="#cc0000">, the green #669933 of the menus, Arial size 1, and tables
+# 600 pixels wide.
+header_bg = "#336699"
+header_fg = "#FFFFCC"
+body_bg = "#FFFFCC"
+body_fg = "#336699"
+link = "#CC0000"
+accent = "#669933"                    # older-version state and year titles
+old_bg = "#EEF5D6"                    # background of the bar on an older version
+font = "Arial,Helvetica,sans-serif"
+font_size = "8pt"
+width = "600px"
+
+[banner]
+label = ""                            # default: UNOFFICIAL ARCHIVE — NOT AN <first company> WEBSITE
+era = "1998 to 2000"
+text = ""                             # full text in HTML; empty = the kit text
+
+[seo]
+site_name = ""                        # default: [site] name
+title_suffix = " | SimCity 3000 Archive"
+image = "/_archive/share.png"         # share image, made from the recovered art (not an original file)
+home_description = "The SimCity 3000 website from 1999 and 2000, rebuilt from the Internet Archive: features, Building Exchange, CityCam, contests, chat help and extras."
+default_description = "A page from the SimCity 3000 website (simcity.com, 1998 to 2000), rebuilt from captures in the Internet Archive."
+noindex = ["404.html"]
+
+[seo.game]
+name = "SimCity 3000"
+platform = "Windows, Mac OS, Linux"
+date_published = "1999-01-31"
+developer = "Maxis"
+publisher = "Electronic Arts"
+
+[[seo.descriptions]]                  # first match gives the description
+prefix = "buildingex/"
+text = "Building Exchange page from the SimCity 3000 website (1999 to 2000). Players shared the buildings that they made with the Building Architect Tool."
+
+[[seo.descriptions]]
+prefix = "exchange/"
+text = "SimCity Exchange page from the SimCity 3000 website (1999 to 2000): cities, terrains and mayors that players shared."
+
+[[seo.descriptions]]
+prefix = "citycam/"
+text = "CityCam page from the SimCity 3000 website (1999 to 2000)."
+
+[[seo.descriptions]]
+prefix = "contestex"
+text = "Building contest page from the SimCity 3000 website (1999 to 2000)."
+
+[[seo.descriptions]]
+prefix = "features/"
+text = "Feature article from the SimCity 3000 website (1999 to 2000)."
+
+[[seo.descriptions]]
+prefix = "extras/"
+text = "Extras page from the SimCity 3000 website (1999 to 2000): downloads, tools and buildings."
+
+[[seo.descriptions]]
+prefix = "luc/"
+text = "A page about a family of The Sims from the SimCity 3000 website (2000)."
+
+[[seo.descriptions]]
+prefix = "thesims/"
+text = "A page about The Sims from the SimCity 3000 website (1999 to 2000), before The Sims had its own website."
+
+[[seo.descriptions]]
+prefix = "classic/"
+text = "SimCity Classic page from the SimCity 3000 website (1999 to 2000)."
+
+[[seo.descriptions]]
+prefix = "3000/"
+text = "Page about the game SimCity 3000 from its official website (1999 to 2000)."
+
+# [[seo.languages]]                   # hreflang between language folders
+# prefix = ""
+# lang = "en"
+# default = true
+
+[versions]
+max_versions = 50
+volatile = []                         # regex of text that changes on each visit (session codes)
+not_real_titles = []                  # title text of captures that are not real pages
+not_real_text = []                    # page text of captures that are not real pages
+min_text_chars = 200
+exclude = []                          # path prefixes with no history (forums)
+redirects_are_pages = true             # false: a page that only redirects at once (refresh of 0 seconds) is not a version
+index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
+
+[flash]
+ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+
+[crosslinks]
+enabled = true
+
+[checks]
+max_files = 19000
+issue_ref_patterns = []
+
+[gaps]
+dynamic = ["/cgi-bin/", "/servlet/", "/servlets/"]   # path parts of server programs (forms, chat, search)
+
+[download]
+scope = ["simcity.com", "simcity3000.com"]
+match_type = "domain"
+# From August 2000, simcity.com served SimCity 3000 Unlimited from /us/ and
+# index.phtml. That site is in a different folder of this repo.
+exclude = ['^https?://(www\.)?simcity\.com(:80)?/(us/|index\.phtml|japan|obe)']
+

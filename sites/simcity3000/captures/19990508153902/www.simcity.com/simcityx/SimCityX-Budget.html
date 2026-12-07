@@ -1,0 +1,162 @@
+
+<html>
+
+<head>
+<LINK REL=StyleSheet HREF="SimCityX.css" TYPE="text/css">
+
+<title>SimCity Classic Budget</title>
+<SCRIPT FOR=window EVENT=onload LANGUAGE="JScript">
+UpdateFields();
+</SCRIPT>
+
+<script language="Javascript">
+var taxrateval;
+var transperval;
+var policeperval;
+var fireperval;
+
+function UpdateFields()
+{
+
+        taxrateval = opener.document.SimCityX.TaxRate;
+        transperval = opener.document.SimCityX.TransitFundingLevel;
+        policeperval = opener.document.SimCityX.PoliceFundingLevel;
+        fireperval = opener.document.SimCityX.FireFundingLevel;
+
+        DrawFields();
+
+}
+
+function DrawFields()
+{
+        taxrate.innerText = taxrateval;
+        transper.innerText = transperval;
+        policeper.innerText = policeperval;
+        fireper.innerText = fireperval;
+
+}
+
+function AddTax(newtax)
+{
+
+        taxrateval += newtax;
+        if (taxrateval > 12)
+                taxrateval = 12;
+        if (taxrateval < 0)
+                taxrateval = 0;
+
+        DrawFields();
+}
+
+function AddTrans(newper)
+{
+
+        transperval += newper;
+        if (transperval > 100)
+                transperval = 100;
+        if (transperval < 0)
+                transperval = 0;
+
+        DrawFields();
+}
+
+function AddPolice(newper)
+{
+
+        policeperval += newper;
+        if (policeperval > 100)
+                policeperval = 100;
+        if (policeperval < 0)
+                policeperval = 0;
+
+        DrawFields();
+}
+function AddFire(newper)
+{
+
+        fireperval += newper;
+        if (fireperval > 100)
+                fireperval = 100;
+        if (fireperval < 0)
+                fireperval = 0;
+
+        DrawFields();
+}
+
+function SubmitBudget()
+{
+
+        opener.document.SimCityX.TaxRate = taxrateval;
+	opener.document.SimCityX.TransitFundingLevel = transperval;
+	opener.document.SimCityX.PoliceFundingLevel = policeperval;
+	opener.document.SimCityX.FireFundingLevel = fireperval;
+
+        self.close();
+
+}
+
+</script>
+
+</head>
+
+<body bgcolor="#CCCCFF" link=#ccccff vlink=#ccccff>
+
+<center>
+<h1>City Budget</h1>
+
+<table width=100%>
+
+<tr>
+<td>
+Tax Rate:
+</td>
+<td align=right style=YellowBorderBox>
+<span id=taxrate>-</span>%
+</td>
+<td align=right>
+<a href=javascript:AddTax(1)>Raise</a> /
+<a href=javascript:AddTax(-1)>Lower</a>
+</td>
+</tr>
+<td>
+Transportation Funding Level:
+</td>
+<td align=right>
+<span id=transper>-</span>%
+</td>
+<td align=right>
+<a href=javascript:AddTrans(10)>Raise</a> /
+<a href=javascript:AddTrans(-10)>Lower</a>
+</td>
+</tr>
+<td>
+Police Funding Level:
+</td>
+<td align=right>
+<span id=policeper>-</span>%
+</td>
+<td align=right>
+<a href=javascript:AddPolice(10)>Raise</a> /
+<a href=javascript:AddPolice(-10)>Lower</a>
+</td>
+</tr>
+<td>
+Fire Funding Level:
+</td>
+<td align=right>
+<span id=fireper>-</span>%
+</td>
+<td align=right>
+<a href=javascript:AddFire(10)>Raise</a> /
+<a href=javascript:AddFire(-10)>Lower</a>
+</td>
+</tr>
+</table>
+
+<a href=javascript:SubmitBudget()>Submit New Budget</a>
+<br>
+<a href=javascript:self.close()>Cancel</a>
+
+</center>
+
+</body>
