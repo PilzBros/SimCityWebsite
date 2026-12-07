@@ -5,6 +5,7 @@ This file lists the content of the original site that we could not recover, and 
 | Content | Reason |
 | --- | --- |
 | Images (85 files) | The Internet Archive did not capture them. See "Images that were not archived". |
+| Other SimCity addresses in the capture index (31) | The Internet Archive has only redirect or error captures of them. |
 | City pictures and city files on `ftp.maxis.com` (216 pictures) | The Internet Archive did not capture files from this FTP server. |
 
 ## Images that were not archived
@@ -39,6 +40,51 @@ The Internet Archive did not capture these 85 images. The list shows each folder
 ### City pictures on the FTP server
 
 The SimCity and SimCity 2000 creations pages show a picture of each player city. These 216 pictures were on the FTP server `ftp.maxis.com`, in `/pub/maxis/simcity2000/creations-pc/caps/` and `/pub/maxis/simcity/creations-pc/`. The Internet Archive did not capture files from this FTP server. Also, browsers do not show images from FTP servers. Thus each picture shows as a box. The links to the city files go to the Wayback Machine, but it does not have these files.
+
+## Addresses in the capture index that have no real page
+
+The capture index has these SimCity addresses, but no capture of them is a real page. The pages of this site do not link to them. Some of these addresses are typing errors in links of the old pages.
+
+### Only "forbidden" captures (status 403)
+
+For each capture of these addresses, the server gave the status 403. Thus the Internet Archive did not get the page.
+
+- `/games/simcity/flash@televar.com`
+- `/games/simcity2000/box.gif%22align=middle`
+- `/games/simcity2000/links.html`
+- `/games/simcity2000/support/sc2k_dos_home.htm`
+- `/games/simcity2000/support/sc2k_mac_home.htm`
+- `/games/simcity2000/support/sc2k_os2_home.htm`
+- `/games/simcity2000/support/sc2k_win95_home.htm`
+- `/games/simcity2000/support/sc2k_win_home.htm`
+- `/games/simcity4000`
+- `/products/sim_classics`
+- `/products/simcity`
+- `/products/simcity2000/screen_shots/psx_screen_shots.html`
+- `/products/simcity2000/simdiary.html`
+- `/products/simcity2000_network_editon/demo.html`
+- `/products/simcity2000_spec_edition/screen_shots/screen_shots.html`
+
+### Only redirect or error captures
+
+These addresses only send the browser to a different page (status 301 or 302) or give an error (status 403 or 404). From 2001, maxis.com sent the old addresses to new pages.
+
+- `/games/simcity2000.html`
+- `/games/simcity2000/patches.html`
+- `/games/simcity2000/support.html`
+- `/games/simcity2000/talk.html`
+- `/products/scurk/system_requirements.html`
+- `/products/simcity2000`
+- `/products/simcity2000/goodies.html`
+- `/products/simcity2000/goodies/cheats.html`
+- `/products/scurk/index.html`
+- `/products/sim_classics/`
+- `/products/simcity/index.html`
+- `/products/simcity2000/demos.html`
+- `/products/simcity2000/goodies/goodies.html`
+- `/products/simcity2000/index.html.`
+- `/products/simcity2000/`
+- `/products/simcity2000/index.html`
 
 <!-- gaps:start -->
 ## Addresses that the pages link to, but that we do not have
