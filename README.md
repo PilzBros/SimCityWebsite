@@ -19,7 +19,6 @@ We will add more SimCity sites to this table. The hub site at `simcity.pilzbros.
 ```
 SimCityWebsite/
   README.md
-  .commit-identity          the allowed commit author
   kit/                      pinned copy of WaybackSiteKit (do not edit)
   sites/
     <site>/
@@ -74,12 +73,4 @@ The `kit/` folder is a pinned copy of WaybackSiteKit. `kit/KIT_VERSION` gives it
 
 ```bash
 bash kit/sync_kit.sh <version>
-```
-
-## Commit rules
-
-The commit hook refuses a commit when the author or the committer is not the identity in `.commit-identity`. It also refuses a commit message that has a `Co-Authored-By` line or a task tracker issue name. Install the hook one time in each clone:
-
-```bash
-bash kit/install_hooks.sh
 ```
