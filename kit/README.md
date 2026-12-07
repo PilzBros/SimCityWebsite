@@ -287,11 +287,26 @@ scope = ["game.example.com", "big.example.com/games/game2"]
 - The links, the SEO original address and the Wayback links of the pages in `/games/game2/` use `big.example.com`. The other pages use `game.example.com`.
 - If the first host also has pages in that folder, the two sites collide. Find this before you build.
 
+Some sites moved from host to host, and kept the same paths on each host. For example, the same `/us/guide/` pages were on `simcity.ea.com` in 2001 and on `simcity3000unlimited.ea.com` from 2002. Put the old hosts in `moved_hosts`:
+
+```toml
+[site]
+original_hosts = ["new.example.com", "old.example.com"]
+moved_hosts = ["old.example.com"]
+
+[download]
+scope = ["new.example.com", "old.example.com/us/"]
+```
+
+- The captures of each host at the same path are versions of one page.
+- A moved host does not own its scope folder. The links of all pages resolve on the first host.
+- The SEO original address of a page is its latest capture, on the host of that capture.
+
 ## Missing content
 
 ### Images that were not archived
 
-Old crawls often kept a page but not its images. Then the browser shows a broken-image icon for each image. Set `[placeholders] enabled = true` to show a box of the same size in the site colours, with the alt text of the image. The build changes only the output; `captures/` and `static/` do not change. The links around the images stay. A small script does the same for rollover images that a page script loads.
+Old crawls often kept a page but not its images. Then the browser shows a broken-image icon for each image. Set `[placeholders] enabled = true` to show a box of the same size in the site colours, with the alt text of the image. Also set `[placeholders] flash = true` to show a box of the same size for each Flash movie (`<object>` or `<embed>`) whose `.swf` file was not archived. Without it, the Flash player shows a large error panel. The box removes the link to the missing file, thus the `gaps` tool does not find it. Write these files in `MISSING.md` yourself. The build changes only the output; `captures/` and `static/` do not change. The links around the images stay. A small script does the same for rollover images that a page script loads.
 
 ### Missing addresses
 

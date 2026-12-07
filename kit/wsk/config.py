@@ -32,6 +32,7 @@ DEFAULTS = {
         "host_prefix": {},
         "host_origin": {},
         "path_alias": [],
+        "moved_hosts": [],
         "origin": "",
     },
     "official": {"start": "19900101", "end": "20991231"},
@@ -89,7 +90,7 @@ DEFAULTS = {
         "index_to_dir": "if-page",
         "query_pages": [],
     },
-    "placeholders": {"enabled": False, "fill": "", "border": "", "text": ""},
+    "placeholders": {"enabled": False, "flash": False, "fill": "", "border": "", "text": ""},
     "flash": {
         "ruffle_url": "https://unpkg.com/@ruffle-rs/ruffle",
     },
