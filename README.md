@@ -68,40 +68,6 @@ Each site has one Pages project. Use these settings. Replace `<site>` with the f
 
 The free plan allows 20,000 files for each site and 25 MiB for each file. The build fails when a site has more than 19,000 files.
 
-## Update the capture data
-
-The kit tools download from the Internet Archive into a raw store outside this repo. The raw store keeps each response unchanged. Then the tools copy the data that a site uses into the site folder.
-
-1. Get the capture index:
-
-   ```bash
-   bash kit/wsk.sh cdx <site>
-   ```
-
-2. Download the text pages and the files:
-
-   ```bash
-   bash kit/wsk.sh download <site>
-   bash kit/wsk.sh download <site> --mime any
-   ```
-
-3. Make the version list and the site files:
-
-   ```bash
-   bash kit/wsk.sh make_versions <site>
-   bash kit/wsk.sh place <site>
-   ```
-
-4. Build the site. Then write the list of missing addresses, and build the site again:
-
-   ```bash
-   bash kit/build.sh <site>
-   bash kit/wsk.sh gaps <site> --write
-   bash kit/build.sh <site>
-   ```
-
-Set `WSK_RAW_STORE` to the raw store folder before steps 1 to 4.
-
 ## Kit
 
 The `kit/` folder is a pinned copy of WaybackSiteKit. `kit/KIT_VERSION` gives its version. Do not change files in `kit/`. To get a new version, do this command:
