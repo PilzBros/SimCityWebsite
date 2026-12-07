@@ -11,8 +11,9 @@ Each site is in its own folder in `sites/`. Each site has its own Cloudflare Pag
 | Site | Folder | Host | Original host | Official dates |
 | --- | --- | --- | --- | --- |
 | SimCity 3000 | `sites/simcity3000/` | `simcity3000.pilzbros.com` | `simcity.com`, `simcity3000.com` | December 1998 to 2000 |
+| SimCity hub, SimCity Classic and SimCity 2000 | `sites/hub/` | `simcity.pilzbros.com` | `maxis.com/games/simcity/`, `maxis.com/games/simcity2000/` | 1997 to 2000 |
 
-We will add more SimCity sites to this table. The hub site at `simcity.pilzbros.com` will link to all of them.
+The hub site at `simcity.pilzbros.com` links to all SimCity sites in this table. It also has the SimCity Classic, SimCity 2000 and SCURK pages of the Maxis website. We wrote the hub page for this archive. It is not an original page.
 
 ## Repo layout
 

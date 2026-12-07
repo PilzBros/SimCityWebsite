@@ -1,0 +1,234 @@
+# Settings of the site "hub" for the WaybackSiteKit build.
+# The kit README tells what each value does. Text that we write here
+# (banner, descriptions) must obey ASD-STE100 (see the kit STE-CHECKLIST.md).
+
+[site]
+id = "hub"
+name = "SimCity Website Archive"       # site name for search engines
+game = "SimCity Classic and SimCity 2000"   # game name in the banner and the JSON-LD
+host = "simcity.pilzbros.com"                       # our host
+original_hosts = ["maxis.com", "simweb.maxis.com", "ftp.maxis.com"]
+language = "en"
+hugo = true                           # false: copy static/ only, no Hugo
+case_insensitive = false              # true: the old server ignored the case of paths (IIS); use lowercase paths
+ignore_query = []                     # query parameters that do not change the page, for example ["sid"]
+origin = "http://www.maxis.com"
+
+[official]
+# The time when the site was official. Captures outside these dates are not
+# used as page versions (for example parked or spam pages after the domain lapsed).
+# The first captures of these pages are from 1997. The pages stayed on
+# maxis.com (status 200) to the end of 2000. From 2001, the addresses send
+# the browser to other pages (301) or give an error (404).
+start = "1996-01-01"
+end = "2000-12-31"
+
+[paths]
+versions = "versions.json"
+captures = "captures"
+known_missing = "known_missing.txt"
+public = "public"
+
+[rights]
+holder = "Electronic Arts Inc."
+companies = ["Electronic Arts", "Maxis"]
+wayback = "https://web.archive.org/web/1998*/maxis.com/games/simcity2000/*"
+
+[theme]
+# Colours, font and width of the banner and the PAGE HISTORY bar.
+# From the 1997 to 2000 Maxis game pages: <body bgcolor="#000000"
+# text="#0066CC">, Arial size -1, and the red #CC0033 of the prices. The
+# old link colour #0000FF is too dark on black, thus the bar uses #3399FF.
+header_bg = "#0066CC"
+header_fg = "#FFFFFF"
+body_bg = "#000000"
+body_fg = "#0066CC"
+link = "#3399FF"
+accent = "#CC0033"                    # older-version state and year titles
+old_bg = "#1A0008"                    # background of the bar on an older version
+font = "Arial,Helvetica,sans-serif"
+font_size = "8pt"
+width = "95%"
+
+[banner]
+label = ""                            # default: UNOFFICIAL ARCHIVE — NOT AN <first company> WEBSITE
+era = "1997 to 2000"
+text = ""                             # full text in HTML; empty = the kit text
+
+[seo]
+site_name = ""                        # default: [site] name
+title_suffix = " | SimCity Website Archive"
+image = "/_archive/share.png"         # share image, made from the recovered art (not an original file)
+home_description = "An archive of the official SimCity websites from 1997 to 2011, rebuilt from the Internet Archive: SimCity Classic, SimCity 2000, SimCity 3000, SimCity 3000 Unlimited, SimCity 4 and SimCity Societies."
+default_description = "A SimCity Classic or SimCity 2000 page from the Maxis website (maxis.com, 1997 to 2000), rebuilt from captures in the Internet Archive."
+noindex = ["404.html"]
+
+[seo.game]
+name = "SimCity 2000"
+platform = "DOS, Windows, Mac OS, OS/2"
+date_published = "1993"
+developer = "Maxis"
+publisher = "Maxis"
+
+[[seo.descriptions]]
+prefix = "games/simcity2000_network_"
+text = "SimCity 2000 Network Edition page from the Maxis website (1997 to 2000)."
+
+[[seo.descriptions]]
+prefix = "games/simcity2000_spec"
+text = "SimCity 2000 Special Edition page from the Maxis website (1997 to 2000)."
+
+[[seo.descriptions]]
+prefix = "games/simcity2000_scen"
+text = "SimCity 2000 Scenarios page from the Maxis website (1997 to 2000)."
+
+[[seo.descriptions]]
+prefix = "games/simcity2000/"
+text = "SimCity 2000 page from the Maxis website (1997 to 2000): the game, screens, hints, patches, demos and the cities that players made."
+
+[[seo.descriptions]]
+prefix = "games/simcity_classic"
+text = "SimCity Classic page from the Maxis website (1997 to 2000)."
+
+[[seo.descriptions]]
+prefix = "games/simcity/"
+text = "SimCity Classic page from the Maxis website (1997 to 2000): the game, hints, patches and the cities that players made."
+
+[[seo.descriptions]]
+prefix = "games/scurk/"
+text = "SCURK (SimCity Urban Renewal Kit) page from the Maxis website (1997 to 2000)."
+
+[[seo.descriptions]]
+prefix = "games/simclassics"
+text = "SimClassics collection page from the Maxis website (1997 to 2000)."
+
+[[seo.descriptions]]
+prefix = "tips_and_hints/techsupport/"
+text = "Maxis technical support page for SimCity Classic, SimCity 2000 or SCURK (1997 to 2000)."
+
+[[seo.descriptions]]
+prefix = "tips_and_hints/"
+text = "Maxis hints page for SimCity Classic, SimCity 2000 or SCURK (1997 to 2000)."
+
+[[seo.descriptions]]
+prefix = "the_store/"
+text = "Page from the Maxis store (1997 to 2000) about the cities that players made with SimCity, SimCity 2000 and SCURK."
+
+[[seo.descriptions]]
+prefix = "products/"
+text = "SimCity product page from the Maxis website (1997 to 2000)."
+
+
+# [[seo.languages]]                   # hreflang between language folders
+# prefix = ""
+# lang = "en"
+# default = true
+
+[versions]
+max_versions = 50
+volatile = []                         # regex of text that changes on each visit (session codes)
+not_real_titles = []                  # title text of captures that are not real pages
+not_real_text = []                    # page text of captures that are not real pages
+min_text_chars = 200
+redirects_are_pages = true             # false: a page that only redirects at once (refresh of 0 seconds) is not a version
+exclude = []                          # path prefixes with no history (forums)
+index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
+
+[placeholders]
+# The 1997 to 2000 crawls kept few images. Show a box with the alt text for
+# each image that was not archived, and not a broken-image icon.
+enabled = true
+fill = ""                             # default: [theme] body_bg
+border = ""                           # default: [theme] accent
+text = ""                             # default: [theme] body_fg
+
+[flash]
+ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+
+[localize]
+wayback_hosts = []                    # links to files on these hosts go to their capture (see the requisites tool, --external)
+
+[crosslinks]
+enabled = true
+
+[contents]
+enabled = false                       # true: make a page with a link to each recovered page
+path = "/contents/"
+banner_link = true                    # buttons HOME and ALL PAGES in the archive notice
+sections = []                         # headings for folders, for example [["/gallery/", "Galleries"]]
+labels = {}                           # names for pages with an unclear old title
+
+[checks]
+max_files = 19000
+issue_ref_patterns = []
+
+[gaps]
+dynamic = ["/cgi-bin/", "/servlet/", "/servlets/"]   # path parts of server programs (forms, chat, search)
+
+[substitute]
+hosts = []                            # sister hosts with the same paths; their files fill gaps (see the kit README)
+note = ""                             # text of the MISSING.md block; empty = the kit text
+
+[download]
+# The SimCity Classic, SimCity 2000, SCURK and Network Edition pages of the
+# Maxis website. www.maxis.com, simweb.maxis.com and ftp.maxis.com had the
+# same files, so the three hosts are one site.
+scope = [
+  "maxis.com/games/simcity",
+  "maxis.com/games/scurk",
+  "maxis.com/games/simclassics",
+  "maxis.com/products/simcity",
+  "maxis.com/products/scurk",
+  "maxis.com/simcity2000/",
+  "maxis.com/tips_and_hints/simcity",
+  "maxis.com/tips_and_hints/sc2k",
+  "maxis.com/tips_and_hints/scurk",
+  "maxis.com/tips_and_hints/techsupport/sc2k",
+  "maxis.com/tips_and_hints/techsupport/scurk",
+  "maxis.com/tips_and_hints/techsupport/city",
+  "maxis.com/tips_and_hints/askmaxis/sc",
+  "maxis.com/tips_and_hints/askmaxis/winsc",
+  "maxis.com/tips_and_hints/askmaxis/seaports",
+  "maxis.com/tips_and_hints/askmaxis/netplayers",
+  "maxis.com/the_store/creations-simcity",
+  "maxis.com/the_store/creations-scurk",
+  "simweb.maxis.com/games/simcity",
+  "simweb.maxis.com/games/scurk",
+  "simweb.maxis.com/games/simclassics",
+  "simweb.maxis.com/products/simcity",
+  "simweb.maxis.com/products/scurk",
+  "simweb.maxis.com/simcity2000/",
+  "simweb.maxis.com/tips_and_hints/simcity",
+  "simweb.maxis.com/tips_and_hints/sc2k",
+  "simweb.maxis.com/tips_and_hints/scurk",
+  "simweb.maxis.com/tips_and_hints/techsupport/sc2k",
+  "simweb.maxis.com/tips_and_hints/techsupport/scurk",
+  "simweb.maxis.com/tips_and_hints/techsupport/city",
+  "simweb.maxis.com/tips_and_hints/askmaxis/sc",
+  "simweb.maxis.com/tips_and_hints/askmaxis/winsc",
+  "simweb.maxis.com/tips_and_hints/askmaxis/seaports",
+  "simweb.maxis.com/tips_and_hints/askmaxis/netplayers",
+  "simweb.maxis.com/the_store/creations-simcity",
+  "simweb.maxis.com/the_store/creations-scurk",
+  "ftp.maxis.com/games/simcity",
+  "ftp.maxis.com/games/scurk",
+  "ftp.maxis.com/games/simclassics",
+  "ftp.maxis.com/products/simcity",
+  "ftp.maxis.com/products/scurk",
+  "ftp.maxis.com/simcity2000/",
+  "ftp.maxis.com/tips_and_hints/simcity",
+  "ftp.maxis.com/tips_and_hints/sc2k",
+  "ftp.maxis.com/tips_and_hints/scurk",
+  "ftp.maxis.com/tips_and_hints/techsupport/sc2k",
+  "ftp.maxis.com/tips_and_hints/techsupport/scurk",
+  "ftp.maxis.com/tips_and_hints/techsupport/city",
+  "ftp.maxis.com/tips_and_hints/askmaxis/sc",
+  "ftp.maxis.com/tips_and_hints/askmaxis/winsc",
+  "ftp.maxis.com/tips_and_hints/askmaxis/seaports",
+  "ftp.maxis.com/tips_and_hints/askmaxis/netplayers",
+  "ftp.maxis.com/the_store/creations-simcity",
+  "ftp.maxis.com/the_store/creations-scurk"
+]
+match_type = "domain"
+# The SimCity 3000 pages of maxis.com belong to the simcity3000 site.
+exclude = ['^https?://[^/]*maxis\.com(:80)?/games/simcity_?3000', '^https?://[^/]*maxis\.com(:80)?/products/simcity_?3000']

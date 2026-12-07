@@ -52,7 +52,7 @@ CSS = """<style>
 .vp.vp-old .vp-lab{background:%(accent)s}
 .vp .vp-msg{background:%(body_bg)s;padding:4px 8px;color:%(body_fg)s;line-height:1.35}
 .vp.vp-old .vp-msg{background:%(old_bg)s}
-.vp .vp-msg b{color:%(header_bg)s}.vp.vp-old .vp-msg b{color:%(accent)s}
+.vp .vp-msg b{color:%(strong)s}.vp.vp-old .vp-msg b{color:%(accent)s}
 .vp a{color:%(link)s}
 .vp .vp-ctl{background:%(body_bg)s;padding:3px 6px;white-space:nowrap;width:1%%;text-align:right}
 .vp.vp-old .vp-ctl{background:%(old_bg)s}
@@ -85,6 +85,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=docum
 
 THEME_DEFAULTS = {
     "button_border": None,   # default: header_bg
+    "strong": None,          # bold text in the bar and titles; default: header_bg. Use a light colour on a dark page.
     "off_border": "#B3B39C",
     "hover_bg": "#E6EFCF",
     "rule": "#9FB89F",
@@ -97,6 +98,7 @@ def theme(site):
     t = dict(THEME_DEFAULTS)
     t.update(site["theme"])
     t["button_border"] = t["button_border"] or t["header_bg"]
+    t["strong"] = t["strong"] or t["header_bg"]
     h = t["header_bg"].lstrip("#")
     if len(h) == 3:
         h = "".join(c * 2 for c in h)
@@ -318,7 +320,7 @@ def history_index(site, pages, limit):
 <style>
 body { font-family: %(font)s; font-size: 13px; max-width: 820px; margin: 24px auto;
        padding: 0 16px; color: #222; background: #fff; }
-h1 { font-size: 20px; color: %(header_bg)s; } h2 { font-size: 15px; margin: 22px 0 4px; }
+h1 { font-size: 20px; color: %(strong)s; } h2 { font-size: 15px; margin: 22px 0 4px; }
 .meta { color: #666; font-size: 12px; } li { margin: 2px 0; }
 a { color: %(link)s; }
 </style>
