@@ -94,6 +94,8 @@ All downloads go through the lanes: the direct lane and the NordVPN SOCKS exits.
    bash kit/wsk.sh make_versions simcity3000
    ```
 
+   When you change `[download] exclude` or the official dates, add `--prune`. Then the tool also removes the files from `captures/` that no version uses. It does not change the raw store.
+
 7. Put the images, scripts, Flash files, downloads and query pages into `static/`. The tool also writes `manifest.json`:
 
    ```bash
@@ -153,9 +155,11 @@ The output goes into `sites/<site>/public`. The build does these steps. When a s
 | 2 | `normalize_charset` | Changes all pages to UTF-8. |
 | 3 | `versions` | Shows the latest capture on each page. Adds the PAGE HISTORY bar and the `/history/` pages. Makes redirect pages for the other addresses of a page (for example `default.asp`). |
 | 4 | `localize` | Changes links to the original host into links to our files. Sends links to pages outside the site to the Wayback Machine. Adds `_headers` rules for `.php`, `.phtml`, `.asp`, `.aspx`, `.shtml`, `.jsp` and `.cfm` pages. |
+| 4b | `contents` | When `[contents] enabled = true`: makes a page with a link to each recovered page. The top bar of the archive notice gets the buttons **HOME** and **ALL PAGES**. Use it when the menu of the old site is a lost Flash movie. |
 | 5 | `sitemap` | Makes `sitemap.xml` and `robots.txt`. |
 | 6 | `seo` | Adds the description, canonical address, Open Graph, Twitter, hreflang and JSON-LD tags. |
 | 7 | `crosslinks` | Changes links to original hosts into links to our live sites. |
+| 7b | `placeholders` | Shows a box with the alt text for each image that was not archived. Only when `[placeholders] enabled = true`. |
 | 8 | `banner` | Adds the archive notice to each page. |
 | 9 | `flash` | Adds the Ruffle Flash player to the pages that have Flash, and to the pages with a Flash detection script (for example `MM_FlashDispatch`). |
 | 10 | `linkcheck` | Fails when an internal link or an anchor is broken. |
@@ -170,6 +174,16 @@ To run one step only, use `wsk.sh`. Add `--check` to report and not write:
 ```bash
 bash kit/wsk.sh seo <site> --check
 ```
+
+### Preview on the LAN
+
+To look at the build before it goes to Cloudflare Pages, do this command:
+
+```bash
+bash kit/wsk.sh preview <site> --port 8820
+```
+
+The preview obeys the `/*.<ext>` Content-Type rules in `_headers`, the `_redirects` lines with a fixed path, the 404 page, and the `/x` to `/x.html` rule of Cloudflare Pages. It does not do the `*` rules of `_redirects`.
 
 ### Cloudflare Pages
 
@@ -215,6 +229,12 @@ Settings for old servers, in `[site]` and `[versions]`:
 
 ## Missing content
 
+### Images that were not archived
+
+Old crawls often kept a page but not its images. Then the browser shows a broken-image icon for each image. Set `[placeholders] enabled = true` to show a box of the same size in the site colours, with the alt text of the image. The build changes only the output; `captures/` and `static/` do not change. The links around the images stay. A small script does the same for rollover images that a page script loads.
+
+### Missing addresses
+
 Old pages link to many addresses that the Internet Archive does not have. Each of these addresses must be in `known_missing.txt`, and `MISSING.md` must tell why. The `gaps` tool does this work for you.
 
 1. Build the site:
@@ -234,6 +254,24 @@ Old pages link to many addresses that the Internet Archive does not have. Each o
 The tool finds the reason for each address in the capture index and the fetch log. For example, the Internet Archive did not capture the address, or it has only redirect captures. The tool writes one block in `known_missing.txt` (`path:` and `anchor:` lines) and one block in `MISSING.md`. It does not change the other text of these files. Write your own notes outside the blocks.
 
 `[gaps] dynamic` in `site.toml` lists the path parts of server programs, for example `/cgi-bin/`. These addresses get the reason "server program".
+
+### Downloads on another host
+
+Old download pages often link to files on a different host, for example `download.microsoft.com`. To keep these files and to link them to their captures:
+
+1. Find the files and get their CDX rows. The rows go to `sites/<site>/cdx/external.cdx`:
+
+   ```bash
+   bash kit/wsk.sh requisites <site> --external download.microsoft.com
+   ```
+
+2. Download the files into the raw store:
+
+   ```bash
+   bash kit/wsk.sh download <site> --external
+   ```
+
+3. Put the host in `[localize] wayback_hosts` in `site.toml`. The build then changes each link to a file with a capture into a link to that capture. A link to a file with no capture does not change. Write these files in `MISSING.md`.
 
 ## Cross-links
 
@@ -257,6 +295,7 @@ Each site has its settings in `sites/<site>/site.toml`. The template from `new_s
 | `[banner]` | Label and era of the archive notice. |
 | `[seo]` | Site name, title suffix, share image, descriptions, game data, languages. |
 | `[versions]` | Version limit, session-code patterns, markers of captures that are not real. |
+| `[placeholders]` | On or off, and the colours of the boxes for images that were not archived. |
 | `[flash]` | Address of the Ruffle script. |
 | `[checks]` | File limit and extra issue-name patterns. |
 | `[gaps]` | Path parts of server programs, for the `gaps` tool. |
