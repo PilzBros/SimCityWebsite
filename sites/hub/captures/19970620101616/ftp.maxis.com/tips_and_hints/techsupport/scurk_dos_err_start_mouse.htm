@@ -1,0 +1,149 @@
+<HTML><HEAD><TITLE>scurk_dos_err_start_mouse.htm</TITLE></HEAD>
+
+
+
+<BODY BACKGROUND="http://www.maxis.com/products/scurk/product_background.gif">
+
+
+
+
+<IMG HEIGHT=69 WIDTH=197 SRC="http://www.maxis.com/shared/tips_and_hintsbp.jpg">
+
+<A HREF="http://www.maxis.com/shared/jump.map">
+
+<IMG HEIGHT=75 WIDTH=335 BORDER=0 SRC="http://www.maxis.com/shared/jump.jpg" ISMAP></A>
+
+<BR CLEAR=ALL>
+<IMG WIDTH=125 HEIGHT=150 SRC="http://www.maxis.com/products/scurk/box_shot.gif" ALT="Product Box Image">
+<IMG WIDTH=380 HEIGHT=80 SRC="http://www.maxis.com/products/scurk/product_title.gif" ALT="SimCity 2000 Urban Renewal Kit">
+
+<TABLE><TR><TD><IMG HEIGHT=1 WIDTH=96 SRC="http://www.maxis.com/shared/clear_line.gif"></TD><TD><BR>
+<BR>
+<P>
+<I><B>First, some stuff you need to know about DOS...</B></I>
+<P>
+<B>DOS</B> or Disk Operating System is a piece of software that helps you talk
+with your computer. Most people have either MS-DOS (from Microsoft) or PC-DOS
+(from IBM) on their machines.  DOS uses a directory tree to locate and store
+files.  DOS files have file names that are up to eight characters long, plus a
+period, plus a three letter file extension.  A typical DOS file name could be
+something like <B>FILENAME.EXT</B>.  We'll also be using a few DOS commands,
+including <B>DIR</B> (lists the contents of a directory), <B>COPY</B> (copies a
+file from one directory or another) and <B>CD</B> (change directories).
+<P>
+<I><B>What is a mouse driver?</B></I>
+<P>
+Your mouse driver is the software that lets your mouse "talk" to your computer. 
+You need a DOS mouse driver installed to use your mouse with DOS programs, and a
+Windows mouse driver installed to use your mouse with Windows.  Since Windows
+comes with and uses its own mouse drivers, you probably will never have to worry
+about them.  To run DOS programs, though, you'll need to have a DOS mouse driver
+loaded, and additionally, it will need to be compatible with the software you
+want you use your mouse with.
+<P>
+<I><B>How to find your mouse driver</B></I>
+<P>
+First, exit Windows or any other shell programs you may be running.  You should
+now be at the <B>C:&gt;</B> prompt.  If you haven't been here before, all you should
+see is a black screen and the following:
+<PRE>C:&gt;_
+</PRE>
+If your prompt says something other than just <B>C:&gt;</B>, type in
+<B>CD\{Enter}</B>.  Now you should be at the plain <B>C:&gt;</B> prompt. 
+Now, type in <B>DIR MOUSE.COM/S{Enter}</B>.  Your computer will chew
+on that for a while, then display:
+<P>
+<IMG SRC="15070.gif" ALT="dir listing">
+<P>
+The line that says "Directory of" will tell you which directory your mouse driver
+is in.  Now, type in <B>CD\[directory where your mouse driver is
+located]{Enter}</B>.  If your mouse driver is in your MOUSE directory, you would
+type in <B>CD\MOUSE{Enter}</B>.  Your prompt will now say <B>C:\MOUSE&gt;</B>.
+<P>
+<I><B>What if DIR MOUSE.COM /S doesn't find your mouse driver?</B></I>
+<P>
+Your mouse driver may not be called <B>MOUSE.COM</B>.  You can use the same
+command, <B>DIR [filename.ext] /S</B>, to find your mouse, even if it is called
+something else.  Other common names for your mouse driver are <B>MOUSE.EXE,
+LMOUSE.COM, MMOUSE.COM, LEMOUSE.COM, GMOUSE.COM and MOUSE.SYS</B>.  If you cannot
+find your mouse driver using the command <B>DIR MOUSE.COM /S</B>, try typing in
+<B>DIR ?MOUSE.COM /S{Enter*}</B>.  Putting a "?" in front of the word MOUSE will
+find all of the files on your hard drive that begin with any letter, then
+continue with MOUSE.COM.
+<P>
+<I><B>What if I still can't find my mouse driver?</B></I>
+<P>
+If you still can't find your mouse driver, try typing in <B>DIR MOUSE.*
+/S/P{Enter}</B>.  This will find all of the files on your system that include the
+word MOUSE, and end with any extension.  If you only find the files
+<B>MOUSE.INI</B> and <B>MOUSE.DRV</B>, you do not have a DOS mouse driver loaded
+on your system.  See below for your options.
+<P>
+<I><B>Okay.  I found my mouse driver.  Now what?</B></I>
+<P>
+If you're trying to copy your mouse driver onto your boot disk, once you have
+found it and used the <B>CD\[directory name]</B> command to go into the directory
+where your mouse driver is located, put your boot disk in your <B>A:</B> drive.
+Now type in <B>COPY MOUSE.COM (or whatever your mouse driver is called)
+A:{Enter}</B>.  You should get the message:
+<P>
+<PRE>	C:\MOUSE>copy mouse.com a:
+		1 file(s) copied
+	C:\MOUSE&gt;
+</PRE>
+Tada!  Your mouse driver has been copied on to your boot disk.
+<P>
+<I><B>Okay, I've done all that, and I still get the message that I don't have a
+mouse...</B></I>
+<P>
+Unfortunately, not all mouse drivers are created equal.  Some mouse drivers won't
+be recognized by our software.  The first thing to do is try running your mouse
+driver.  To do this, change directories to the directory where your mouse driver
+is loaded (<B>CD\MOUSE{Enter}</B>), then type in its name.  This should make your
+mouse driver run.  Most mouse drivers will give you information about their
+release number or version number when you run them.  In general, any mouse driver
+that refers to "<B>Dynamic Resolution</B>" in any way usually won't work with
+Maxis software.  If you are sure your mouse driver is installed, but our software
+doesn't recognize it, you will need to upgrade your mouse driver to a more recent
+release.
+<P>
+<I><B>How do I get a new mouse driver (or a DOS mouse driver at all, if there isn't
+one on my system)?</B></I>
+<P>
+You can <A href="ftp://ftp.maxis.com/pup/maxis/utils/mouse.com">download mouse.com</A>.  Download this file into your DOS directory, and then type in MOUSE to load it.</P>
+
+<CENTER><HR>
+<P>Did this solve your problem?</P>
+<A href="scurk_dos_err_start_mouse_yes.htm"><IMG src="yes.gif" BORDER Color="#ffffff"></A><A href="scurk_dos_err_start_mouse_no.htm"><IMG src="no.gif" BORDER Color="#ffffff"></A>
+</CENTER>
+
+<HR>
+<CENTER>
+
+<FONT SIZE="-1">
+
+<A HREF="/">Home</A> &#149; 
+
+<A HREF="http://www.maxis.com/tips_and_hints/tips_and_hints.html">Tips & Hints</A> &#149; 
+
+<A HREF="http://www.maxis.com/the_store/the_store.html">Store & Trading Post</A> &#149; 
+
+<A HREF="http://www.maxis.com/products/product.html">Products</A> &#149; 
+
+<A HREF="http://www.maxis.com/whats_hot/whats_hot.html">What's Hot</A> &#149; 
+
+<A HREF="http://www.maxis.com/simbusiness/simbusiness.html">Inside Maxis</A>
+
+<HR>
+
+This page copyright &#169; 1995, 1996 Maxis.  All rights reserved</A>.  Last edited 4/1/96.
+
+<BR>
+
+<A HREF="http://www.maxis.com/shared/contact.html">Contact Maxis</A>
+
+</FONT>
+
+</CENTER>
+
+</TD></TR></TABLE></BODY></HTML>

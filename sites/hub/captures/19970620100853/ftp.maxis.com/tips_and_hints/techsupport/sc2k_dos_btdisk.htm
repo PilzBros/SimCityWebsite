@@ -1,0 +1,144 @@
+<HTML><HEAD><TITLE>sc2k_dos_btdisk.htm</TITLE></HEAD>
+
+
+
+<BODY BACKGROUND="http://www.maxis.com/products/simcity2000/product_background.gif">
+
+
+
+
+<IMG HEIGHT=69 WIDTH=197 SRC="http://www.maxis.com/shared/tips_and_hintsbp.jpg">
+
+<A HREF="http://www.maxis.com/shared/jump.map">
+
+<IMG HEIGHT=75 WIDTH=335 BORDER=0 SRC="http://www.maxis.com/shared/jump.jpg" ISMAP></A>
+
+<BR CLEAR=ALL>
+<IMG WIDTH=125 HEIGHT=147 SRC="http://www.maxis.com/products/simcity2000/box_shot.gif" ALT="Product Box Image">
+<IMG WIDTH=380 HEIGHT=140 SRC="http://www.maxis.com/products/simcity2000/product_title.gif" ALT="SimCity2000">
+
+<TABLE><TR><TD><IMG HEIGHT=1 WIDTH=96 SRC="http://www.maxis.com/shared/clear_line.gif"></TD><TD><BR>
+<BR>
+Th problem that you are having is due to not enough free memory available to run SimCity 2000.  Below are instructions creating a bootdisk.  If you have OS/2, and you are getting the same message when trying to run the DOS version in OS/2, type in <KBD><B>sc2000 no_mem_chk no_intro</B></KBD> and the game should run fine.</P>
+<P>
+The following are generic instructions for making a boot disk to use with the
+SimCity 2000 for DOS.  These instructions may not work perfectly for you, but
+they are a place to start.
+<P>
+<I><B>First, check to see if you've got the Maxis Boot Disk Utility...</B></I>
+<P>
+The first thing to do is to check and see if you have the Maxis Boot Disk Utility
+with your copy of SimCity 2000.  Due to the large number of people who have
+needed to make a boot disk, we have created a utility that should do it
+automatically for you.  If you have recently purchased SimCity 2000, chances are
+you have the boot disk utility with your copy of the program.  Type in
+<B>CD\SC2000{Enter}</B> to change directories to where you have installed SimCity
+2000 -- if you've installed SimCity 2000 to another directory, substitute the
+directory name you used for SC2000.  Once you are at the prompt for SimCity 2000,
+type in <B>BOOTDISK{Enter}</B>.  If you get the message  "Welcome to the Maxis
+Boot Disk Utility...," just follow the instructions that appear on your screen,
+and when it is done, reboot your computer (hit <B>{Ctrl}{Alt}{Delete}</B> all at
+the same time, then let them all go, or hit the <B>Reset button</B>, or turn your
+computer off, wait about 10 seconds, and turn it back on) with your new boot disk
+in, and you should go directly into the program.  If you get the message <B>"Bad
+command or file name,"</B> read the instructions below, or refer to page 6 of
+your Addendum and Quickstart Guide for instructions on how to make a boot
+disk.
+<P>
+<I><B>Making a boot disk...</B></I>
+<P>
+The process for making a boot disk will be a little different on each machine,
+but we'll start with the basics. First, exit Windows and any shell programs you
+may be in entirely.  Once you are at the <B>C:&gt;</B> prompt, put a blank,
+formatted disk in your <B>A:</B> drive.  It doesn't matter what size your A:
+drive is, the boot disk must be made in that drive.  With the disk in, type in
+<B>SYS A:{Enter}</B>.  Your computer will chew on that for a while, then spit out
+the message "<B>System transferred</B>".  Now, go to the directory where your
+mouse driver is located.  On most systems, your mouse driver will be called
+<B>MOUSE.COM, MOUSE.EXE, LMOUSE.COM, or MOUSE.SYS</B>.  Copy your mouse driver
+onto your boot disk by typing in the command <B>COPY MOUSE.COM A:{Enter}</B>.  If
+you can't find your mouse driver, check the TMTT tip, "<B>How to find your DOS
+mouse driver</B>."  When it is done you will see the message "<B>1 File(s)
+copied</B>".  Next, copy your VESA driver onto your boot disk.  If you don't know
+what VESA driver to use, you can try <B>UNIVESA.EXE</B> from the
+<B>\SC2000\VESA\UNIVESA</B> directory.  If you don't need to load a VESA driver,
+don't worry about copying this file.
+<P>
+Now, type in <B>A:{Enter}</B>.  You should now be at the <B>A:&gt;</B> prompt.
+<P>
+<I><B>BE SURE YOU ARE AT THE A:&gt; PROMPT</B></I> before you proceed.  If you are
+still at the <B>C:&gt;</B> prompt, <B><U>BAD THINGS WILL HAPPEN!</U></B>
+<P>
+That being said, you should now be at the <B>A:&gt;</B> prompt.  Type in <B>COPY
+CON AUTOEXEC.BAT{Enter}</B>.  It will look like your computer has crashed -- it
+hasn't.  Just keep typing!
+<PRE>	PROMPT $P$G{Enter}
+	MOUSE (or whatever your mouse driver is called, unless its MOUSE.SYS.  
+             If its MOUSE.SYS, skip this line){Enter}
+	UNIVESA (or whatever your VESA driver is called,
+               unless you're not using one) {Enter}
+	C:{Enter}
+	CD\SC2000{Enter}
+	SC2000{Enter}
+	{F6} (the Function 6 key above your keyboard) {Enter}
+</PRE>
+When you hit the F6 key, you will see <B>^Z</B> on your screen.  When you hit the
+<B>{Enter}</B> key, your machine will say "<B>1 File(s) copied</B>", and leave
+you back at the <B>A:&gt;</B> prompt.
+<P>
+If you are using <B>MOUSE.SYS</B>, you will also need to make a <B>CONFIG.SYS</B>
+file on your boot disk.  Type in <B>COPY CON CONFIG.SYS{Enter}</B>.  Again, it
+will look like your computer has crashed.
+<P>
+Again, you are at the A:&gt; prompt, right?
+<P>
+Enter the following:
+<PRE>	DEVICE=A:\MOUSE.SYS{Enter}
+	FILES=30{Enter}
+	{F6}{Enter}
+</PRE>
+
+Again, you'll see "<B>1 File(s) copied</B>", and be back at the <B>A:&gt;</B> prompt.
+<P>
+Now, reboot your computer (hit <B>{Ctrl}{Alt}{Delete}</B>, or hit your
+<B>Reset button</B>, or just turn the power off, wait about 10 seconds,
+and turn the power back on).  Leave the boot disk you just made in your
+<B>A:&gt;</B> drive.  If we did everything right, you should restart and
+go directly into the game.
+
+<CENTER><HR>
+<P>Did this solve your problem?</P>
+<A href="sc2k_dos_btdisk_yes.htm"><IMG src="yes.gif" BORDER Color="#ffffff"></A>
+<A href="sc2k_dos_btdisk_no.htm"><IMG src="no.gif" BORDER Color="#ffffff"></A>
+</CENTER>
+
+<HR>
+<CENTER>
+
+<FONT SIZE="-1">
+
+<A HREF="/">Home</A> &#149; 
+
+<A HREF="http://www.maxis.com/tips_and_hints/tips_and_hints.html">Tips & Hints</A> &#149; 
+
+<A HREF="http://www.maxis.com/the_store/the_store.html">Store & Trading Post</A> &#149; 
+
+<A HREF="http://www.maxis.com/products/product.html">Products</A> &#149; 
+
+<A HREF="http://www.maxis.com/whats_hot/whats_hot.html">What's Hot</A> &#149; 
+
+<A HREF="http://www.maxis.com/simbusiness/simbusiness.html">Inside Maxis</A>
+
+<HR>
+
+This page copyright &#169; 1995, 1996 Maxis.  All rights reserved</A>.  Last edited 4/1/96.
+
+<BR>
+
+<A HREF="http://www.maxis.com/shared/contact.html">Contact Maxis</A>
+
+</FONT>
+
+</CENTER>
+
+</TD></TR></TABLE></BODY></HTML>

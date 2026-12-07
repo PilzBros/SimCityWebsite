@@ -32,7 +32,7 @@ The pages that this page links to are recovered pages. They come from captures i
 <tr>
 <td>
 <font face="Arial, Helvetica, sans-serif" size="2">
-<p>Maxis made an official website for each SimCity game. These websites are not on the internet now.
+<p>Each SimCity game had an official website from Maxis or Electronic Arts. These websites are not on the internet now.
 We rebuilt each website from its captures in the Internet Archive.
 Each page shows its latest capture from the time when the website was official.
 Each recovered page has a PAGE HISTORY bar. Use this bar to see the older captures of the page.</p>
@@ -72,7 +72,7 @@ Each recovered page has a PAGE HISTORY bar. Use this bar to see the older captur
 Maxis put these pages on <code>www.maxis.com</code>, <code>simweb.maxis.com</code> and <code>ftp.maxis.com</code>.</p>
 <ul>
 {{- range .Site.Data.hub.local }}
-<li><a href="{{ .url }}">{{ .label }}</a>{{ with .note }} &ndash; {{ . }}{{ end }}</li>
+<li><a href="{{ .url }}">{{ .label }}</a>{{ with .note }} ({{ . }}){{ end }}{{ with .links }} &ndash; {{ range $i, $l := . }}{{ if $i }} | {{ end }}<a href="{{ $l.url }}">{{ $l.label }}</a>{{ end }}{{ end }}</li>
 {{- end }}
 </ul>
 </font>

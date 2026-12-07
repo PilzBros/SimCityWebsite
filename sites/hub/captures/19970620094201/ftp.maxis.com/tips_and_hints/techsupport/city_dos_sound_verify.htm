@@ -1,0 +1,184 @@
+<HTML><HEAD><TITLE>city_dos_sound_verify.htm</TITLE></HEAD>
+
+
+
+<BODY BACKGROUND="http://www.maxis.com/products/simcity/product_background.gif">
+
+
+
+
+<IMG HEIGHT=69 WIDTH=197 SRC="http://www.maxis.com/shared/tips_and_hintsbp.jpg">
+
+<A HREF="http://www.maxis.com/shared/jump.map">
+
+<IMG HEIGHT=75 WIDTH=335 BORDER=0 SRC="http://www.maxis.com/shared/jump.jpg" ISMAP></A>
+
+<BR CLEAR=ALL>
+<IMG WIDTH=125 HEIGHT=147 SRC="http://www.maxis.com/products/simcity/box_shot.gif" ALT="Product Box Image">
+<IMG WIDTH=380 HEIGHT=140 SRC="http://www.maxis.com/products/simcity/product_title.gif" ALT="SimCity">
+
+
+<TABLE><TR><TD><IMG HEIGHT=1 WIDTH=96 SRC="http://www.maxis.com/shared/clear_line.gif"></TD><TD><BR>
+
+<P>
+The message you are getting on installation of SimCity Classic 
+for DOS, SimCity 2000 for DOS, or SimFarm for DOS is related to the 
+way our installer detects sound cards.  If you have a sound card 
+in your machine, and got the message <B>Verification : FAILED!</B> 
+when you selected your card for sound effects, read on.  We won't be 
+changing the settings for your sound card, just setting up our 
+program to recognize your sound card at the settings it currently has.
+<P>
+<I><B>How to change your sound card settings without reinstalling 
+the program from disk...</B></I>
+<BR>
+First, exit Windows and any other shell programs you may be 
+running.  Now, change directories to the directory where you have 
+installed the program.  If you used the default installation for 
+SimCity Classic, type in <B>CD\SIMCITY{Enter}</B>.  If you have 
+SimCity 2000, type in <B>CD\SC2000{Enter}</B>.  If you are running 
+SimFarm, type in <B>CD\SIMFARM{Enter}</B>.  You should now be at the 
+prompt where you would normally start the program.  If you are 
+running SimCity Classic, type in <B>SETTINGS{Enter*}</B>, or if you are 
+running SimCity 2000 or SimFarm, type in <B>INSTALL{Enter}</B>.  
+You will now enter a settings utility program.
+<P>
+<I><B>If you are running SimCity Classic...</B></I>
+<BR>
+If you're running SimCity Classic, you will now need to select all 
+of the settings for your program.  Choose the correct video display 
+type, then choose the correct sound card for music.  When you choose 
+your sound card for sound effects, you will get the message 
+"Verification : FAILED!".  Proceed to the section below on 
+changing your sound card settings.
+<P>
+<I><B>If you are running SimCity 2000...</B></I>
+<BR>
+Just hit continue, and you will see a screen that tells you what your 
+copy of SimCity 2000 is set up for.  Choose <B>Change SFX</B> or <B>Change 
+Sound Effects</B>, depending on what version of installer you have.  
+Choose the correct sound card, and when you get the message 
+"Verification : FAILED!", proceed to the section below on changing 
+your sound card settings.
+<P>
+<I><B>If you are running SimFarm...</B></I><BR>
+When you type in <B>INSTALL{Enter}</B>, you will enter the SimFarm 
+Sound Card Settings Utility.  Choose the correct sound card for 
+music, then for sound effects.  When you get the message 
+"Verification : FAILED!", proceed to the section below on 
+changing your sound card settings.
+<P>
+<I><B>Changing your sound card settings...</B></I>
+<BR>
+When you get the message "Verification : FAILED!", 
+click on the <B>Change Settings</B> button.  This will bring up a 
+dialog box which allows you to tell our program what your sound card 
+settings are.  Click just in the box that says <B>IRQ</B>, and type 
+in <B>5{Enter}</B>, then click on <B>Continue</B>.  You should 
+now get "Verification : OK".
+<P>
+<I><B>If you still get "Verification : FAILED!" when you change your IRQ...</B></I>
+<BR>
+If you still get the "Verification : FAILED!" message when you change your 
+IRQ setting, click <B>Continue</B> anyway, and exit out of the settings 
+utility program.  Once you are back out at the DOS prompt, type in 
+<B>SET{Enter}</B>.  You will see a listing of the <I>environmental 
+variables</I> (cute techno-phrase you don't have to remember) your 
+system sets when you start it up, like the one below:
+<PRE>
+SHELL=C:\4DOS\4DOS.COM
+BLASTER=A220 I5 D1 T4
+SOUND=C:\SB16
+COMSPEC=C:\4DOS\4DOS.COM
+TEMP=C:\TEMP
+PROMPT=$P$G
+</PRE>
+
+Most sound cards use a line that says <B>BLASTER=</B>, which shows 
+the interrupt settings for your card.  The <B>A</B> setting is your 
+card's IO address, the <B>I</B> setting is your card's IRQ, and the 
+<B>D</B> setting is your card's DMA.  There are generally other 
+settings as well.  If you have certain types of Sound Blaster-compatible 
+cards, there may be a <B>GALAXY=</B> or <B>G2KAUDIO=</B> statement.  In 
+any case, write down what the <B>A, I,</B> and <B>D</B> settings are.  
+Go back in to the settings utility program.  Our default settings for 
+the installer are <B>A220 I7 D1</B>.  If your settings are different, 
+change <B><I>only the settings for your card that are different</I></B>.  
+If you have settings that are the same, don't change those settings in 
+the <B>Change Settings</B> dialog box.
+<P>
+
+<I><B>If you have a Pro Audio Spectrum or Jazz 16 card from Media Vision...</B></I>
+<BR>
+Sound cards made by Media Vision do Sound Blaster emulation, but in most 
+cases should be set to support in <I>native </I>mode.  SimCity Classic, 
+SimCity 2000, and SimFarm for DOS all support the Pro Audio Spectrum and 
+Pro Audio Spectrum 16 sound cards in native mode.  If you have one of 
+these cards, or the Jazz 16 card from Gateway 2000, please set your 
+sound card selection to <B>Pro Audio Spectrum</B> or <B>Pro Audio Spectrum 
+16</B> rather than Sound Blaster or Sound Blaster 16.
+<P>
+<I><B>How to determine the settings for a Pro Audio Spectrum sound card...</B></I>
+<BR>
+If you've got a Pro Audio Spectrum, your card will be set using a 
+<I>device driver</I> in your <B>CONFIG.SYS</B> file.  To determine 
+what your settings are, go to the plain C: prompt by typing in <B>
+CD\{Enter}</B>, then type in <B>TYPE CONFIG.SYS{Enter}</B>.  Look 
+for the line that includes <B>MVSOUND.SYS</B>.  It will look something like this:
+<PRE>
+DEVICE=C:\PROAUDIO\MVSOUND.SYS D:1 Q:7 S:1,220,1,5 M:0 J:1
+</PRE>
+The <B>D:</B> setting is your card's DMA, and the <B>Q:</B> 
+setting is your card's IRQ.  The IO address for Pro Audio cards is always 
+set to 220.  Although the rest of these settings aren't important to us, 
+the <B>S:</B> setting shows your card's interrupts for Sound Blaster 
+emulation, the <B>M:</B> setting shows MPU-401 emulation enabled or disabled, 
+and the <B>J:</B> setting shows joystick port enabled or disabled.  Most Maxis 
+software will have difficulties if your DMA settings are set to anything 
+other than D: 1 or 3 (1 is preferred) and Q: 7 or 5 (7 is preferred).  
+If you aren't set to those settings, please refer to the documentation 
+that came with your sound card for information on changing your sound 
+card's setup.
+<P>
+<I><B>Other Sound Cards...</B></I><BR>
+If you have trouble with your sound card, and it is not a real-and-actual 
+Sound Blaster, made by Creative Labs, please contact your computer or sound 
+card manufacturer for more information on making your sound card appear more 
+like a real Sound Blaster.
+
+<CENTER><HR>
+<P>Did this solve your problem?</P>
+<A href="city_dos_sound_verify_yes.htm"><IMG src="yes.gif" BORDER Color="#ffffff"></A>
+<A href="city_dos_sound_verify_no.htm"><IMG src="no.gif" BORDER Color="#ffffff"></A>
+</CENTER>
+ 
+<HR>
+<CENTER>
+
+<FONT SIZE="-1">
+
+<A HREF="/">Home</A> &#149; 
+
+<A HREF="http://www.maxis.com/tips_and_hints/tips_and_hints.html">Tips & Hints</A> &#149; 
+
+<A HREF="http://www.maxis.com/the_store/the_store.html">Store & Trading Post</A> &#149; 
+
+<A HREF="http://www.maxis.com/products/product.html">Products</A> &#149; 
+
+<A HREF="http://www.maxis.com/whats_hot/whats_hot.html">What's Hot</A> &#149; 
+
+<A HREF="http://www.maxis.com/simbusiness/simbusiness.html">Inside Maxis</A>
+
+<HR>
+
+This page copyright &#169; 1995, 1996 Maxis.  All rights reserved</A>.  Last edited 4/1/96.
+
+<BR>
+
+<A HREF="http://www.maxis.com/shared/contact.html">Contact Maxis</A>
+
+</FONT>
+
+</CENTER>
+
+</TD></TR></TABLE></BODY></HTML>

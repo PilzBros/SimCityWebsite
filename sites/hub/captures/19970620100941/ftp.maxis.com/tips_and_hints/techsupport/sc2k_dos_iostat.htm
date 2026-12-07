@@ -1,0 +1,147 @@
+<HTML><HEAD><TITLE>sc2k_dos_iostat.htm</TITLE></HEAD>
+
+
+
+<BODY BACKGROUND="http://www.maxis.com/products/simcity2000/product_background.gif">
+
+
+
+
+<IMG HEIGHT=69 WIDTH=197 SRC="http://www.maxis.com/shared/tips_and_hintsbp.jpg">
+
+<A HREF="http://www.maxis.com/shared/jump.map">
+
+<IMG HEIGHT=75 WIDTH=335 BORDER=0 SRC="http://www.maxis.com/shared/jump.jpg" ISMAP></A>
+
+<BR CLEAR=ALL>
+<IMG WIDTH=125 HEIGHT=147 SRC="http://www.maxis.com/products/simcity2000/box_shot.gif" ALT="Product Box Image">
+<IMG WIDTH=380 HEIGHT=140 SRC="http://www.maxis.com/products/simcity2000/product_title.gif" ALT="SimCity2000">
+
+<TABLE><TR><TD><IMG HEIGHT=1 WIDTH=96 SRC="http://www.maxis.com/shared/clear_line.gif"></TD><TD><BR>
+<BR>
+<P>
+The exact steps you will need to take to remedy the <B>I/O Status
+Error</B> problem you are having with SimCity 2000 will depend on what
+version of SmartDrive you are running on your system.  First, go to the
+plain C: prompt by exiting Windows or any other shell program you may
+be using.  To get the plain C: prompt, type in <B>CD\{Enter}</B>.  When
+you are at the plain C: prompt, type in <B>SMARTDRV /?{Enter}</B>.  You
+will get a long list of options for SmartDrive.  Look to see if you have an
+option for "<B>[/X]</B> - Disables write-behind caching."  The steps you
+will need to take below will be determined by whether or not you have
+the <B>/X</B> option available with your version of SmartDrive.
+<P>
+Once you have determined whether you have the <B>/X</B> option
+available or not,  you are going to need to make a change to your
+AUTOEXEC.BAT file to disable <I>write-behind caching</I>.  Follow the
+steps below to make the necessary change.  Doing so should not
+adversely affect any other program you run, and in fact, it may solve
+some problems you may have been experiencing with other software.
+<P>
+First, go to the C:&gt; prompt.  If you are in Windows, exit Windows
+completely.  If your prompt says anything other than C:&gt;, type in
+<B>CD\{Enter}</B>.  Now, type in <B>EDIT AUTOEXEC.BAT{Enter}</B>. This will
+take you into the DOS Editor, with your <B>AUTOEXEC.BAT</B> file
+displayed.  Find the line that includes <B>SMARTDRV.EXE</B>, and go to the
+very end of that line with your arrow keys.  This line will probably be
+near the top of your <B>AUTOEXEC.BAT</B>, and will look something like
+this:
+<PRE>C:\DOS\SMARTDRV.EXE
+</PRE>
+It may look different on your system, or it may have a whole bunch of
+<I>LH/L:0483/R</I> in front of it, but the important thing is that it will
+include <B>SMARTDRV.EXE</B>.
+<P>
+<I><B>If you do not have the /X option with SmartDrive...</B></I>
+<P>
+If you do not have the /X option with your version of SmartDrive, add the
+following to the line that loads SmartDrive in your <B>AUTOEXEC.BAT</B> file. 
+There may be additional information before or after the line that loads
+SmartDrive, or additional switches at the end of the line.  The changes we want
+to make need to go just after the <B>.EXE</B> in the SmartDrive line.
+<PRE>	C:\WINDOWS\SMARTDRV.EXE A B C [anything else]
+-or-
+	C:\DOS\SMARTDRV.EXE A B C [anything else]
+</PRE>
+If you have a D: drive, or are running SimCity 2000 on a drive other than the C:
+drive, include <B>D (E, etc.)</B> at the end of that line as well.
+<P>
+<I><B>If you have the /X option with SmartDrive...</B></I>
+<P>
+If you have the /X option with SmartDrive, add the following to the line that
+loads SmartDrive in your <B>AUTOEXEC.BAT</B> file. There may be additional
+information before or after the line that loads SmartDrive, or additional
+switches at the end of the line.  Again, the changes we want to make need to go
+at the very end of the SmartDrive line, after any other information that may
+already be there.
+<PRE>	C:\WINDOWS\SMARTDRV.EXE [anything else] <B>/X</B>
+-or-
+	C:\DOS\SMARTDRV.EXE [anything else] <B>/X</B>
+</PRE>
+
+<P>
+Once you have made these changes, we will need to save the file and exit the DOS
+Editor.  To do this, hit <B>{Alt}{F}</B>.  This will bring down the <B>F</B>ile
+menu (see right). Hit <B>{X}</B> for E<B>x</B>it.  The DOS Editor will tell you
+"<I>Loaded file is not saved, save it now?</I>"  Just hit <B>{Enter}</B> for
+Yes.
+<P>
+Now, reboot your computer (hit <B>{Ctrl}{Alt}{Delete}</B> all at the same time,
+then let them all go, or hit the <B>reset</B> button, or turn your computer off,
+wait about 10 seconds, and turn it back on) so the changes we've made can take
+effect, and watch for any unusual error messages.  You should not have any, but
+if you do, go back in to the DOS Editor and make sure that you have entered the
+above changes correctly.
+<P>
+
+<I><B>An easier way to do things...</B></I>
+<P> 
+If you are more comfortable with Windows, you can use <B>Sysedit</B> to make
+changes to your system configuration files.  Just chose <B>File, Run</B>.  For
+the command line, type in <B>sysedit</B>, then click on <B>OK</B>.  You'll need
+to make the same changes as we've described above, but using Sysedit may be an
+easier method.  Again, you will need to reboot your system before the changes
+you've made will take effect.
+<P>
+<I>Disabling write-behind caching</I> should ensure that you no longer get I/O
+Status Errors.  Unfortunately, if you got the message while you were saving a
+city, it is unlikely that you will be able to get that city back.  On the other
+hand, now that the change is made, you should be able to run SimCity 2000 and
+save your cities without further difficulty.
+
+<CENTER><HR>
+<P>Did this solve your problem?</P>
+<A href="sc2k_dos_iostat_yes.htm"><IMG src="yes.gif" BORDER Color="#ffffff"></A>
+<A href="sc2k_dos_iostat_no.htm"><IMG src="no.gif" BORDER Color="#ffffff"></A>
+</CENTER>
+
+<HR>
+<CENTER>
+
+<FONT SIZE="-1">
+
+<A HREF="/">Home</A> &#149; 
+
+<A HREF="http://www.maxis.com/tips_and_hints/tips_and_hints.html">Tips & Hints</A> &#149; 
+
+<A HREF="http://www.maxis.com/the_store/the_store.html">Store & Trading Post</A> &#149; 
+
+<A HREF="http://www.maxis.com/products/product.html">Products</A> &#149; 
+
+<A HREF="http://www.maxis.com/whats_hot/whats_hot.html">What's Hot</A> &#149; 
+
+<A HREF="http://www.maxis.com/simbusiness/simbusiness.html">Inside Maxis</A>
+
+<HR>
+
+This page copyright &#169; 1995, 1996 Maxis.  All rights reserved</A>.  Last edited 4/1/96.
+
+<BR>
+
+<A HREF="http://www.maxis.com/shared/contact.html">Contact Maxis</A>
+
+</FONT>
+
+</CENTER>
+
+</TD></TR></TABLE></BODY></HTML>
