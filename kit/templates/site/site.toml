@@ -96,9 +96,15 @@ fill = ""                             # default: [theme] body_bg
 border = ""                           # default: [theme] accent
 text = ""                             # default: [theme] body_fg
 spacers = []                          # more file names of spacer images, for example ["P2.gif"]
+# A menu of links for a lost Flash menu (needs flash = true). The key is the file name
+# of the .swf; the bar says "MENU (NOT ORIGINAL)". For example:
+# [placeholders.menus]
+# "nav.swf" = [["HOME", "/index.html"], ["NEWS", "/news.html"]]
 
 [flash]
 ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+autoplay = "auto"                     # "on": start each movie with no click (muted until a click)
+unmute_overlay = "visible"            # "hidden": no mute icon over a muted movie
 
 [localize]
 wayback_hosts = []                    # links to files on these hosts go to their capture (see the requisites tool, --external)
@@ -130,3 +136,4 @@ note = ""                             # text of the MISSING.md block; empty = th
 scope = []                            # host or host/path, for example ["simcity.com"]
 match_type = "domain"
 exclude = []                          # regex of original URLs to skip
+store_only = []                       # regex of original URLs to download into the raw store, but not to put on the site
