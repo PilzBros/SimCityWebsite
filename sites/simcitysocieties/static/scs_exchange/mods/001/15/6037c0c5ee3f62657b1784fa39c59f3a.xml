@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- Begin our road record -->
+<Road style="Happyland City Street With Trash" extends="TemplateStreet" stringid="UI_HAPPYLAND_CITY_STREET_WT" hiddenatstart="false" environmentBG="Exterior Urban">
+
+	  <!-- *************************************************************************** -->
+	  <!-- List of traits for this road. -->
+	  <TraitList>
+	
+		<!-- Must have our travel speed of the road -->
+		<Trait name="Velocity" value="18"/>   
+		
+		<!-- Should we map to terrain? -->
+		<Trait name="MapToTerrain" value="true"/>		  
+
+		<!-- cost to build a segment -->
+		<Trait name="Cost" value="5"/>	
+	
+		<!-- What is our picture for our road -->
+		<Trait name="Portrait" value="SC5BP_CityStreetFunCity"/>
+	
+		<!-- Turn lane -->
+		<Trait name="TurnLane" texture="SC5A_Cobblestone Turn" size="4"/>
+	
+	    <!-- Sidewalk. Width is % across the entire road. (ie: 0.125 = each sidewalk is 12.5% of the roads total width) -->
+	    <Trait name="Sidewalk" height="0.06" width_percent="0.125"/>
+	<Trait name="ProfileCategory" value=""/>
+<Trait name="AmbientsAffectedByProfiles" value="false"/>
+	    <!-- Done the trait list -->
+	  </TraitList>
+
+	<!-- *************************************************************************** -->
+	<Texture 	type="ENVIRONMENT_DEFAULT"				texture="SC5A_Cobblestone Straight" ground_id="0" ground_margin="1"/>
+	<Sidewalk 	type="ENVIRONMENT_DEFAULT"				texture="SC5A_Road Curb_Bright"/>
+	
+	<!-- Transition from our street to country road, based on environment -->	
+	<TextureTransition type="ENVIRONMENT_DEFAULT"				texture="SC5A_Cobblestone to Country" 			bump_map="SC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_ALPINE"				texture="SC5A_Cobblestone to Country_Alpine" 	bump_map="SC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_DESERT"				texture="SC5A_Cobblestone to Country_Desert" 	bump_map="SC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_SAVANNAH"				texture="SC5A_Cobblestone to Country_Savannah" 	bump_map="SC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TEMPERATE_COAST"		texture="SC5A_Cobblestone to Country" 			bump_map="SC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TEMPERATE_MOUNTAINS"	texture="SC5A_Cobblestone to Country" 			bump_map="SC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TROPICAL"				texture="SC5A_Cobblestone to Country_Lush" 		bump_map="SC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TROPICAL_COAST"		texture="SC5A_Cobblestone to Country_Lush" 		bump_map="SC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TUNDRA"				texture="SC5A_Cobblestone to Country_Tundra"	bump_map="SC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_BLANK"					texture="SC5A_Cobblestone to Country" 			bump_map="SSC5A_Cobblestone to Country_Bump" specular_map="SC5A_Cobblestone to Country_Spec" ground_id="1" ground_margin="0"/>	
+	
+	<AmbientList>
+
+		
+		<Ambient extends="DefaultStreetLightLeft" model="SC5PR_Candy_Cane_Lamppost" >
+			<Position from="left" to="right" location="left" offsety="0.45"/>
+			<Orientation yawfrom="left" yawto="right" pitchtype="none" rolltype="none"/>
+		</Ambient>
+			
+		<Ambient extends="DefaultStreetLightRight" model="SC5PR_Candy_Cane_Lamppost">
+			<Position from="right" to="left" location="right" offsety="0.45"/>
+			<Orientation yawfrom="right" yawto="left" pitchtype="none" rolltype="none"/>
+		</Ambient>
+
+		<Ambient extends="DefaultFireHydrant" model="SC5PR_Polkadotted_Firehydrant" scale = "0.7">
+			<Position from="left" to="right" location="left" offsety="0.40"/>
+		</Ambient>
+
+		<Ambient extends="DefaultFireHydrant" model="SC5PR_Polkadotted_Firehydrant" scale = "0.7">
+			<Position from="right" to="left" location="right" offsety="0.40"/>
+		</Ambient>
+
+		<Ambient extends="DefaultManhole" model="SC5PR_Red_manholecover">
+		</Ambient>
+
+		<Ambient extends="DefaultPhoneBooth" model = "SC5PR_FunPhoneBooth">>
+			<Position from="left" to="right" location="left" offsety="0.1"/>
+			<Orientation yawfrom="right" yawto="left" pitchtype="none" rolltype="none"/>
+			<!-- Sample of removing a rule extended from our parent -->
+			<!--<PlacementRule rule="slope" affect="void"/>-->
+		</Ambient>
+
+		<Ambient extends="DefaultPhoneBooth2" model = "SC5PR_FunPhoneBooth">
+			<Position from="right" to="left" location="right" offsety="0.1"/>
+			<Orientation yawfrom="left" yawto="right" pitchtype="none" rolltype="none"/>
+		</Ambient>
+
+		<Ambient extends="DefaultRoadEnd" model="SC5PR_Roadend_City">	
+	    </Ambient>
+
+
+		<!-- trash -->
+		<Ambient extends="DefaultSplitGarbages">
+			<Position from="left" to="right" location="left" offsety="0.4"/>
+		</Ambient>
+
+		<Ambient extends="DefaultSplitGarbages">
+			<Position from="right" to="left" location="right" offsety="0.4"/>
+		</Ambient>
+		<!-- trash ends -->
+
+
+
+
+
+
+	    
+		<!-- Bridge -->
+		<Ambient extends="DefaultBridge" model="SC5BR_Funcity_Bridge">
+		</Ambient>	
+		
+		<!-- Bridge ends -->
+		<Ambient extends="DefaultBridgeEnd">
+		</Ambient>				    
+
+	</AmbientList>
+
+
+	<!-- *************************************************************************** -->
+	<Intersections >
+	
+		<!-- 4Way intersection data -->
+		<Intersection name="FourWay">
+			
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Cobblestone Intersection" ground_id="0" ground_margin="1"/>
+			
+			<Ambient type="StopLight" model="SC5PR_4way_Happyland_1" scale="0.5">
+				<Position location="center"/>
+				<Orientation yawto="left"/>
+			</Ambient>    
+			
+		</Intersection>
+		
+		
+		<!-- Corner intersection data -->
+		<Intersection name="Corner">
+
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Cobblestone Corner" ground_id="0" ground_margin="1"/>
+
+		<Ambient extends="DefaultCorner" model = "SC5PR_Road_Corner_FunCity">
+		</Ambient>		
+			
+			<Lane name="Inner" push_front="-0.6" push_left="0.6"/>
+			<Lane name="Outer" push_front="-0.5" push_left="0.5"/>
+			<Lane name="Breakdown" push_front="-0.5" push_left="0.5"/>					
+			
+		</Intersection>
+		
+		
+		<!-- Dead-End intersection data -->
+		<Intersection name="DeadEnd">
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Cobblestone Intersection" ground_id="0" ground_margin="1"/>
+		</Intersection>
+		
+		
+		<!-- T intersection data -->
+		<Intersection name="TCross">	
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Cobblestone T-Intersection" ground_id="0" ground_margin="1"/>
+
+		<!-- Stop Sign BackRight corner -->			
+			<Ambient type="StopLight" model="SC5PR_3way_Happyland_1" scale="0.5">
+				<Position location="center" offsety="0"/>
+			<Orientation yawto="front" pitchtype="road" rolltype="road"/>
+			</Ambient>
+						
+		</Intersection>
+	
+
+	</Intersections>
+
+
+</Road>

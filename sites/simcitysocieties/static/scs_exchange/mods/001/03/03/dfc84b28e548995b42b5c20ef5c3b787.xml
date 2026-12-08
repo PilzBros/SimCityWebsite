@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+
+<!-- Begin our road record -->
+<Road style="Country Road Small Town 2" extends="TemplateStreet" stringid="UI_COUNTRY_ROAD_SMALL_TOWN_2" hiddenatstart="false" environmentBG="Exterior Rural">
+
+	<!-- *************************************************************************** -->	
+	<!-- List of traits for this road. -->
+	<TraitList>
+	
+		<!-- Must have our travel speed of the road -->
+		<Trait name="Velocity" value="12"/>
+		
+		<!-- Should we map to terrain? -->
+		<Trait name="MapToTerrain" value="true"/>
+
+		<!-- cost to build a segment -->
+		<Trait name="Cost" value="2"/>	
+		
+		<!-- What is our size of road -->
+		<Trait name="Size" width="4" depth="1"/>
+		
+		<!-- Priority for this style -->
+		<Trait name="style_priority" value="1"/>		
+		
+		<!-- country -->
+		<Trait name="ProfileCategory" value="country"/>		
+		
+		<!-- What is our picture for our road -->
+		<Trait name="Portrait" value="SC5BP_CountryRoad"/>
+		
+		<!-- Shrink our road, we split this and apply it to both sides -->
+		<!--<Trait name="RoadShrinkPerSide" value="1.0"/>-->
+		
+		<!-- almost everything is affected by profiles changing, except us. -->
+		<Trait name="AmbientsAffectedByProfiles" value="false"/>		
+		
+		<!-- Sidewalk. Width is % across the entire road. (ie: 0.125 = each sidewalk is 12.5% of the roads total width) -->
+		<Trait name="Sidewalk" height="0.000" width_percent="0.1" begin_road_after_sidewalk="false"/>
+		
+		<!-- Construction texture, should use a basic dirt -->
+	<Trait name="Construction_Texture" texture="SC5A_Countryroadconstruction" bump="SC5A_Countryroadconstruction_Bump"/>
+		<Trait name="ProfileCategory" value=""/>
+<Trait name="AmbientsAffectedByProfiles" value="false"/>
+	<!-- Done the trait list -->
+	</TraitList>
+	
+	
+	<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Country Straight" ground_id="1" ground_margin="1"/>
+	<Texture type="ENVIRONMENT_ALPINE"				texture="SC5A_Country Straight_Alpine" ground_id="1" ground_margin="1"/>
+	<Texture type="ENVIRONMENT_DESERT"				texture="SC5A_Country Straight_Desert" ground_id="1" ground_margin="1"/>
+	<Texture type="ENVIRONMENT_SAVANNAH"			texture="SC5A_Country Straight_Savannah" ground_id="1" ground_margin="1"/>
+	<Texture type="ENVIRONMENT_TEMPERATE_COAST"		texture="SC5A_Country Straight" ground_id="1" ground_margin="1"/>
+	<Texture type="ENVIRONMENT_TEMPERATE_MOUNTAINS"	texture="SC5A_Country Straight" ground_id="1" ground_margin="1"/>
+	<Texture type="ENVIRONMENT_TROPICAL"			texture="SC5A_Country Straight_Lush" ground_id="1" ground_margin="1"/>
+	<Texture type="ENVIRONMENT_TROPICAL_COAST"		texture="SC5A_Country Straight_Lush" ground_id="1" ground_margin="1"/>
+	<Texture type="ENVIRONMENT_TUNDRA"				texture="SC5A_Country Straight_Tundra" ground_id="1" ground_margin="1"/>
+	<Texture type="ENVIRONMENT_BLANK"				texture="SC5A_Country Straight" ground_id="1" ground_margin="1"/>
+	
+	<Sidewalk type="ENVIRONMENT_DEFAULT"			texture="SC5A_Country Side" 		/>
+	<Sidewalk type="ENVIRONMENT_ALPINE"				texture="SC5A_Country Side_Alpine" 	/>
+	<Sidewalk type="ENVIRONMENT_DESERT"				texture="SC5A_Country Side_Desert" 	/>
+	<Sidewalk type="ENVIRONMENT_SAVANNAH"			texture="SC5A_Country Side_Savannah"/>
+	<Sidewalk type="ENVIRONMENT_TEMPERATE_COAST"	texture="SC5A_Country Side" 		/>
+	<Sidewalk type="ENVIRONMENT_TEMPERATE_MOUNTAINS" texture="SC5A_Country Side" 		/>
+	<Sidewalk type="ENVIRONMENT_TROPICAL"			texture="SC5A_Country Side_Lush" 	/>
+	<Sidewalk type="ENVIRONMENT_TROPICAL_COAST"		texture="SC5A_Country Side_Lush" 	/>
+	<Sidewalk type="ENVIRONMENT_TUNDRA"				texture="SC5A_Country Side_Tundra" 	/>
+	<Sidewalk type="ENVIRONMENT_BLANK"				texture="SC5A_Country Side" 		/>		
+	
+	<ConstructionAmbient name="sawhorse" model="SC5PC_Sawhorse"/>
+	<ConstructionAmbient name="piled_debri" model="SC5PC_Piled_Debris"/>	
+	
+	<!-- Remove -->
+	<ConstructionAmbient name="oil_drum" model=""/>	
+	<ConstructionAmbient name="orange_cone" model=""/>
+
+	
+	<!-- ************************************************************************** -->
+	<!-- On a regular road, these are the ambients we can place 	-->
+	<AmbientList>
+
+	<Ambient name="DefaultMarkerLeft" type="leftmarker" category="lighting" model="SC5PR_Marker_Country" chance="1.0" scale="0.5">
+		<Position from="right" to="left" location="left" offsety="0.0"/>
+		<Orientation yawfrom="right" yawto="left" pitchtype="none" offsetpitch="rand(0.2, 0.4)" rolltype="none"/>
+	
+		<PlacementRule rule="water" 	aspect="exists" 		value="true" 			affect="invalid"/>
+		<PlacementRule rule="type" 		aspect="exists"  		value="leftmarker" 			affect="invalid"	number="7" valid_group="FacingDifferent"/>
+		<PlacementRule rule="slope" 	aspect="greaterthan" 	value="0.5" 			affect="invalid"/>		
+	</Ambient>
+	
+	<!-- Bridge -->
+	<Ambient extends="DefaultBridgeSuspensionBridge" model = "SC5BRC_Covered_Bridge_Deck">
+		<PlacementRule rule="category" 	aspect="exists"  		value="bridge_suspension_bridges" 	affect="invalid"	number="0" invalid_group="roadway"/>
+		<Position from="center" to="center" location="center" offsetz="0.11"/>
+	</Ambient>
+
+	<Ambient extends="DefaultBridgeSuspensionTower" model = "SC5BRC_Covered_Bridge">
+		<PlacementRule rule="category" 	aspect="exists"  		value="bridge_suspension_towers" 	affect="invalid"	number="3" invalid_group="roadway"/>
+		<PlacementRule rule="distance_from_bridge_ramp" 	aspect="greaterthan" 		value="1" 				affect="validonlyif"/>
+		<PlacementRule rule="waterspan" aspect="greaterthan" 	value="1"  							affect="validonlyif"/>		
+	</Ambient>
+		
+	<!-- Bridge ends -->
+	<Ambient extends="DefaultBridgeEnd" model = "Sc5BR_End_Wood">
+	</Ambient>	
+
+		
+	<Ambient name="DefaultMarkerRight" type="rightmarker" category="lighting" model="SC5PR_Marker_Country" chance="1.0" scale="0.5">
+		<Position from="left" to="right" location="right" offsety="0.0"/>
+		<Orientation yawfrom="left" yawto="right" pitchtype="none" offsetpitch="rand(0.2, 0.4)" rolltype="none"/>
+	
+		<PlacementRule rule="water" 	aspect="exists" 		value="true" 			affect="invalid"/>
+		<PlacementRule rule="type" 		aspect="exists"  		value="rightmarker" 	affect="invalid"	number="7" valid_group="FacingDifferent"/>
+		<PlacementRule rule="slope" 	aspect="greaterthan" 	value="0.5" 			affect="invalid"/>
+				
+	</Ambient>	
+	
+	<Ambient extends="DefaultRoadEnd" model="SC5PR_Roadend_Country">	
+		<PlacementRule rule="distance_from_bridge_ramp" 			aspect="greaterthan" 		value="5" 			affect="invalid"/>	
+	</Ambient>
+
+	</AmbientList>
+
+	<!-- *************************************************************************** -->
+	<Intersections >
+		
+		<!-- 4Way intersection data -->
+		<Intersection name="FourWay">
+
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Country Intersection" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_ALPINE"				texture="SC5A_Country Intersection_Alpine" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_DESERT"				texture="SC5A_Country Intersection_Desert" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_SAVANNAH"			texture="SC5A_Country Intersection_Savannah" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TEMPERATE_COAST"		texture="SC5A_Country Intersection" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TEMPERATE_MOUNTAINS"	texture="SC5A_Country Intersection" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TROPICAL"			texture="SC5A_Country Intersection_Lush" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TROPICAL_COAST"		texture="SC5A_Country Intersection_Lush" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TUNDRA"				texture="SC5A_Country Intersection_Tundra" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_ALPINE"				texture="SC5A_Country Intersection_Alpine" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_BLANK"				texture="SC5A_Country Intersection" ground_id="1" ground_margin="1"/>	
+
+			<!-- Stop Sign BackRight corner -->			
+			<Ambient type="StopLight" model="SC5PR_TrafficLight_Country" scale="0.50">
+				<Position from="frontright" to="backleft" location="frontright" offsety="2.8"/>
+				<Orientation yawto="front"/>
+			</Ambient>
+
+			<!-- Stop light Front left corner -->
+			<Ambient type="RoadSign" model="SC5PR_Sign_Country_3" scale="0.5">
+				<Position from="frontleft" to="backright" location="frontleft" offsety="0.6"/>
+				<Orientation yawto="left"/>
+			</Ambient>
+			
+			<!-- Stop light BackRight corner -->			
+			<Ambient type="RoadSign" model="SC5PR_Sign_Country_3" scale="0.5">
+				<Position from="backright" to="frontleft" location="backright" offsety="0.6"/>
+				<Orientation yawto="right"/>
+			</Ambient>
+			
+		</Intersection>
+			
+		<!-- Corner intersection data -->
+		<Intersection name="Corner">
+		
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Country Corner" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_ALPINE"				texture="SC5A_Country Corner_Alpine" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_DESERT"				texture="SC5A_Country Corner_Desert" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_SAVANNAH"			texture="SC5A_Country Corner_Savannah" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TEMPERATE_COAST"		texture="SC5A_Country Corner" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TEMPERATE_MOUNTAINS"	texture="SC5A_Country Corner" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TROPICAL"			texture="SC5A_Country Corner_Lush" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TROPICAL_COAST"		texture="SC5A_Country Corner_Lush" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TUNDRA"				texture="SC5A_Country Corner_Tundra" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_ALPINE"				texture="SC5A_Country Corner_Alpine" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_BLANK"				texture="SC5A_Country Corner" ground_id="1" ground_margin="1"/>		
+		
+			<Lane name="Inner" push_front="-0.6" push_left="0.6"/>
+			<Lane name="Outer" push_front="-0.5" push_left="0.5"/>
+			<Lane name="Breakdown" push_front="-0.5" push_left="0.5"/>	
+
+
+		<Ambient extends="DefaultCorner" model = "SC5PR_Road_Corner_Country">
+		</Ambient>
+				
+		</Intersection>
+	
+		
+		<!-- Dead-End intersection data -->
+		<Intersection name="DeadEnd">
+		
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Country Intersection" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_ALPINE"				texture="SC5A_Country Intersection_Alpine" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_DESERT"				texture="SC5A_Country Intersection_Desert" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_SAVANNAH"			texture="SC5A_Country Intersection_Savannah" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TEMPERATE_COAST"		texture="SC5A_Country Intersection" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TEMPERATE_MOUNTAINS"	texture="SC5A_Country Intersection" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TROPICAL"			texture="SC5A_Country Intersection_Lush" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TROPICAL_COAST"		texture="SC5A_Country Intersection_Lush" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TUNDRA"				texture="SC5A_Country Intersection_Tundra" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_ALPINE"				texture="SC5A_Country Intersection_Alpine" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_BLANK"				texture="SC5A_Country Intersection" ground_id="1" ground_margin="1"/>	
+		</Intersection>
+		
+	
+		<!-- T intersection data -->
+		<Intersection name="TCross">	
+			<!-- Stop Sign BackRight corner -->			
+
+
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Country T-Intersection" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_ALPINE"				texture="SC5A_Country T-Intersection_Alpine" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_DESERT"				texture="SC5A_Country T-Intersection_Desert" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_SAVANNAH"			texture="SC5A_Country T-Intersection_Savannah" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TEMPERATE_COAST"		texture="SC5A_Country T-Intersection" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TEMPERATE_MOUNTAINS"	texture="SC5A_Country T-Intersection" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TROPICAL"			texture="SC5A_Country T-Intersection_Lush" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TROPICAL_COAST"		texture="SC5A_Country T-Intersection_Lush" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_TUNDRA"				texture="SC5A_Country T-Intersection_Tundra" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_ALPINE"				texture="SC5A_Country T-Intersection_Alpine" ground_id="1" ground_margin="1"/>
+			<Texture type="ENVIRONMENT_BLANK"				texture="SC5A_Country T-Intersection" ground_id="1" ground_margin="1"/>	
+
+			<!-- Stop Sign BackRight corner -->			
+			<Ambient type="StopLight" model="SC5PR_StopSign" scale="0.5">
+				<Position from="backleft" to="backright" location="backright" offsety="-0.36"/>
+				<Orientation yawto="front"/>
+			</Ambient>
+			
+			<!-- Stop Sign Front right corner -->
+			<Ambient type="StopLight" model="SC5PR_StopSign" scale="0.5">
+				<Position from="frontright" to="backright" location="frontright" offsety="0.36"/>
+				<Orientation yawto="right"/>
+			</Ambient>
+			
+			<!-- Stop Sign Back left corner -->			
+			<Ambient type="StopLight" model="SC5PR_StopSign" scale="0.5">
+				<Position from="frontleft" to="backleft" location="backleft" offsety="-0.36"/>
+				<Orientation yawto="left"/>
+			</Ambient>									
+		
+			<Ambient type="RoadSign" model="SC5PR_Sign_Country_2" scale="0.5">
+				<Position from="frontright" to="frontleft" location="frontright" offsetx="-0.5" offsety="0.8"/>
+				<Orientation yawto="front"/>
+			</Ambient>
+
+			<Ambient type="RoadSign" model="SC5PR_Sign_Country_T" scale="0.5">
+				<Position from="frontright" to="frontleft" location="frontright" offsetx="-0.5" offsety="2.1"/>
+				<Orientation yawto="front"/>
+			</Ambient>
+
+			<Ambient type="RoadSign" model="SC5PR_Sign_Country_1" scale="0.5">
+				<Position from="frontright" to="frontleft" location="frontright" offsetx="-0.5" offsety="3.3"/>
+				<Orientation yawto="front"/>
+			</Ambient>
+			
+		</Intersection>
+		
+	</Intersections>
+		
+</Road>

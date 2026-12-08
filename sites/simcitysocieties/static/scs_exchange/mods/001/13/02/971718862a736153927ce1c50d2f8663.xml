@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Building ID="Psychiatry">
+
+  <!-- General Stats -->
+  <Type>Venue</Type>
+  <Cost>3750</Cost>
+  <Special_days>Weekdays</Special_days>
+  <Special_hours>Whole_Day</Special_hours>
+  <Visit_Duration>Normal</Visit_Duration>
+  <Sim_cash_pay>0</Sim_cash_pay>
+  <Happiness_effects>0</Happiness_effects>
+  <Max_population>8</Max_population>
+  <Operational_Priority>4</Operational_Priority>
+  <RecycleRefund>1875</RecycleRefund>
+  <CanBeDeleted>True</CanBeDeleted>
+  <Ground_texture>0</Ground_texture>
+  <IdeaXPAmount>0</IdeaXPAmount>
+
+  <!--Objects Table Data-->
+
+  <!-- Graphics & Textures -->
+  <portrait>MR1BP_Psychiatry</portrait>
+  <PortraitCard>MR1BPC_Psychiatry</PortraitCard>
+  <OverrideTextures>
+        <OverrideMaterial material="Default" diff="MR1B_Psychiatry" 
+        emis="MR1B_Psychiatry_Ems" 
+        bump="MR1B_Psychiatry_Bump"
+        spec="MR1B_Psychiatry_Spec" amb="MR1B_Psychiatry_Amb" /> 
+  </OverrideTextures>
+  <MiniMapColor>Venue</MiniMapColor>
+  <UISelectionSet>SC5BuildingCardView</UISelectionSet>
+  <Model>MR1B_Psychiatry</Model>
+
+  <!-- Accessories, Emplyeees, Enhancements -->
+  <PropSet>Software_Studio_Props</PropSet>
+  <Ability type="Distributes Daily Dose" />
+
+  <!-- Geometry & Geography Data -->
+  <FigureBubbleZOffset>3</FigureBubbleZOffset>
+  <TileWidth>6</TileWidth>
+  <TileHeight>6</TileHeight>
+  <InnerCollisionSphere>9</InnerCollisionSphere>
+  <RubbleModelFinal>SC5BC_12x12</RubbleModelFinal>
+  <BurntModel>SC5BC_12x12</BurntModel>
+  <BuildonElevation>true</BuildonElevation>
+  <BuildingBase model="SC5BB_Urban_12x12x2" mindif="0" maxdif="1" />
+  <BuildingBase model="SC5BB_Urban_12x12x4" mindif="1" maxdif="2" />
+  <BuildingBase model="SC5BB_Urban_12x12x6" mindif="2" maxdif="6" />
+
+  <!-- Audio -->
+  <ObjectSoundSet>counseling_center</ObjectSoundSet>
+
+  <!-- Special Abilities & Actions -->
+  <Ability type="Light Conditioning" />
+
+  <Resource resource="Industry" quantity="1" />
+  <Resource resource="Knowledge" quantity="-5" />
+  <Resource resource="Power" quantity="-5" />
+
+  <!-- Prerequisites -->
+  <HiddenAtStart>False</HiddenAtStart>
+
+  <UnlockPrerequisite type="Energy" resource="Knowledge" min="100" />
+  <UnlockPrerequisite type="Happiness" min="5" resource="Sad" subdata="WorseThan" />
+  <UnlockPrerequisite type="Happiness" min="5" resource="Happy" subdata="BetterThan" />
+
+</Building>

@@ -1,0 +1,80 @@
+<!-- Special Abilities -->
+
+<Ability_Table>
+  <Header>
+    <!--specify a class below to use a different texture for icon offsets in this file-->
+    <IconTextureClass></IconTextureClass>
+  </Header>
+ 
+  <!-- Limited: Only decreases output of same building if multiple are placed in the city. -->
+  <CompositeAbility type="Limited" stacks="false">
+	<Ability type="Competitive" params="amount = 15" />
+		
+	<DisplayData iconOffset="25" stringid="ABILITY_MODIFY_COMPETITIVE" mouseoverid="TT_ABILITY_MODIFY_COMPETITIVE" />
+  </CompositeAbility>
+
+
+  <!-- Shrouds: Was created for the Funeral Shroud Weavers.  Adds Capacity, Attractive, Happiness and Fire Risk -->
+  <CompositeAbility type="Shrouds" stacks="false">
+   	<Ability type="Location" params="amount = 1" />
+    <Ability type="Attractive" params="amount = 1.5" />
+    <Ability type="High Fire Risk" />
+    <Ability type="ModifyBuildingCapacity" params="amount = 1" />
+	
+   	<DisplayData iconOffset="41" stringid="ABILITY_SELF_LOCATION_GOOD" mouseoverid="TT_ABILITY_SELF_LOCATION_GOOD" />
+    <DisplayData iconOffset="66" stringid="ABILITY_FIRERISK_HIGH" mouseoverid="TT_ABILITY_FIRERISK_HIGH" />
+    <DisplayData iconOffset="36" stringid="ABILITY_ATTRACTIVE_HIGH" mouseoverid="TT_ABILITY_ATTRACTIVE_HIGH" />
+	<DisplayData iconOffset="54" stringid="ABILITY_SELF_CAPACITY" mouseoverid="TT_ABILITY_SELF_CAPACITY" />
+  </CompositeAbility>
+
+  <!-- Casket Delivery: Permanently adds One capacity to a single house -->
+  <CompositeAbility type="Casket Delivery" stacks="false">
+      <Ability type="ModifyBuildingCapacity" params="amount = 1" />
+	
+	<DisplayData iconOffset="54" stringid="ABILITY_SELF_CAPACITY" mouseoverid="TT_ABILITY_SELF_CAPACITY" />
+  </CompositeAbility>
+
+  <!-- AntiWorship: Decreases Spiriuality  output to all Worship Buidlings -->
+  <CompositeAbility type="AntiWorship" stacks="false">
+    <Ability type="AbilityEmitter" params="category = Worship;ability =ModifyBuildingCapacity; param=[amount=-1]" />
+    
+    <DisplayData iconOffset="57" stringid="ABILITY_NEIGHBORHOOD_IMPROVEMENT_NEGATIVE_NIGHTMARE" mouseoverid="TT_ABILITY_ATTRACTIVE_NEGATIVE_NIGHTMARE" />
+  </CompositeAbility>
+
+  <!-- Creepy Farms: Increases cash output to Agricultural and Creepy Buildings -->
+  <CompositeAbility type="Creepy Farms" stacks="false">
+  	<Ability type="AbilityEmitter" params="Category=Creepy;ability = Productive; param=[amount=10]" />
+  	<Ability type="AbilityEmitter" params="Category=Agriculture;ability = Productive; param=[amount=10]" />
+    		
+  	<DisplayData iconOffset="68" stringid="ABILITY_EMIT_PRODUCTIVE_NEARBY" mouseoverid="TT_ABILITY_EMIT_PRODUCTIVE_CREEPY_AG" />   
+  </CompositeAbility>
+
+  <!-- ZombieSpawnChance: Increases Zombie spawn Chance -->
+  <CompositeAbility type="ZombieSpawnChance" stacks="false">
+	<Ability type="ModifySpawnChance" params="categorytype=SC5 Zombie;amount=25" />
+		
+	<DisplayData iconOffset="130" stringid="ABILITY_SPAWNCHANCE_ZOMBIE" mouseoverid="TT_ABILITY_SPAWNCHANCE_ZOMBIE" />
+  </CompositeAbility>
+
+  <!-- Drain Spirit: Decreases Spirituality Output in a Radius -->
+  <CompositeAbility type="Drain Spirit" stacks="true">
+	<Ability type="AbilityEmitter" params="radius = 10;ability = Energetic; param =[energy=Devotion:amount=-10]" />
+	    		
+	<DisplayData iconOffset="57" stringid="ABILITY_DRAIN_SPIRIT" mouseoverid="TT_ABILITY_DRAIN_SPIRIT" />
+  </CompositeAbility>
+
+  <!-- Creativeness: Increases Creativity output in a Radius -->
+  <CompositeAbility type="Creativeness" stacks="true">
+	<Ability type="AbilityEmitter" params="radius = 10;ability = Energetic; param =[energy=Creativity:amount=10]" />
+	    		
+	<DisplayData iconOffset="56" stringid="ABILITY_CREATIVENESS" mouseoverid="TT_ABILITY_CREATIVENESS" />
+  </CompositeAbility>
+
+  <!-- AgricultureRevenue: Increase cash output for Barns (Creepy and Dairy as of this mod. -->
+  <CompositeAbility type="AgricultureRevenue" stacks="false">
+    <Ability type="AbilityEmitter" params="Category=DBarn;ability = Productive;param=[amount=10]" />
+			
+	<DisplayData iconOffset="68" stringid="ABILITY_PROD_AGRICULTURE" mouseoverid="TT_ABILITY_PROD_AGRICULTURE" />
+  </CompositeAbility>
+
+</Ability_Table>

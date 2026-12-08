@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Building ID="Recruitment Center">
+
+  <!-- General Stats -->
+  <Type>Venue</Type>
+  <Cost>2200</Cost>
+  <Special_days>Full_Week</Special_days>
+  <Special_hours>Workday</Special_hours>
+  <Visit_Duration>Normal</Visit_Duration>
+  <Sim_cash_pay>0</Sim_cash_pay>
+  <Happiness_effects>0</Happiness_effects>
+  <Max_population>6</Max_population>
+  <Operational_Priority>2</Operational_Priority>
+  <RecycleRefund>1100</RecycleRefund>
+  <CanBeDeleted>True</CanBeDeleted>
+  <Ground_texture>0</Ground_texture>
+  <IdeaXPAmount>0</IdeaXPAmount>
+
+  <!--Objects Table Data-->
+
+  <!-- Graphics & Textures -->
+  <portrait>MR1BP_Recruitment</portrait>
+  <PortraitCard>MR1BPC_Recruitment</PortraitCard>
+  <OverrideTextures>
+        <OverrideMaterial material="Default" diff="MR1B_Recruitment" 
+        emis="MR1B_Recruitment_Ems" 
+        bump="MR1B_Recruitment_Bump"
+        spec="MR1B_Recruitment_Spec" amb="MR1B_Recruitment_Amb" /> 
+  </OverrideTextures>
+  <MiniMapColor>Venue</MiniMapColor>
+  <UISelectionSet>SC5BuildingCardView</UISelectionSet>
+  <Model>MR1B_Recruitment</Model>
+
+  <!-- Accessories, Emplyeees, Enhancements -->
+
+  <!-- Geometry & Geography Data -->
+  <FigureBubbleZOffset>3</FigureBubbleZOffset>
+  <TileWidth>5</TileWidth>
+  <TileHeight>5</TileHeight>
+  <InnerCollisionSphere>9</InnerCollisionSphere>
+  <RubbleModelFinal>SC5BC_10x10</RubbleModelFinal>
+  <BurntModel>SC5BC_10x10</BurntModel>
+  <BuildonElevation>true</BuildonElevation>
+  <BuildingBase model="SC5BB_Urban_10x10x2" mindif="0" maxdif="1" />
+  <BuildingBase model="SC5BB_Urban_10x10x4" mindif="1" maxdif="2" />
+  <BuildingBase model="SC5BB_Urban_10x10x6" mindif="2" maxdif="6" />
+
+  <!-- Audio -->
+  <ObjectSoundSet>MR_Military</ObjectSoundSet>
+
+  <!-- Special Abilities & Actions -->
+  <BuildingAction type="activated_immediate" allowAutocast="true" Resource="visits" amount="75" 
+   action_object_name="BACT_SpawnSpecialSims" param="unittype=MR1 Class Military; amount=10" />
+  <Spawn class="MR1 Class Military" />
+
+  <Ability type="LowHippieSpawn" />
+  <Ability type="ImmuneToRogues" param="immunityflag=Protesting" />
+
+  <Resource resource="Obedience" quantity="-5" />
+  <Resource resource="Power" quantity="-10" />
+
+  <!-- Prerequisites -->
+  <HiddenAtStart>False</HiddenAtStart>
+
+  <UnlockPrerequisite type="Energy" resource="Obedience" min="150" />
+  <UnlockPrerequisite type="Population" min="4000" />
+
+</Building>

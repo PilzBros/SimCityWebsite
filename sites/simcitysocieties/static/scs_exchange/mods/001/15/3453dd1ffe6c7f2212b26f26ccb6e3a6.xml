@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+
+<!-- Begin our road record -->
+<Road style="Materialistic City Street 2" extends="TemplateStreet" stringid="UI_MATERIALISTIC_CITY_STREET_2" hiddenatstart="false" environmentBG="Exterior Urban">
+
+	<!-- *************************************************************************** -->	
+	<!-- List of traits for this road. -->
+	<TraitList>
+	
+		<!-- Must have our travel speed of the road -->
+		<Trait name="Velocity" value="18"/>
+		
+		<!-- Should we map to terrain? -->
+		<Trait name="MapToTerrain" value="true"/>
+
+		<!-- cost to build a segment -->
+		<Trait name="Cost" value="5"/>	
+
+		<!-- What is our picture for our road -->
+		<Trait name="Portrait" value="SC5BP_CityStreetCapitalist"/>	
+		
+		<!-- What is our size of road -->
+		<Trait name="Size" width="4" depth="1"/>
+		
+		<!-- Turn lane -->
+		<Trait name="TurnLane" texture="SC5A_Concrete Turn" size="4"/>
+		
+		<!-- Sidewalk. Width is % across the entire road. (ie: 0.125 = each sidewalk is 12.5% of the roads total width) -->
+		<Trait name="Sidewalk" height="0.06" width_percent="0.1"/>
+		<Trait name="ProfileCategory" value=""/>
+<Trait name="AmbientsAffectedByProfiles" value="false"/>
+	<!-- Done the trait list -->
+	</TraitList>
+	
+	<Texture 	type="ENVIRONMENT_DEFAULT"		texture="SC5A_Concrete Straight" bump_map="SC5A_Concrete Straight_Bump" specular_map="SC5A_Concrete Straight_Spec" ground_id="0" ground_margin="1"/>	
+	<Sidewalk 	type="ENVIRONMENT_DEFAULT"		texture="SC5A_Asphalt Curb"/>
+	
+	<TextureTransition type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete to Country" 			bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_ALPINE"				texture="SC5A_Concrete to Country_Alpine" 	bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_DESERT"				texture="SC5A_Concrete to Country_Desert" 	bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_SAVANNAH"				texture="SC5A_Concrete to Country_Savannah" bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" 	ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TEMPERATE_COAST"		texture="SC5A_Concrete to Country"	 		bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TEMPERATE_MOUNTAINS"	texture="SC5A_Concrete to Country" 			bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TROPICAL"				texture="SC5A_Concrete to Country_Lush"	 	bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TROPICAL_COAST"		texture="SC5A_Concrete to Country_Lush" 	bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" 	ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TUNDRA"				texture="SC5A_Concrete to Country_Tundra"	bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_BLANK"					texture="SC5A_Concrete to Country" 			bump_map="SC5A_Concrete to Country_Bump" specular_map="SC5A_Concrete to Country_Spec" ground_id="1" ground_margin="0"/>	
+		
+	
+	<!-- ************************************************************************** -->
+	<!-- On a regular road, these are the ambients we can place 	-->
+	<AmbientList>
+	
+		<Ambient extends="DefaultPhoneBooth">
+			<Position from="left" to="right" location="left" offsety="0.1"/>
+			<Orientation yawfrom="right" yawto="left" pitchtype="none" rolltype="none"/>
+			<!-- Sample of removing a rule extended from our parent -->
+			<!--<PlacementRule rule="slope" affect="void"/>-->
+		</Ambient>
+
+		<Ambient extends="DefaultPhoneBooth2">
+			<Position from="right" to="left" location="right" offsety="0.1"/>
+			<Orientation yawfrom="left" yawto="right" pitchtype="none" rolltype="none"/>
+		</Ambient>
+		
+		<Ambient extends="DefaultMailBox"  model = "SC5PR_Materialistic_Mailbox">
+			<Position from="left" to="right" location="left" offsety="0.25"/>
+		</Ambient>
+
+		<Ambient extends="DefaultMailBox2" model = "SC5PR_Materialistic_Mailbox">
+			<Position from="right" to="left" location="right" offsety="0.25"/>
+		</Ambient>
+
+		<Ambient extends="DefaultFireHydrant" model="SC5PR_Gold_Firehydrant">
+			<Position from="left" to="right" location="left" offsety="0.30"/>
+		</Ambient>
+
+		<Ambient extends="DefaultRoadEnd" model="SC5PR_Roadend_City">		</Ambient>
+
+		<Ambient extends="DefaultFireHydrant" model="SC5PR_Gold_Firehydrant">
+			<Position from="right" to="left" location="right" offsety="0.30"/>
+		</Ambient>
+		
+		<Ambient extends="DefaultGarbageBags">
+			<Position from="left" to="right" location="left" offsety="0.25"/>
+		</Ambient>
+
+		<Ambient extends="DefaultGarbageBags">
+			<Position from="right" to="left" location="right" offsety="0.25"/>
+		</Ambient>
+
+		<Ambient extends="DefaultReflectors" chance="1.0">
+		<Position from="center" to="center" location="center" offsety="0.0"/>
+		</Ambient>
+
+		<Ambient extends="DefaultManhole">
+			<Position from="right" to="left" location="left" offsety="-1.5"/>
+			<Orientation yawfrom="right" yawto="left" pitchtype="road" rolltype="road"/>
+		</Ambient>
+
+		<Ambient extends="DefaultNewspaperStand">
+			<Position from="left" to="right" location="left" offsety="0.32"/>
+		</Ambient>
+
+		<Ambient extends="DefaultNewspaperStand">
+			<Position from="right" to="left" location="right" offsety="0.32"/>
+		</Ambient>
+
+		<Ambient extends="DefaultRecycleBin">
+			<Position from="left" to="right" location="left" offsety="0.32"/>
+		</Ambient>
+
+		<Ambient extends="DefaultRecycleBin">
+			<Position from="right" to="left" location="right" offsety="0.32"/>
+		</Ambient>
+		
+		<Ambient extends="DefaultTrashCan">
+			<Position from="right" to="left" location="left" offsety="0.3"/>
+		</Ambient>
+		
+		<Ambient extends="DefaultStreetLightLeft" model="SC5PR_Lamppost_Materialistic">
+.			<Position from="left" to="right" location="left" offsety="0.35"/>
+		</Ambient>	
+			
+		<Ambient extends="DefaultStreetLightRight" model="SC5PR_Lamppost_Materialistic">
+.			<Position from="right" to="left" location="right" offsety="0.35"/>
+		</Ambient>
+
+		<Ambient extends="DefaultBridgeSuspensionTower">
+		</Ambient>
+		
+		<!-- Bridge ends -->
+		<Ambient extends="DefaultBridgeEnd">
+		</Ambient>	
+		
+		<Ambient extends="DefaultBridgeSuspensionBridge">
+		</Ambient>		
+		
+		<Ambient extends="DefaultBridgeSuspensionSupport">
+		</Ambient>
+			
+	</AmbientList>
+
+	
+	<!-- *************************************************************************** -->
+	<Intersections >
+		
+		<!-- 4Way intersection data -->
+		<Intersection name="FourWay">
+
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Intersection" ground_id="0" ground_margin="1"/>
+
+			<!-- Stop Sign FrontRight corner -->			
+			<Ambient type="StopLight" model="SC5PR_4way_Materialistic_South_Single" scale="0.50">
+				<Position from="frontright" to="backleft" location="frontright" offsety="0.6"/>
+				<Orientation yawto="right"/>
+			</Ambient>
+
+			<!-- Stop light Frontleft corner -->			
+			<Ambient type="RoadSign" model="SC5PR_4way_Materialistic_West_Single" scale="0.5">
+				<Position from="backright" to="frontleft" location="backright" offsety="0.6"/>
+				<Orientation yawto="center"/>
+			</Ambient>
+
+			<!-- Stop light Backright corner -->
+			<Ambient type="RoadSign" model="SC5PR_4way_Materialistic_East_Single" scale="0.5">
+				<Position from="frontleft" to="backright" location="frontleft" offsety="0.6"/>
+				<Orientation yawto="back"/>
+			</Ambient>
+
+			<!-- Stop Sign BackLeft corner -->			
+			<Ambient type="StopLight" model="SC5PR_4way_Materialistic_North_Single" scale="0.50">
+			<Position from="backleft" to="frontright" location="backleft" offsety="0.6"/>
+				<Orientation yawto="left"/>
+			</Ambient>
+					
+		
+		</Intersection>
+			
+			
+		<!-- Corner intersection data -->
+		<Intersection name="Corner">
+
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Corner" ground_id="0" ground_margin="1"/>
+
+		<Ambient extends="DefaultCorner" model = "SC5PR_Road_Corner_Capitalist">
+		</Ambient>
+			
+			<Lane name="Inner" push_front="-0.6" push_left="0.6"/>
+			<Lane name="Outer" push_front="-0.5" push_left="0.5"/>
+			<Lane name="Breakdown" push_front="-0.5" push_left="0.5"/>					
+		</Intersection>
+	
+		
+		<!-- Dead-End intersection data -->
+		<Intersection name="DeadEnd">
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Intersection" ground_id="0" ground_margin="1"/>
+		</Intersection>
+		
+	
+		<!-- T intersection data -->
+		<Intersection name="TCross">
+		
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete T-Intersection" ground_id="0" ground_margin="1"/>
+		
+			<!-- Stop Sign BackRight corner -->			
+			<Ambient type="StopLight" model="SC5PR_3way_1_NoSigns" scale="0.5">
+				<Position location="center" offsety="0"/>
+				<Orientation yawto="front"/>
+			</Ambient>
+
+			<!-- Stop Sign BackRight corner -->			
+			<Ambient type="StopLight" model="SC5PR_StopSign" scale="0.5">
+				<Position from="backleft" to="backright" location="backright" offsety="-0.36"/>
+				<Orientation yawto="front"/>
+			</Ambient>
+			
+			<!-- Stop Sign Front right corner -->
+			<Ambient type="StopLight" model="SC5PR_StopSign" scale="0.5">
+				<Position from="frontright" to="backright" location="frontright" offsety="0.36"/>
+				<Orientation yawto="right"/>
+			</Ambient>
+			
+			<!-- Stop Sign Back left corner -->			
+			<Ambient type="StopLight" model="SC5PR_StopSign" scale="0.5">
+				<Position from="frontleft" to="backleft" location="backleft" offsety="-0.36"/>
+				<Orientation yawto="left"/>
+			</Ambient>	
+					
+
+		
+		</Intersection>
+		
+	</Intersections>
+	
+	
+</Road>

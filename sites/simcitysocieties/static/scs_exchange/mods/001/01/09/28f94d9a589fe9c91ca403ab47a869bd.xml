@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Building ID="Clone Lab">
+
+  <!-- General Stats -->
+  <Type>Workplace</Type>
+  <Cost>13500</Cost>
+
+  <Special_days>Weekdays</Special_days>
+  <Special_hours>Workday</Special_hours>
+  <Visit_Duration>Full_Day</Visit_Duration>
+  <Sim_cash_pay>48</Sim_cash_pay>
+  <Happiness_effects>0</Happiness_effects>
+  <Max_population>25</Max_population>
+  <Operational_Priority>3</Operational_Priority>
+  <RecycleRefund>6750</RecycleRefund>
+  <CanBeDeleted>True</CanBeDeleted>
+  <Ground_texture>0</Ground_texture>
+  <IdeaXPAmount>0</IdeaXPAmount>
+<!--Add Any new Data above this line-->
+
+  <!-- Graphics & Textures -->
+  <portrait>MR1BP_CloneLab</portrait>
+  <PortraitCard>MR1BPC_CloneLab</PortraitCard>
+  <OverrideTextures>
+        <OverrideMaterial material="Default" diff="MR1B_CloneLab" 
+        emis="MR1B_CloneLab_Ems" 
+        bump="MR1B_CloneLab_Bump"
+        spec="MR1B_CloneLab_Spec" amb="MR1B_CloneLab_Amb" /> 
+  </OverrideTextures>
+  <MiniMapColor>Workplace</MiniMapColor>
+  <UISelectionSet>SC5BuildingCardView</UISelectionSet>
+  <Model>MR1B_CloneLab</Model>
+
+  <!-- Accessories, Emplyeees, Enhancements -->
+  <EmployeeClothing>
+    <SimClothingSet set="Lab Coat" frequency="1" />
+  </EmployeeClothing>
+
+  <!-- Geometry & Geography Data -->
+  <FigureBubbleZOffset>3</FigureBubbleZOffset>
+  <TileWidth>6</TileWidth>
+  <TileHeight>10</TileHeight>
+  <InnerCollisionSphere>10</InnerCollisionSphere>
+  <RubbleModelFinal>SC5BC_12x20</RubbleModelFinal>
+  <BurntModel>SC5BC_12x20</BurntModel>
+  <BuildonElevation>true</BuildonElevation>
+  <BuildingBase model="SC5BB_Urban_12x20x2" mindif="0" maxdif="1" />
+  <BuildingBase model="SC5BB_Urban_12x20x4" mindif="1" maxdif="2" />
+  <BuildingBase model="SC5BB_Urban_12x20x6" mindif="2" maxdif="6" />
+
+  <!-- Audio -->
+  <ObjectSoundSet>kerosene_distillery</ObjectSoundSet>
+
+
+  <!-- Special Abilities & Actions -->
+  <BuildingAction type="activated_immediate" allowAutocast="true" Resource="visits" amount="250" action_object_name="BACT_SpawnSpecialSims" param="unittype=MR1 Class Clones; amount=6" />
+  <Spawn class="SC5 Class Researcher" />
+
+  <Resource resource="Industry" quantity="25" />
+  <Resource resource="Knowledge" quantity="-15" />
+  <Resource resource="Power" quantity="-60" />
+
+  <!-- Prerequisites -->
+  <UnlockPrerequisite type="Energy" resource="Knowledge" min="105" />
+  <UnlockPrerequisite type="Energy" resource="Creativity" min="25" />
+  <UnlockPrerequisite type="Population" min="7500" />
+
+</Building>

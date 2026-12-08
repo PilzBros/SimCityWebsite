@@ -1,0 +1,132 @@
+# Settings of the site "simcitysocieties" for the WaybackSiteKit build.
+# The kit README tells what each value does. Text that we write here
+# (banner, descriptions) must obey ASD-STE100 (see the kit STE-CHECKLIST.md).
+
+[site]
+id = "simcitysocieties"
+name = "SimCity Societies Archive"               # site name for search engines
+game = "SimCity Societies"                       # game name in the banner and the JSON-LD
+host = "simcitysocieties.pilzbros.com"                       # our host
+original_hosts = ["simcitysocieties.ea.com", "simcitysocieties.com"]
+language = "en"
+hugo = true                           # false: copy static/ only, no Hugo
+case_insensitive = false              # true: the old server ignored the case of paths (IIS); use lowercase paths
+ignore_query = []                     # query parameters that do not change the page, for example ["sid"]
+origin = ""                           # for Wayback links, for example "http://www.microsoft.com" (default: http://www.<first original host>)
+
+[official]
+# The time when the site was official. Captures outside these dates are not
+# used as page versions (for example parked or spam pages after the domain lapsed).
+start = "2007-12-01"
+end = "2011-12-31"
+
+[paths]
+versions = "versions.json"
+captures = "captures"
+known_missing = "known_missing.txt"
+public = "public"
+
+[rights]
+holder = "Electronic Arts Inc."
+companies = ["Electronic Arts", "Tilted Mill Entertainment"]
+wayback = "https://web.archive.org/web/2011*/simcitysocieties.ea.com"
+
+[theme]
+# Colours, font and width of the banner and the PAGE HISTORY bar.
+# From the 2008 to 2011 pages: css/style.css has a #444444 page with white
+# text, gold #FECF3C titles, the gold #E6C14E menu text and the blue #7EA2C3
+# drop-down menus. The content box of the pages is dark teal #2B3939.
+# Verdana 10px bold is the menu font, and the pages are 990 pixels wide.
+header_bg = "#2B3939"
+header_fg = "#FECF3C"
+body_bg = "#444444"
+body_fg = "#FFFFFF"
+link = "#E6C14E"
+strong = "#FECF3C"                    # bold text in the bar: the gold title colour (the bar is dark)
+accent = "#7EA2C3"                    # older-version state and year titles
+old_bg = "#5C4A1E"                    # background of the bar on an older version
+font = "Verdana,Geneva,Arial,Helvetica,sans-serif"
+font_size = "10px"
+width = "990px"
+
+[banner]
+label = ""                            # default: UNOFFICIAL ARCHIVE — NOT AN <first company> WEBSITE
+era = "2007 to 2011"
+text = ""                             # full text in HTML; empty = the kit text
+
+[seo]
+site_name = ""                        # default: [site] name
+title_suffix = " | SimCity Societies Archive"
+image = ""                            # share image, for example "/images/share.png"
+home_description = "The SimCity Societies website from 2007 to 2011, rebuilt from the Internet Archive: the game, Destinations, the campaign, updates, the Exchange of mods and stories, and the forums."
+default_description = "A page from the SimCity Societies website (simcitysocieties.ea.com, 2007 to 2011), rebuilt from captures in the Internet Archive."
+noindex = ["404.html"]
+
+[seo.game]
+name = "SimCity Societies"
+platform = "Windows"
+date_published = "2007-11-13"
+developer = "Tilted Mill Entertainment"
+publisher = "Electronic Arts"
+
+# [[seo.descriptions]]                # first match gives the description
+# prefix = "news/"
+# text = "News page from the SimCity Societies website, from the Internet Archive."
+
+# [[seo.languages]]                   # hreflang between language folders
+# prefix = ""
+# lang = "en"
+# default = true
+
+[versions]
+max_versions = 50
+volatile = []                         # regex of text that changes on each visit (session codes)
+not_real_titles = []                  # title text of captures that are not real pages
+not_real_text = []                    # page text of captures that are not real pages
+min_text_chars = 200
+redirects_are_pages = true             # false: a page that only redirects at once (refresh of 0 seconds) is not a version
+exclude = []                          # path prefixes with no history (forums)
+index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
+# The site has about 20 languages. "?languageCode=N" selects the language, so
+# each language of a page is a page with its own history.
+query_pages = ["languageCode"]
+
+[placeholders]
+enabled = false                       # true: a box with the alt text for each image that was not archived
+fill = ""                             # default: [theme] body_bg
+border = ""                           # default: [theme] accent
+text = ""                             # default: [theme] body_fg
+
+[flash]
+ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+
+[localize]
+wayback_hosts = []                    # links to files on these hosts go to their capture (see the requisites tool, --external)
+
+[crosslinks]
+enabled = true
+
+[contents]
+enabled = false                       # true: make a page with a link to each recovered page
+path = "/contents/"
+banner_link = true                    # buttons HOME and ALL PAGES in the archive notice
+sections = []                         # headings for folders, for example [["/gallery/", "Galleries"]]
+labels = {}                           # names for pages with an unclear old title
+
+[checks]
+max_files = 19000
+issue_ref_patterns = []
+
+[gaps]
+dynamic = ["/cgi-bin/", "/servlet/", "/servlets/"]   # path parts of server programs (forms, chat, search)
+
+[download]
+scope = ["simcitysocieties.ea.com", "simcitysocieties.com"]
+match_type = "domain"
+exclude = []                          # regex of original URLs to skip
+# Addresses with a path after a .php file (for example /videos.php/ and
+# /index.php/aboutcreator.php) are crawler errors. They collide with the real
+# .php page. Keep them in the raw store only.
+# Captures of the account forms (log in, forgot screen name, forgot password,
+# register the game) are not real pages. Keep them in the raw store only.
+store_only = ['\.php/', '[?&](loginForm|forgotScreennameForm|forgotPasswordForm|registerGameForm)=']              # regex of original URLs to download into the raw store, but not to put on the site

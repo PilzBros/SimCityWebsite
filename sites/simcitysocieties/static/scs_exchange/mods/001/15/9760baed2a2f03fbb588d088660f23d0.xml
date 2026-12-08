@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- Begin our road record -->
+<Road style="Orwellian City Street With Trash and Steam" extends="TemplateStreet" stringid="UI_ORWELLIAN_CITY_STREET_WTS" hiddenatstart="false" environmentBG="Exterior Urban">
+
+	<!-- *************************************************************************** -->
+	<!-- List of traits for this road. -->
+	<TraitList>
+	
+		<!-- Must have our travel speed of the road -->
+		<Trait name="Velocity" value="18"/>       
+		
+		<!-- Should we map to terrain? -->
+		<Trait name="MapToTerrain" value="true"/>		
+		
+		<!-- cost to build a segment -->
+		<Trait name="Cost" value="5"/>	
+		
+		<!-- What is our picture for our road -->
+		<Trait name="Portrait" value="SC5BP_CityStreetOrwellian"/>
+		
+		<!-- Turn lane -->
+		<Trait name="TurnLane" texture="SC5A_Concrete Future Turn" size="4"/>
+		
+		<!-- Sidewalk. Width is % across the entire road. (ie: 0.125 = each sidewalk is 12.5% of the roads total width) -->
+		<Trait name="Sidewalk" height="0.06" width_percent="0.125"/>
+		<Trait name="ProfileCategory" value=""/>
+<Trait name="AmbientsAffectedByProfiles" value="false"/>
+	<!-- Done the trait list -->
+	</TraitList>
+		
+	<Texture 	type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Future Straight" ground_id="0" ground_margin="1"/>
+	<Sidewalk 	type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Future Curb"/>
+	
+	<TextureTransition type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Future to Country" 			bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_ALPINE"				texture="SC5A_Concrete Future to Country_Alpine" 	bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_DESERT"				texture="SC5A_Concrete Future to Country_Desert" 	bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_SAVANNAH"				texture="SC5A_Concrete Future to Country_Savannah" 	bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TEMPERATE_COAST"		texture="SC5A_Concrete Future to Country"	 		bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TEMPERATE_MOUNTAINS"	texture="SC5A_Concrete Future to Country" 			bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TROPICAL"				texture="SC5A_Concrete Future to Country_Lush"	 	bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SSC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TROPICAL_COAST"		texture="SC5A_Concrete Future to Country_Lush" 		bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_TUNDRA"				texture="SC5A_Concrete Future to Country_Tundra"	bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>
+	<TextureTransition type="ENVIRONMENT_BLANK"					texture="SC5A_Concrete Future to Country" 			bump_map="SC5A_Concrete Future to Country_Bump" specular_map="SC5A_Concrete Future to Country_Spec" ground_id="1" ground_margin="0"/>	
+	
+		
+		<!-- *************************************************************************** -->
+
+	<AmbientList>
+
+		<!-- Bridge -->
+		
+		<Ambient extends="DefaultBridgeSuspensionBridge" model = "SC5BR_Cement_Arch">
+		</Ambient>		
+		
+		<Ambient extends="DefaultBridgeSuspensionSupport" model = "SC5BR_Cement_Support">
+		<PlacementRule rule="distance_from_bridge_ramp" 	aspect="greaterthan" 		value="2" 				affect="validonlyif"/>
+		<PlacementRule rule="category" 	aspect="exists"  		value="bridge_suspension_supports"			affect="invalid"	number="4" invalid_group="roadway"/>
+		</Ambient>
+
+
+		<Ambient extends="DefaultPhoneBooth">
+			<Position from="left" to="right" location="left" offsety="0.1"/>
+			<Orientation yawfrom="right" yawto="left" pitchtype="none" rolltype="none"/>
+			<!-- Sample of removing a rule extended from our parent -->
+			<!--<PlacementRule rule="slope" affect="void"/>-->
+		</Ambient>
+
+		<Ambient extends="DefaultPhoneBooth2">
+			<Position from="right" to="left" location="right" offsety="0.1"/>
+			<Orientation yawfrom="left" yawto="right" pitchtype="none" rolltype="none"/>
+		</Ambient>
+		
+		<Ambient extends="DefaultMailBox" model="SC5PR_Materialistic_Mailbox">
+			<Position from="left" to="right" location="left" offsety="0.4"/>
+		</Ambient>
+
+		<Ambient extends="DefaultMailBox2" model="SC5PR_Materialistic_Mailbox">
+			<Position from="right" to="left" location="right" offsety="0.4"/>
+		</Ambient>
+
+		<Ambient extends="DefaultFireHydrant" model="SC5PR_Futuristic_Firehydrant">
+			<Position from="left" to="right" location="left" offsety="0.4"/>
+		</Ambient>
+
+		<Ambient extends="DefaultRoadEnd" model="SC5PR_Roadend_City">		
+		</Ambient>
+
+		<Ambient extends="DefaultFireHydrant" model="SC5PR_Futuristic_Firehydrant">
+			<Position from="right" to="left" location="right" offsety="0.4"/>
+		</Ambient>
+
+
+
+		
+		<Ambient extends="DefaultTrashCan">
+			<Position from="left" to="right" location="left" offsety="0.25"/>
+		</Ambient>
+
+		<Ambient extends="DefaultTrashCan">
+			<Position from="right" to="left" location="right" offsety="0.25"/>
+		</Ambient>
+
+		
+		<Ambient extends="DefaultStreetLightLeft" model="SC5PR_CameraPost">
+			<Position from="left" to="right" location="left" offsety="0.4"/>
+			<Orientation yawfrom="left" yawto="right" pitchtype="none" rolltype="none"/>
+		</Ambient>
+			
+		<Ambient extends="DefaultStreetLightRight" model="SC5PR_CameraPost">
+			<Position from="right" to="left" location="right" offsety="0.4"/>
+			<Orientation yawfrom="right" yawto="left" pitchtype="none" rolltype="none"/>
+		</Ambient>	
+
+
+		<!-- trash -->
+		<Ambient extends="DefaultSplitGarbages">
+			<Position from="left" to="right" location="left" offsety="0.4"/>
+		</Ambient>
+
+		<Ambient extends="DefaultSplitGarbages">
+			<Position from="right" to="left" location="right" offsety="0.4"/>
+		</Ambient>
+		<!-- trash ends -->
+
+
+
+
+
+		<!-- steam holes-->
+		<Ambient extends="DefaultManhole" model= "SC5PR_Industrial_Grate">
+			<Position from="right" to="left" location="left" offsety="-1.5"/>
+			<Orientation yawfrom="right" yawto="left" pitchtype="road" rolltype="road"/>
+		</Ambient>
+		<!-- steam holes ends-->
+
+
+		
+		<!-- Bridge ends -->
+		<Ambient extends="DefaultBridgeEnd">
+		</Ambient>				
+
+	</AmbientList>
+	
+	<!-- *************************************************************************** -->
+	<Intersections >
+	
+		<!-- 4Way intersection data -->
+		<Intersection name="FourWay">
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Future Intersection" ground_id="0" ground_margin="1"/>
+			
+			<!-- Stop light Front left corner -->
+			<Ambient type="StopLight" model="SC5PR_4way_Future_1" scale="0.5">
+				<Position location="center"/>
+				<Orientation yawto="left" pitchtype="road" rolltype="road"/>
+
+			</Ambient> 
+
+			<!-- Stop light Front left corner -->
+			<Ambient type="StopLight" model="SC5PR_4way_Future_1_LightPod" scale="0.5">
+				<Position location="center"/>
+				<Orientation yawto="left" pitchtype="none" rolltype="none"/>
+
+			</Ambient>   
+		</Intersection>
+		
+		
+		<!-- Corner intersection data -->
+		<Intersection name="Corner">
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Future Corner" ground_id="0" ground_margin="1"/>
+
+		<Ambient extends="DefaultCorner" model = "SC5PR_Road_Corner_Orwellian">
+		</Ambient>
+			
+			<Lane name="Inner" push_front="-0.6" push_left="0.6"/>
+			<Lane name="Outer" push_front="-0.5" push_left="0.5"/>
+			<Lane name="Breakdown" push_front="-0.5" push_left="0.5"/>					
+
+		</Intersection>
+		
+		
+		<!-- Dead-End intersection data -->
+		<Intersection name="DeadEnd">
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Future Intersection" ground_id="0" ground_margin="1"/>
+		</Intersection>
+		
+		
+		<!-- T intersection data -->
+		<Intersection name="TCross">
+			<Texture type="ENVIRONMENT_DEFAULT"				texture="SC5A_Concrete Future T-Intersection" ground_id="0" ground_margin="1"/>
+
+			<!-- Stop light center -->
+			<!-- Stop Sign BackRight corner -->			
+			<Ambient type="StopLight" model="SC5PR_3way_Future_1_NoSigns" scale="0.5">
+				<Position location="center" offsety="0"/>
+				<Orientation yawto="front" pitchtype="road" rolltype="road"/>
+			</Ambient>
+
+			<!-- Stop Sign BackRight corner -->			
+			<Ambient type="StopLight" model="SC5PR_3way_Future_1_Sign" scale="0.5">
+				<Position from="backleft" to="backright" location="backright" offsety="-0.36"/>
+				<Orientation yawto="front"/>
+			</Ambient>
+			
+			<!-- Stop Sign Front right corner -->
+			<Ambient type="StopLight" model="SC5PR_3way_Future_1_Sign" scale="0.5">
+				<Position from="frontright" to="backright" location="frontright" offsety="0.36"/>
+				<Orientation yawto="right"/>
+			</Ambient>
+			
+			<!-- Stop Sign Back left corner -->			
+			<Ambient type="StopLight" model="SC5PR_3way_Future_1_Sign" scale="0.5">
+				<Position from="frontleft" to="backleft" location="backleft" offsety="-0.36"/>
+				<Orientation yawto="left"/>
+			</Ambient>	
+		
+
+		</Intersection>
+	
+	</Intersections>
+
+
+</Road>

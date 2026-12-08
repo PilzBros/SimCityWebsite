@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Building ID="CorpsHQ">
+
+  <!-- General Stats -->
+  <Type>Workplace</Type>
+  <Cost>1800</Cost>
+  <Special_days>Weekdays</Special_days>
+  <Special_hours>Workday</Special_hours>
+  <Visit_Duration>Full_day</Visit_Duration>
+  <Sim_cash_pay>20</Sim_cash_pay>
+  <Happiness_effects>3</Happiness_effects>
+  <Max_population>15</Max_population>
+  <Operational_Priority>0</Operational_Priority>
+  <RecycleRefund>900</RecycleRefund>
+  <CanBeDeleted>True</CanBeDeleted>
+  <Ground_texture>0</Ground_texture>
+  <IdeaXPAmount>0</IdeaXPAmount>
+
+  <!--Objects Table Data-->
+
+  <!-- Graphics & Textures -->
+  <portrait>MR1BP_CorpsHQ</portrait>
+  <PortraitCard>MR1BPC_CorpsHQ</PortraitCard>
+  <OverrideTextures>
+        <OverrideMaterial material="Default" diff="MR1B_CorpsHQ" 
+        emis="MR1B_CorpsHQ_Ems" 
+        bump="MR1B_CorpsHQ_Bump"
+        spec="MR1B_CorpsHQ_Spec" amb="MR1B_CorpsHQ_Amb" /> 
+  </OverrideTextures>
+  <MiniMapColor>Workplace</MiniMapColor>
+  <UISelectionSet>SC5BuildingCardView</UISelectionSet>
+  <Model>MR1B_CorpsHQ</Model>
+
+  <!-- Accessories, Emplyeees, Enhancements -->
+  <PropSet>OP_Tank</PropSet>
+
+
+  <!-- Geometry & Geography Data -->
+  <FigureBubbleZOffset>3</FigureBubbleZOffset>
+  <TileWidth>5</TileWidth>
+  <TileHeight>5</TileHeight>
+  <InnerCollisionSphere>9</InnerCollisionSphere>
+  <RubbleModelFinal>SC5BC_10x10</RubbleModelFinal>
+  <BurntModel>SC5BC_10x10</BurntModel>
+  <BuildonElevation>true</BuildonElevation>
+  <BuildingBase model="SC5BB_Urban_10x10x2" mindif="0" maxdif="1" />
+  <BuildingBase model="SC5BB_Urban_10x10x4" mindif="1" maxdif="2" />
+  <BuildingBase model="SC5BB_Urban_10x10x6" mindif="2" maxdif="6" />
+
+  <!-- Audio -->
+  <ObjectSoundSet>ECorps</ObjectSoundSet>
+
+
+  <!-- Special Abilities & Actions -->
+  <BuildingAction type="activated_cooldown" Resource="money" amount="750" action_object_name="BACT_SendSpecialSim" param=" unittype=MR1 Corps; amount=1; buildingstate=damagedNoFire;requirespath=true" />
+  <Spawn class="MR1 Class Military" />
+
+  <Resource resource="Industry" quantity="-2" />
+  <Resource resource="Obedience" quantity="-2" />
+  <Resource resource="Power" quantity="-10" />
+
+  <!-- Prerequisites -->
+  <HiddenAtStart>False</HiddenAtStart>
+  <UnlockPrerequisite type="Energy" resource="Obedience" min="150" />
+  <UnlockPrerequisite type="Energy" resource="Industry" min="50" />
+  <UnlockPrerequisite type="Population" min="4000" />
+
+
+</Building>

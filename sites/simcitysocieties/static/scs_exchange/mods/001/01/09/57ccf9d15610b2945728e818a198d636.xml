@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Building ID="Construction">
+
+  <!-- General Stats -->
+  <Type>Workplace</Type>
+  <Cost>1750</Cost>
+  <Special_days>Weekdays</Special_days>
+  <Special_hours>Workday</Special_hours>
+  <Visit_Duration>Full_Day</Visit_Duration>
+  <Sim_cash_pay>100</Sim_cash_pay>
+  <Happiness_effects>0</Happiness_effects>
+  <Max_population>10</Max_population>
+  <Operational_Priority>5</Operational_Priority>
+  <RecycleRefund>875</RecycleRefund>
+  <CanBeDeleted>True</CanBeDeleted>
+  <Ground_texture>0</Ground_texture>
+  <IdeaXPAmount>0</IdeaXPAmount>
+
+  <!--Add Any new Data above this line-->
+
+  <!-- Graphics & Textures -->
+  <portrait>MR1BP_Construction</portrait>
+  <PortraitCard>MR1BPC_Construction</PortraitCard>
+  <OverrideTextures>
+        <OverrideMaterial material="Default" diff="MR1B_Construction" 
+        emis="MR1B_Construction_Ems" 
+        bump="MR1B_Construction_Bump"
+        spec="MR1B_Construction_Spec" amb="MR1B_Construction_Amb" /> 
+  </OverrideTextures>
+  <MiniMapColor>Workplace</MiniMapColor>
+  <UISelectionSet>SC5BuildingCardView</UISelectionSet>
+  <Model>MR1B_Construction</Model>
+
+  <!-- Accessories, Emplyeees, Enhancements -->
+  <EmployeeClothing>
+    <SimClothingSet set="Blue Collar Dark" frequency="1" />
+  </EmployeeClothing>
+
+  <!-- Geometry & Geography Data -->
+  <FigureBubbleZOffset>3</FigureBubbleZOffset>
+  <TileWidth>9</TileWidth>
+  <TileHeight>9</TileHeight>
+  <InnerCollisionSphere>8</InnerCollisionSphere>
+  <RubbleModelFinal>SC5BC_18x18</RubbleModelFinal>
+  <BurntModel>SC5BC_18x18</BurntModel>
+  <BuildonElevation>true</BuildonElevation>
+  <BuildingBase model="SC5BB_Urban_18x18x2" mindif="0" maxdif="1" />
+  <BuildingBase model="SC5BB_Urban_18x18x4" mindif="1" maxdif="2" />
+  <BuildingBase model="SC5BB_Urban_18x18x6" mindif="2" maxdif="6" />
+
+  <!-- Audio -->
+  <ObjectSoundSet>Machine_shop</ObjectSoundSet>
+
+  <!-- Special Abilities & Actions -->
+  <Ability type="PrivateBuildCost" param="catagorytype=Private;amount=-25" />
+  <Ability type="Dangerous" />
+  <Ability type="Eyesore" />
+  <!-- Ability type="Minor Eyesore" / -->
+
+  <BuildingAction type="activated_immediate" Resource="visits" amount="75" action_object_name="BACT_TargetBuilding" param="ability=Zoning;category =private;permanent = True" />
+
+  <Resource resource="Wealth" quantity="2" />
+  <Resource resource="Industry" quantity="-15" />
+  <Resource resource="Power" quantity="-15" />
+  <UnlockPrerequisite type="Energy" resource="Industry" min="30" />
+  <UnlockPrerequisite type="Energy" resource="Wealth" min="20" />
+  <UnlockPrerequisite type="Population" min="500" />
+
+</Building>

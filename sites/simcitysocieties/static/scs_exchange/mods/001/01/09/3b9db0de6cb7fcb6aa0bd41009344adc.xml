@@ -1,0 +1,89 @@
+<!-- Special Abilities -->
+
+<Ability_Table>
+  <Header>
+    <!--specify a class below to use a different texture for icon offsets in this file-->
+    <IconTextureClass></IconTextureClass>
+  </Header>
+
+
+  <!-- composite abilities -->
+
+    <!-- Zoning was created for the Post Office.  Adds Capacity. -->
+    <CompositeAbility type="Zoning" stacks="false">
+    	<Ability type="ModifyBuildingCapacity" params="amount = 1" />
+       	<DisplayData iconOffset="52" stringid="ABILITY_SELF_CAPACITY" mouseoverid="TT_ABILITY_SELF_CAPACITY" />
+    </CompositeAbility>
+
+    <!-- PostalSmall was created for the Post Office.  Adds 'Zoning' (above) to private homes in a small radius and saturating ability to this building. -->
+    <CompositeAbility type="PostalSmall">
+   	<Ability type="AbilityEmitter" params="stacks =false; radius =8;category =private;ability = Zoning" />
+    	<Ability type="Saturating" params="amount = 25" />
+       	<DisplayData iconOffset="52" stringid="ABILITY_PRIVATE_CAPACITY" mouseoverid="TT_ABILITY_PRIVATE_CAPACITY" />
+	<DisplayData iconOffset="44" stringid="ABILITY_SATURATING" mouseoverid="TT_ABILITY_SATURATING" />
+    </CompositeAbility>
+
+    <!-- PostalLarge was created for the Post Office.  Adds 'Zoning' (above) to private homes in a large radius. -->
+    <CompositeAbility type="PostalLarge">
+   	<Ability type="AbilityEmitter" params="stacks =false; radius =15;category =private;ability = Zoning" />
+       	<DisplayData iconOffset="52" stringid="ABILITY_PRIVATE_CAPACITY" mouseoverid="TT_ABILITY_PRIVATE_CAPACITY" />
+    </CompositeAbility>
+
+    <!-- MediaBlitz was created for the Post Office.  Adds Capacity & Attractiveness. -->
+    <CompositeAbility type="MediaBlitz" stacks="false">
+	<Ability type="Location" params="amount = 1" />
+	<Ability type="Attractive" params="amount = 1.5" />
+	<Ability type="ModifyBuildingCapacity" params="amount = 1" />
+	<DisplayData iconOffset="41" stringid="ABILITY_SELF_LOCATION_GOOD" mouseoverid="TT_ABILITY_SELF_LOCATION_GOOD" />
+	<DisplayData iconOffset="36" stringid="ABILITY_ATTRACTIVE_HIGH" mouseoverid="TT_ABILITY_ATTRACTIVE_HIGH" />
+	<DisplayData iconOffset="54" stringid="ABILITY_SELF_CAPACITY" mouseoverid="TT_ABILITY_SELF_CAPACITY" />
+    </CompositeAbility>
+
+    <!-- LowZombieSpawn was written for Crematorium : Decreases Zombie Spawn Chance -->
+    <CompositeAbility type="LowZombieSpawn" stacks="false" >
+	<Ability type="ModifySpawnChance" params="categorytype=SC5 Zombie;amount=-50" />
+	<DisplayData iconOffset="130" stringid="ABILITY_SPAWNCHANCE_NOZOMBIE" mouseoverid="TT_ABILITY_SPAWNCHANCE_NOZOMBIE" />
+    </CompositeAbility>
+
+    <!-- Renovation was written for Construction : Increases Private Home capacity -->
+    <CompositeAbility type="Renovation" stacks="false">
+    	<Ability type="Location" params="amount = 2" />
+    	<Ability type="ModifyBuildingCapacity" params="amount = 1" />
+    	<DisplayData iconOffset="52" stringid="ABILITY_PRIVATE CAPACITY" mouseoverid="TT_ABILITY_SELF_CAPACITY" />
+    </CompositeAbility>
+
+    <!-- PrivateBuildcost was written for Construction : Decreases Private Home cost -->
+    <CompositeAbility type="PrivateBuildCost" stacks="false">
+	<Ability type="ModifyBuildingCost" params="categorytype=Private;amount=-10" />
+	<Ability type="AbilityEmitter" params="radius = 1000;category = Private;ability=ModifyRecycleValue;param=[percent=-0.25];affectself=false" />
+		
+	<DisplayData iconOffset="29" stringid="ABILITY_BUILD_COST_PRIVATE" mouseoverid="TT_ABILITY_BUILD_COST_PRIVATE" />
+    </CompositeAbility>
+
+    <!-- LowHippieSpawn was written for Recruitment: Increases Environmentalist and Photojournalist Spawn Chance -->
+    <CompositeAbility type="LowHippieSpawn" stacks="false" >
+	<Ability type="ModifySpawnChance" params="categorytype=SC5 Photojournalist;amount=150" />
+	<Ability type="ModifySpawnChance" params="categorytype=SC5 Environmentalist;amount=150" />
+
+	<DisplayData iconOffset="114" stringid="ABILITY_SPAWNCHANCE_NOHIPPIE" mouseoverid="TT_ABILITY_SPAWNCHANCE_NOHIPPIE" />
+    </CompositeAbility>
+
+
+  <!-- CharityBoost was written for Social Services: Increases income and spirituality from socialist buildings -->
+    <CompositeAbility type="CharityBoost" affectself="false" >
+  	<Ability type="AbilityEmitter" params="Category=Socialist;ability = Productive; param=[amount=5]" />
+	<Ability type="AbilityEmitter" params="Category=Socialist;energytype = devotion;producedonly = 1;ability = EnergeticDevotionNonStacking" />
+
+	<DisplayData iconOffset="121" stringid="ABILITY_CHARITY_BOOST" mouseoverid="TT_ABILITY_CHARITY_BOOST" />
+	<DisplayData iconOffset="68" stringid="ABILITY_PROD_SOCIALIST" mouseoverid="TT_ABILITY_PROD_SOCIALIST" />
+    </CompositeAbility>
+
+    <CompositeAbility type="EnergeticDevotionNonStacking" stacks="false" >
+	<Ability type="Energetic" params="energy=Devotion;amount=10" />
+	
+	<DisplayData iconOffset="108" stringid="ABILITY_SELF_ENERGETIC_DEVOTION" mouseoverid="TT_ABILITY_SELF_ENERGETIC_DEVOTION" />
+    </CompositeAbility>
+
+
+</Ability_Table>
+
