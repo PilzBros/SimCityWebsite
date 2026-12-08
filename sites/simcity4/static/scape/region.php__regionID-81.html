@@ -1,0 +1,1394 @@
+
+<html>
+	<head>
+		<style type="text/css">
+			@import "scripts/guistyle.css";
+		</style>
+		
+		<title>SimCityscape</title>
+		<script language="JavaScript" src="scripts/xbdhtml.js"></script>
+		<script language="JavaScript" src="scripts/mmjs.js"></script>
+		<script language="JavaScript" src="scripts/download.js"></script>
+		<script language="JavaScript" src="scripts/teleporter.js"></script>
+		<script language="JavaScript" src="scripts/clock.js"></script>
+		<script language="JavaScript">
+			// Start GUI functionality
+			
+			// currentSelectedCity is a cityId from 0..cityTileIndexes.length-1
+			var currentSelectedCity = -1;
+			
+			var cityVersion = ""; // Passed to download function; represent version of the selected city
+			
+			// A simple object used to store city tile information for use in the JavaScript
+			function CityTile(id,name,currentMayor,rciBalance,turn,population,logData,available,x,y,serial,width,height,cityFileSize,downloadCount,cityVersion){
+				this.id = id;
+				this.name = name;
+				this.logData = logData;
+				this.currentMayor = currentMayor;
+				this.rciBalance = rciBalance;
+				this.turn = turn;
+				this.population = population;
+				this.available = available;
+				this.x = x;
+				this.y = y;
+				this.serial = serial;
+				this.width = width;
+				this.height = height;
+				this.cityFileSize = cityFileSize;
+				this.downloadCount = downloadCount;
+				this.cityVersion = cityVersion;
+			}
+			
+			// array of all the city tiles (only playable tiles)
+			var cityTiles = new Array();
+			
+			var cityTileIndexes = new Array();
+			cityTileIndexes[0] = 7;
+					cityTileIndexes[1] = 8;
+					cityTileIndexes[2] = 13;
+					cityTileIndexes[3] = 14;
+					cityTileIndexes[4] = 15;
+					cityTileIndexes[5] = 16;
+					cityTileIndexes[6] = 20;
+					cityTileIndexes[7] = 21;
+					cityTileIndexes[8] = 22;
+					cityTileIndexes[9] = 23;
+					cityTileIndexes[10] = 24;
+					cityTileIndexes[11] = 25;
+					cityTileIndexes[12] = 26;
+					cityTileIndexes[13] = 29;
+					cityTileIndexes[14] = 30;
+					cityTileIndexes[15] = 31;
+					cityTileIndexes[16] = 32;
+					cityTileIndexes[17] = 33;
+					cityTileIndexes[18] = 34;
+					cityTileIndexes[19] = 35;
+					cityTileIndexes[20] = 39;
+					cityTileIndexes[21] = 40;
+					cityTileIndexes[22] = 41;
+					cityTileIndexes[23] = 42;
+					cityTileIndexes[24] = 43;
+					cityTileIndexes[25] = 44;
+					cityTileIndexes[26] = 45;
+					cityTileIndexes[27] = 48;
+					cityTileIndexes[28] = 49;
+					cityTileIndexes[29] = 50;
+					cityTileIndexes[30] = 51;
+					cityTileIndexes[31] = 52;
+					cityTileIndexes[32] = 53;
+					cityTileIndexes[33] = 54;
+					cityTileIndexes[34] = 57;
+					cityTileIndexes[35] = 58;
+					cityTileIndexes[36] = 59;
+					cityTileIndexes[37] = 60;
+					cityTileIndexes[38] = 61;
+					cityTileIndexes[39] = 62;
+					cityTileIndexes[40] = 63;
+					cityTileIndexes[41] = 67;
+					cityTileIndexes[42] = 68;
+					cityTileIndexes[43] = 69;
+					cityTileIndexes[44] = 70;
+					cityTileIndexes[45] = 71;
+					cityTileIndexes[46] = 76;
+					cityTileIndexes[47] = 77;
+					
+			// city index to tile index
+			function CityToTile( cityIndex )
+			{
+				if ( cityIndex < 0 || cityTileIndexes.length <= cityIndex )
+					{ alert( "bad input to CityToTile("+ cityIndex +")" ) }
+				return cityTileIndexes[ cityIndex ]
+			}
+			
+			// tile index to city index
+			function TileToCity( tileIndex )
+			{
+				for ( var i = 0; i < cityTileIndexes.length; ++i )
+				{
+					if ( cityTileIndexes[i] == tileIndex )
+					{
+						return i
+					}
+				}
+				alert( "bad input to TileToCity("+ tileIndex +")" )
+				return null
+			}
+			
+			//default mode
+			current_mode = 0;
+			
+			//switches panels
+			function togglePanel(whichpanel){
+				if(current_mode == 0){
+					if(whichpanel == "bbspanel"){
+						setEltVisibility(getElt("bbspanel"),"hidden");
+						setEltVisibility(getElt("bbs_btn"),"visible");
+					} else {
+						setEltVisibility(getElt(whichpanel),"hidden");
+					}
+					setEltVisibility(getElt("infopanel"),"visible");
+					setEltVisibility(getElt("info_btn"),"hidden");
+					current_mode = 1;
+				} else {
+					if(whichpanel == "bbspanel"){
+						setEltVisibility(getElt("bbspanel"),"visible");
+						setEltVisibility(getElt("bbs_btn"),"hidden");
+					} else {
+						setEltVisibility(getElt(whichpanel),"visible");
+					}
+					setEltVisibility(getElt("infopanel"),"hidden");
+					setEltVisibility(getElt("info_btn"),"visible");
+					current_mode = 0;
+				}
+			}
+			
+			function showLayer(elem){
+				document.getElementById(elem).style.visibility = "visible";
+			}
+			
+			function hideLayer(elem){
+				document.getElementById(elem).style.visibility = "hidden";
+			}
+			
+			rollArr = new Array();
+			rollArr[0] = "mayormodeBtnoff";
+			rollArr[1] = "downloadBtnoff";
+			rollArr[2] = "hiliteBtnoff";
+			rollArr[3] = "downlmodeBtnoff";
+			rollArr[4] = "viewBtnoff";
+			rollArr[5] = "endBtnoff";
+			rollArr[6] = "updateBtnoff";
+			rollArr[7] = "logupBtnoff";
+			rollArr[8] = "joinBtnoff";
+			rollArr[9] = "download_btn";
+			rollArr[10] = "download_btn_gray";
+			
+			function inheritVis(elem){
+				document.getElementById(elem).style.visibility = "inherit";
+			}
+			
+			function checkIfJoined(){
+				if (usersCityTileNo != -1){
+					return true;
+				}
+			}
+			
+			function setDownloadMode(){
+				document.getElementById("spec_btns").style.zIndex = 6;
+				for (var i=rollArr.length-1; i > -1; i--) {
+					inheritVis(rollArr[i]);
+				}
+				showLayer("left_edge_cov");
+				showLayer("top_lt_panel_cov");
+				showLayer("btm_lt_panel_cov");
+				showLayer("spec_btns");
+				hideLayer("active_btns");
+				hideLayer("m_gray");
+				hideLayer("m_join");
+				setEltVisibility(getElt("join_btn"),"hidden");
+				setEltVisibility(getElt("join_btn_gray"),"hidden");
+				setEltContent(getElt("region_text"),"Annarondacks : Download Mode",false);
+				
+				// Set clock state
+				setEltContent(getElt("elapsed"),"<em>Region Inception</em>",false);
+				stopClock();
+				clockDirection = TIME_ELAPSED;
+				var nowInServerTime = new Date().getTime() + serverClientTimeDiff;
+				var currentClockTime = nowInServerTime - roundStartTime;
+				startClock( currentClockTime, TIME_ELAPSED, "clockDisplay" );
+				
+				if (checkIfJoined() == true){
+					showLayer("d_join");
+					hideLayer("d_gray");
+				} else {
+					showLayer("d_gray");
+					hideLayer("d_join");
+				}
+				if (pri == true){
+					showLayer("download_btn");
+					hideLayer("download_btn_gray");
+				} else {
+					hideLayer("download_btn");
+					showLayer("download_btn_gray");
+				}
+			}
+			
+			function setMayorMode(newlyJoined){
+				document.getElementById("spec_btns").style.zIndex = 5;
+				for (var i=rollArr.length-1; i > -1; i--) {
+					inheritVis(rollArr[i]);
+				}
+				hideLayer("left_edge_cov");
+				hideLayer("top_lt_panel_cov");
+				hideLayer("btm_lt_panel_cov");
+				showLayer("active_btns");
+				hideLayer("spec_btns");
+				hideLayer("d_gray");
+				hideLayer("d_join");
+				if (checkIfJoined() == true){
+					setEltContent(getElt("region_text"),"Annarondacks : Mayor Mode",false);
+					showLayer("m_join");
+					hideLayer("m_gray");
+					
+					// Set clock state
+					setEltContent(getElt("elapsed"),"<em>Remaining Time</em>",false);
+					stopClock();
+					clockDirection = TIME_REMAINING;
+					
+					var nowInServerTime = new Date().getTime() + serverClientTimeDiff;
+					
+					if (newlyJoined) {
+						startClock( turnLength, clockDirection , "clockDisplay" );
+						turnEndTime = nowInServerTime + turnLength; // Reset turn end time
+					} else {
+						var currentClockTime = turnEndTime - nowInServerTime;
+						startClock( currentClockTime, clockDirection , "clockDisplay" );
+					}
+				} else {
+					setEltContent(getElt("region_text"),"Annarondacks : Mayor Mode",false);
+					
+					if (pri == true) {
+						showLayer("m_gray");
+						setEltVisibility(getElt("join_btn_gray"),"hidden");
+						setEltVisibility(getElt("join_btn"),"visible");
+						hideLayer("m_join");
+					} else {
+						showLayer("m_gray");
+						setEltVisibility(getElt("join_btn_gray"),"visible");
+						setEltVisibility(getElt("join_btn"),"hidden");
+						hideLayer("m_join");
+					}
+					setEltContent(getElt("elapsed"),"<em>Region Inception</em>",false);
+					stopClock();
+					clockDirection = TIME_ELAPSED;
+					var nowInServerTime = new Date().getTime() + serverClientTimeDiff;
+					var currentClockTime = nowInServerTime - roundStartTime;
+					startClock( currentClockTime, TIME_ELAPSED, "clockDisplay" );
+				}
+			}
+			
+			// opens page in the main window
+			function open_main(page) {
+				if (opener && !opener.closed) {
+					opener.location.href = page;
+					opener.focus();
+				}
+				else {
+					window_handle = window.open(page,'main');
+					window_handle.focus();
+				}
+				return false;
+			}
+			
+			// creates a popup window and gives it focus
+			function popContent(url){
+				var new_win = window.open(url,'content_win','scrollbars,status,menubar,resizable,toolbar,location');
+				new_win.focus();
+			}
+			
+			pri = false;
+			function showJoin(){
+				if(pri == true){
+					setEltVisibility(getElt("join_btn_gray"),"visible");
+				}
+			}
+			
+			// player joins the selected city
+			function joinCity(){
+				if ( !document.Teleporter.IsSimCity4There()) {
+					showErrorMsg("You must have SimCity4 installed to play this game.");
+					return;
+				}
+				
+				if(currentSelectedCity != -1 && usersCityTileNo == -1){
+					var tileId = CityToTile(currentSelectedCity);
+					var params = document.BackloaderApplet.getHashtable();
+					params.put("tileNo",tileId.toString());
+					params.put("regionID",regionID);
+					var response = document.BackloaderApplet.call("joinCity",params);
+					
+					// check for errors
+					if(document.BackloaderApplet.hasErrors()){showErrorMsg();}
+					else {
+						hideJoinableCities();
+						usersCityTileNo = tileId;
+						setMayorMode(true);
+						
+						doSoftRefresh(currentSelectedCity);
+						
+						// fix image latency problem: bring "have joined" buttons to front
+						document.getElementById("m_join").style.zIndex = 6;
+						
+						//serial = cityTiles[currentSelectedCity].serial;
+						var turnLenghInHours = turnLength / 3600000;
+						var text = "<font size=\"4\"><strong>You have successfully joined a city!</strong></font>";
+						text += "<p>As Mayor of this city you can make unlimited updates to the city and its corresponding mayor's log throughout the next "
+						text += turnLenghInHours
+						text += " hours.<p>You can choose to download this city now and begin playing it in SimCity™ 4.  Or download your city at any time from the download mode."
+						showJoinMsg(text)
+						
+						// Since doRefresh() now causes a hard refresh, let's comment it out:
+						// doRefresh();
+					}
+				} else {
+					showErrorMsg("This city is unavailable, please select another.");
+				}
+			}
+			
+			function expireTurn() {
+				var params = document.BackloaderApplet.getHashtable();
+				var response = document.BackloaderApplet.call("expireTurn", params);
+				
+				// check for errors
+				if(document.BackloaderApplet.hasErrors()){showErrorMsg();}
+				else {
+					// if joined city was highlighted, deselect it
+					hideCityHighlight();
+					
+					usersCityTileNo = -1;
+					
+					// push "have joined" buttons back
+					document.getElementById("m_join").style.zIndex = 5;
+					
+					setMayorMode(false);
+				}
+			}
+			
+			// higlights the tile at the given row and column
+			
+			function selectCity(tileId){
+				var cityId = TileToCity(tileId);
+				var cityTile = cityTiles[cityId];
+				var x = cityTile.x;
+				var y = cityTile.y;
+				
+				currentSelectedCity = cityId;
+				cityVersion = cityTile.cityVersion;
+				
+				// update the info panel
+				UpdateCityInfoInPanel( tileId );
+			}
+			
+			function UpdateCityInfoInPanel( tileId )
+			{
+				var cityId = TileToCity(tileId);
+				var cityTile = cityTiles[cityId];
+				var x = cityTile.x;
+				var y = cityTile.y;
+				
+				var logData;
+				if (cityTile.turn == 0)
+					logData = "There isn't a Mayor's Log for this city yet. You can be the first to settle this city by entering Mayor Mode and clicking the Join button!";
+				else {
+					if (cityTile.logData == "") 
+						logData = "The Mayor of this city has not made a log entry.";
+					else
+						logData = cityTile.logData;
+				}
+				setEltContent(getElt("cityLogPanel"),logData,false);
+				var infoTxt = "<b>City Name:</b> " + cityTile.name + "<br><b>Most Recent Mayor:</b> " + cityTile.currentMayor + "<br><b>Turn:</b> " + cityTile.turn + "/10<br><b>Population:</b> " + cityTile.population + "<br><b>City Available:</b> " + ((cityTile.available == true) ? "Yes" : "No") + "<br><b>File Size:</b> " + cityTile.cityFileSize + "<br><b>Downloads:</b> " + cityTile.downloadCount + "<br><b>Version:</b> " + VersionToName(cityTile.cityVersion);
+				setEltContent(getElt("cityInfoPanel"),infoTxt,false);
+				
+				var tile = getElt( "tile" + tileId );
+				var html = tile.innerHTML;
+				var src = ExtractFilePath( html );
+				
+				// shrink image to fit in cityThumbnailPanel
+				var width = ExtractWidth( html ) / 2;
+				var height = ExtractHeight( html ) /2;
+				//alert(height);
+				if (height > 80)
+					height = 80;
+				
+				var divInnerCtnt = "<div valign=center>" + PngGenerator(src,width,height,'') + "</div>";
+				//alert("about to set city thumbnail panel to: " + divInnerCtnt);
+				setEltContent(getElt("cityThumbnailPanel"),divInnerCtnt,false);
+			}
+			
+			// deselects the city
+			function hideHighlight(){
+				currentSelectedCity = -1;
+				setEltContent(getElt("cityLogPanel"),"No city selected",false);
+				setEltContent(getElt("cityInfoPanel"),"No city selected",false);
+			}
+			
+			// toggles the highlight tile over player's selected city (Highlight Your City)
+			function toggleCityHighlight(){toggleTileState("tile" + usersCityTileNo,"Your");}
+			
+			// hides the player's city highlight
+			function hideCityHighlight(){clearTileState("tile" + usersCityTileNo,"Your");}
+			
+			// refreshes the map by doing a page reload
+			function doRefresh(){
+			
+				// We cause a hard refresh to occur at the end of this function, after we have
+				// purged from the cache all the city tiles that have changes.
+				
+				setEltVisibility(getElt("msgBox2"),"visible")
+				var uri = "http://simcity.ea.com/scape/region.php?regionID=" + regionID + "&lastSelectedCity=" + currentSelectedCity;
+				//alert("uri = " + uri);
+				//alert("window.location = " + window.location);
+				
+				var lastRefreshInSeconds = ( lastRefresh / 1000 );
+				var params = document.BackloaderApplet.getHashtable();
+				params.put("after",lastRefreshInSeconds.toString());
+				params.put("regionID",regionID);
+				
+				var response = document.BackloaderApplet.call("getCitiesUpdatedAfter",params);
+				if(document.BackloaderApplet.hasErrors()){showErrorMsg();}
+				else {
+					// update the refresh time
+					lastRefresh = new Date().getTime() + serverClientTimeDiff;
+					
+					// refresh all the city tiles updated from last refresh,
+					// refreshedCityList is a list of tile numbers
+					var refreshedCityList = RefreshCities( response );
+					for ( var i = 0; i < refreshedCityList.length; ++i )
+					{
+						RefreshCityTile( refreshedCityList[i]);
+					}
+					
+					// refresh city info in panel
+					if ( 0 <= currentSelectedCity )
+					{
+						UpdateCityInfoInPanel( CityToTile( currentSelectedCity ));
+					}
+				}
+				
+				// hard refresh
+				window.location = uri;
+			}
+			
+			// rigged this up to do refresh for a particular city, used in join function
+			// TODO? replace with DB query for just the city in question, rather than getting
+			// info for other cities that we just discard
+			function doSoftRefresh(cityId) {
+				var lastRefreshInSeconds = ( lastRefresh / 1000 );
+				var params = document.BackloaderApplet.getHashtable();
+				params.put("after",lastRefreshInSeconds.toString());
+				params.put("regionID",regionID);
+				
+				var response = document.BackloaderApplet.call("getCitiesUpdatedAfter",params);
+				if(document.BackloaderApplet.hasErrors()){showErrorMsg();}
+				else {
+					// update the refresh time
+					lastRefresh = new Date().getTime() + serverClientTimeDiff;
+					
+					// refresh all the city tiles updated from last refresh,
+					// refreshedCityList is a list of tile numbers
+					var refreshedCityList = RefreshCities( response );
+					for ( var i = 0; i < refreshedCityList.length; ++i )
+					{
+						if (refreshedCityList[i] == cityId)
+							RefreshCityTile(refreshedCityList[i]);
+					}
+					
+					UpdateCityInfoInPanel( CityToTile( cityId ));
+				}
+			}
+			
+			function RefreshCityTile( tileId )
+			{
+				var tileDiv = getElt( "tile" + tileId );
+				var html = tileDiv.innerHTML;
+				var oldTurnNumber = ExtractTurnNumber( html )
+				
+				var cityId = TileToCity( tileId )
+				var cityTile = cityTiles[cityId]
+				var newTurnNumber = parseInt( cityTile.turn )
+				
+				// force a refresh of tile here by clearing browser cache,
+				// need the URL of the png
+				var tileUrl = "http://" + "simcity.ea.com";
+				tileUrl += ExtractFilePath( html );
+				// alert( tileId +"\n"+ tileUrl )
+				
+				if ( oldTurnNumber == newTurnNumber )
+				{
+					var flush = document.Teleporter.DeleteFileFromCache( tileUrl );
+					// if ( !flush ) { alert( "DeleteFileFromCache("+ tileUrl +") failed" ) }
+				}
+				else if ( oldTurnNumber < newTurnNumber )
+				{
+					html = ReplaceTurnNumber( html, newTurnNumber )
+				}
+				else { alert( "error in RefreshCityTile" ) }
+				
+				html = ReplaceWidth( html, cityTile.width )
+				html = ReplaceHeight( html, cityTile.height )
+				
+				tileDiv.innerHTML = ""
+				tileDiv.style.left = cityTile.x
+				tileDiv.style.top = cityTile.y
+				tileDiv.innerHTML = html;
+			}
+			
+			function RefreshCities( response )
+			{
+				var dataSet = response.getDataSet(1);
+				var ids = dataSet.getDBDataNames();
+				var idCnt = ids.size();
+				if ( idCnt != 13 ) { alert( "unexpected number of columns sent by server: "+ idCnt ); return null }
+				
+				// unpredictable ordering: TILE_NO, CITY_NAME, AVATAR_NAME, TURN, POPULATION, LOG,
+				// AVAILABLE, CITY_SERIAL_NUMBER, THUMB_WIDTH, THUMB_HEIGHT, CITY_FILE_SIZE, DOWNLOAD_COUNT
+				var tileNos, cityNames, avatarNames, turns, populations, logs, availables, citySerialNos
+				var widths, heights, cityFileSizes, downloadCounts, cityVersions
+				for ( var column = 0; column < idCnt; ++column )
+				{
+					var columnName = ids.elementAt( column )
+					var columnData = dataSet.getDBData( ids.elementAt( column ))
+					// alert( columnName +","+ columnData.size() +": "+ columnData )
+					
+					if ( columnName == "TILE_NO" )
+					{
+						tileNos = ColumnToList( columnData )
+					}
+					else if ( columnName == "CITY_NAME" )
+					{
+						cityNames = ColumnToList( columnData )
+					}
+					else if ( columnName == "AVATAR_NAME" )
+					{
+						avatarNames = ColumnToList( columnData )
+					}
+					else if ( columnName == "TURN" )
+					{
+						turns = ColumnToList( columnData )
+					}
+					else if ( columnName == "POPULATION" )
+					{
+						populations = ColumnToList( columnData )
+					}
+					else if ( columnName == "LOG" )
+					{
+						logs = ColumnToList( columnData )
+					}
+					else if ( columnName == "AVAILABLE" )
+					{
+						availables = ColumnToList( columnData )
+					}
+					else if ( columnName == "CITY_SERIAL_NUMBER" )
+					{
+						citySerialNos = ColumnToList( columnData )
+					}
+					else if ( columnName == "THUMB_WIDTH" )
+					{
+						widths = ColumnToList( columnData )
+					}
+					else if ( columnName == "THUMB_HEIGHT" )
+					{
+						heights = ColumnToList( columnData )
+					}
+					else if ( columnName == "CITY_FILE_SIZE" )
+					{
+						cityFileSizes = ColumnToList( columnData )
+					}
+					else if ( columnName == "DOWNLOAD_COUNT" )
+					{
+						downloadCounts = ColumnToList( columnData )
+					}
+					else if ( columnName == "VERSION" )
+					{
+						cityVersions = ColumnToList( columnData )
+					}
+					else
+					{ alert( "Unknown column: "+ columnName ); return null }
+					
+					// alert( ColumnToList( columnData ))
+				}
+				
+				for ( var i = 0; i < tileNos.length; ++i )
+				{
+					var tileNo = tileNos[i]
+					var cityName = cityNames[i]
+					var avatarName = avatarNames[i]
+					var turn = turns[i]
+					var population = populations[i]
+					var log = logs[i]
+					var available = availables[i]
+					var cityIndex = TileToCity( tileNo )
+					var citySerialNo = citySerialNos[i]
+					// hey! since the server doesn't pass back rci right now, we'll use the initial value
+					var city = cityTiles[ cityIndex ]
+					var rci = city.rciBalance
+					var x = city.x
+					var y = city.y
+					var width = widths[i]
+					var height = heights[i]
+					var cityFileSize = cityFileSizes[i]
+					var downloadCount = downloadCounts[i]
+					var cityVersion = cityVersions[i]
+					
+					// alert( tileNo +": "+ cityName +","+ avatarName +","+ turn +","+ population +","+ log +","+ available )
+					cityTiles[ cityIndex ] =
+						new CityTile( cityIndex, cityName, avatarName, rci, turn, population, log, available, x, y,
+							citySerialNo, width, height, cityFileSize, downloadCount, cityVersion )
+				}
+				
+				return tileNos
+			}
+			
+			function ColumnToList( columnData )
+			{
+				var list = new Array()
+				for ( var i = 0; i < columnData.size(); ++i )
+				{
+					list[ list.length ] = columnData.elementAt(i)
+				}
+				return list
+			}
+			
+			// this function assumes IE and while need to be updated if we support other browsers
+			function ExtractFilePath( html )
+			{
+				var s = html.toLowerCase()
+				// set left, singleQuote, doubleQuote
+				var singleQuote = false
+				var doubleQuote = false
+				var left = s.indexOf( "src=" )
+				if ( left < 0 ) { alert( "Bad input to ExtractFilePath("+ html +")" ); return null }
+				left += 4
+				if ( s.charAt(left) == "'" )
+				{
+					singleQuote = true
+					++left
+				}
+				else if ( s.charAt(left) == "\"" )
+				{
+					doubleQuote = true
+					++left
+				}
+				if ( s.charAt(left) == "/" ) { ++left }
+				// set right
+				var right
+				if ( singleQuote )
+				{
+					right = s.indexOf( "'", left )
+				}
+				else if ( doubleQuote )
+				{
+					right = s.indexOf( "\"", left )
+				}
+				else
+				{
+					right = s.indexOf( " ", left )
+				}
+				if ( right < 0 ) { alert( "Bad input to ExtractFilePath("+ html +")" ); return null }
+				var path = "/"
+				// use html, not s, to retain capitalization
+				path += html.slice( left, right )
+				return path
+			}
+			
+			function IsDigit( c )
+			{
+				return c == "0" || c == "1" || c == "2" || c == "3" || c == "4" || c == "5" || c == "6"
+					|| c == "7" || c == "8" || c == "9"
+			}
+			
+			// search for: WIDTH: xxx
+			// this function assumes IE and while need to be updated if we support other browsers
+			function ExtractWidth( html )
+			{
+				var s = html.toLowerCase()
+				var left = s.indexOf( "width:" )
+				if ( left < 0 ) { alert( "Bad input to ExtractWidth("+ html +")" ); return null }
+				left += 6
+				while ( s.charAt( left ) == " " && left < s.length )
+					{ ++left }
+				if ( !IsDigit( s.charAt( left )) || s.length <= left )
+					{ alert( "Bad input to ExtractWidth("+ html +")" ); return null }
+				var right = left
+				while ( IsDigit( s.charAt( right )) && right < s.length )
+					{ ++right }
+				if ( s.length <= right ) { alert( "Bad input to ExtractWidth("+ html +")" ); return null }
+				return parseInt( s.slice( left, right ))
+			}
+			
+			// search for: HEIGHT: xxx
+			// this function assumes IE and while need to be updated if we support other browsers
+			function ExtractHeight( html )
+			{
+				var s = html.toLowerCase()
+				var left = s.indexOf( "height:" )
+				if ( left < 0 ) { alert( "Bad input to ExtractHeight("+ html +")" ); return null }
+				left += 7
+				while ( s.charAt( left ) == " " && left < s.length )
+					{ ++left }
+				if ( !IsDigit( s.charAt( left )) || s.length <= left )
+					{ alert( "Bad input to ExtractHeight("+ html +")" ); return null }
+				var right = left
+				while ( IsDigit( s.charAt( right )) && right < s.length )
+					{ ++right }
+				if ( s.length <= right ) { alert( "Bad input to ExtractHeight("+ html +")" ); return null }
+				return parseInt( s.slice( left, right ))
+			}
+			
+			function ExtractTurnNumber( html )
+			{
+				var str = html.toLowerCase()
+				
+				// I assume that "/turn_" appears only once in html
+				var left = str.indexOf( "/turn_" )
+				if ( left < 0 ) { alert("Error in ExtractTurnNumber("+html+")"); return null }
+				left += 6
+				var right
+				{
+					var rightSideStr = str.slice( left, str.length )
+					var afterTurnIndex = rightSideStr.indexOf( "/" )
+					if ( afterTurnIndex < 0 ) { alert("Error in ExtractTurnNumber("+html+")"); return null }
+					right = afterTurnIndex + left
+				}
+				var turnString = str.slice( left, right )
+				var turnNumber = parseInt( turnString )
+				return turnNumber
+			}
+			
+			function ReplaceTurnNumber( html, turnNumber )
+			{
+				var str = html.toLowerCase()
+				
+				// I assume that "/turn_" appears only once in html
+				var left = str.indexOf( "/turn_" )
+				if ( left < 0 ) { alert("Error in ReplaceTurnNumber("+html+")"); return null }
+				left += 6
+				var right
+				{
+					var rightSideStr = str.slice( left, str.length )
+					var afterTurnIndex = rightSideStr.indexOf( "/" )
+					if ( afterTurnIndex < 0 ) { alert("Error in ReplaceTurnNumber("+html+")"); return null }
+					right = afterTurnIndex + left
+				}
+				
+				var newHtml = html.slice( 0, left )
+				newHtml += turnNumber
+				newHtml += html.slice( right, html.length )
+				return newHtml
+			}
+			
+			function ReplaceHeight( html, height )
+			{
+				var s = html.toLowerCase()
+				var left = s.indexOf( "height:" )
+				if ( left < 0 ) { alert( "Bad input to ReplaceHeight("+ html +")" ); return null }
+				left += 7
+				while ( s.charAt( left ) == " " && left < s.length )
+					{ ++left }
+				if ( !IsDigit( s.charAt( left )) || s.length <= left )
+					{ alert( "Bad input to ReplaceHeight("+ html +")" ); return null }
+				var right = left
+				while ( IsDigit( s.charAt( right )) && right < s.length )
+					{ ++right }
+				if ( s.length <= right ) { alert( "Bad input to ReplaceHeight("+ html +")" ); return null }
+				
+				var newHtml = html.slice( 0, left )
+				newHtml += height
+				newHtml += html.slice( right, html.length )
+				return newHtml
+			}
+			
+			function ReplaceWidth( html, width )
+			{
+				var s = html.toLowerCase()
+				var left = s.indexOf( "width:" )
+				if ( left < 0 ) { alert( "Bad input to ReplaceWidth("+ html +")" ); return null }
+				left += 6
+				while ( s.charAt( left ) == " " && left < s.length )
+					{ ++left }
+				if ( !IsDigit( s.charAt( left )) || s.length <= left )
+					{ alert( "Bad input to ReplaceWidth("+ html +")" ); return null }
+				var right = left
+				while ( IsDigit( s.charAt( right )) && right < s.length )
+					{ ++right }
+				if ( s.length <= right ) { alert( "Bad input to ReplaceWidth("+ html +")" ); return null }
+				
+				var newHtml = html.slice( 0, left )
+				newHtml += width
+				newHtml += html.slice( right, html.length )
+				return newHtml
+			}
+			
+			// displays the teleporter panel
+			function doUploadCity(){
+				InitializeBrowser( serial )
+				setEltVisibility(getElt("infopanel"),"hidden");
+				setEltVisibility(getElt("bbspanel"),"hidden");
+				setEltVisibility(getElt("telePopup"),"visible");
+			}
+			
+			// used to initialize the gui
+			function init(){
+			
+				cityTiles[0] = new CityTile(7,"Mountain View","blk3kgt","TBD",10,27884,"",false,516,31,"2379272662","130","72","2.0 MB","22","1.1.638.0");
+					cityTiles[1] = new CityTile(8,"Wolfker City","zach_528","TBD",10,8279,"",false,607,50,"1650566049","130","75","4.9 MB","28","1.1.640.0");
+					cityTiles[2] = new CityTile(13,"Commerce Plaza","TechDolph","TBD",10,89378,"",false,297,38,"2760978810","130","71","6.5 MB","72","1.1.638.0");
+					cityTiles[3] = new CityTile(14,"Digitalville","Lancia_Stratos","TBD",10,264105,"",false,388,57,"1652306961","130","70","9.0 MB","101","1.1.640.0");
+					cityTiles[4] = new CityTile(15,"Forthburg","HansiePansie","TBD",10,3568,"",false,479,76,"2322180390","130","71","2.0 MB","34","1.1.638.0");
+					cityTiles[5] = new CityTile(16,"River Ville","Hakan26","TBD",10,21607,"",false,570,95,"1650569010","130","74","4.0 MB","17","1.1.640.0");
+					cityTiles[6] = new CityTile(20,"Pineville","belton3","TBD",10,121593,"",false,78,45,"1650557223","130","70","5.7 MB","33","1.1.640.0");
+					cityTiles[7] = new CityTile(21,"Yeti Station","markystobart","TBD",10,341204,"Hopefully there will be more zoning and maybe a highway budgetwise",false,169,64,"2424220163","130","73","5.8 MB","215","1.0.272.0");
+					cityTiles[8] = new CityTile(22,"Sitie","Bumdark_1","TBD",10,722,"",false,260,83,"2420201033","130","70","1.9 MB","43","1.0.272.0");
+					cityTiles[9] = new CityTile(23,"San Fransisco","farmboy1539","TBD",10,65732,"",false,351,102,"2574818949","130","71","4.3 MB","30","1.1.610.0");
+					cityTiles[10] = new CityTile(24,"New creation of Bob","kukeli","TBD",10,1036516,"",false,442,121,"2411947980","130","71","10.7 MB","369","1.1.638.0");
+					cityTiles[11] = new CityTile(25,"Renter","andreskalm707","TBD",10,809330,"",false,533,140,"2398107846","130","71","8.2 MB","190","1.1.640.0");
+					cityTiles[12] = new CityTile(26,"Esthar City","enigmaguy7","TBD",10,306364,"This is the largest city I have ever made to date. I\'ll probably upload a no-water city some other time.",false,624,159,"2652542169","130","71","10.9 MB","229","1.1.638.0");
+					cityTiles[13] = new CityTile(29,"Oakvale","Mayermaynot","TBD",10,504366,"",false,41,90,"2339666665","130","71","10.0 MB","312","1.1.640.0");
+					cityTiles[14] = new CityTile(30,"Samtropolis","naggas","TBD",10,0,"",false,132,109,"2005813873","130","70","842 KB","0","1.1.638.0");
+					cityTiles[15] = new CityTile(31,"Spears","Pansarkatt","TBD",10,35137,"",false,223,128,"1650565075","130","76","4.2 MB","15","1.1.640.0");
+					cityTiles[16] = new CityTile(32,"EjLinus","fat1234","TBD",10,8521,"",false,314,147,"1375413543","130","91","3.6 MB","34","1.0.0.0");
+					cityTiles[17] = new CityTile(33,"Shoreside Vale","Twekko","TBD",10,196602,"",false,405,166,"2072460527","130","70","8.3 MB","100","1.1.638.0");
+					cityTiles[18] = new CityTile(34,"dreamworld","SimSonite_DK","TBD",10,214925,"",false,496,185,"1699358950","130","73","10.2 MB","61","1.1.610.0");
+					cityTiles[19] = new CityTile(35,"Hartford","colleen78","TBD",10,162886,"",false,587,204,"2539953856","130","70","5.5 MB","28","1.1.640.0");
+					cityTiles[20] = new CityTile(39,"Yeti Kingdom","xyim","TBD",10,135886,"",false,95,154,"1774944166","130","70","3.7 MB","78","1.0.272.0");
+					cityTiles[21] = new CityTile(40,"Yeti-River","Dark_Light_Shade","TBD",10,249719,"Just a city",false,186,173,"1650579026","130","71","7.0 MB","142","1.1.640.0");
+					cityTiles[22] = new CityTile(41,"Karlsruhe","polokiller","TBD",10,101246,"",false,277,192,"2039505890","130","72","5.6 MB","92","1.0.272.0");
+					cityTiles[23] = new CityTile(42,"Keitaro","Dark_Light_Shade","TBD",10,13837,"",false,368,211,"2287417545","130","71","3.3 MB","43","1.0.0.0");
+					cityTiles[24] = new CityTile(43,"New City","Sockettwoomie","TBD",10,0,"",false,459,230,"2291676872","130","70","1.6 MB","86","1.1.638.0");
+					cityTiles[25] = new CityTile(44," The Big City","lord_Duc_de_Puce","TBD",10,138010,"",false,550,249,"1973731205","130","70","3.4 MB","25","1.1.610.0");
+					cityTiles[26] = new CityTile(45,"Central Londontopia","mister_sequence","TBD",10,73431,"",false,641,268,"1375452940","130","71","4.1 MB","26","1.1.640.0");
+					cityTiles[27] = new CityTile(48,"Lake Placid","ezedvin1","TBD",10,61666,"",false,58,199,"1947093518","130","70","4.8 MB","70","1.0.0.0");
+					cityTiles[28] = new CityTile(49,"McCarltown","samy29","TBD",10,202188,"",false,149,218,"1375413543","130","71","10.9 MB","36","1.1.640.0");
+					cityTiles[29] = new CityTile(50,"Dream Land","djangel01161","TBD",10,133042,"",false,240,237,"1682254170","130","71","10.5 MB","14","1.0.272.0");
+					cityTiles[30] = new CityTile(51,"New York City","ARoivas","TBD",10,4178,"",false,331,256,"1877505218","130","70","2.7 MB","842","1.0.0.0");
+					cityTiles[31] = new CityTile(52,"Prandarie County","JillGoble","TBD",10,250266,"",false,422,275,"2393687201","130","70","6.0 MB","54","1.1.640.0");
+					cityTiles[32] = new CityTile(53,"New Sweet City","Jesper449","TBD",10,337392,"",false,513,294,"1799997420","130","95","5.8 MB","116","1.1.638.0");
+					cityTiles[33] = new CityTile(54,"Dan-Yeti-Takeover","UWFCheerldr","TBD",10,136818,"",false,604,313,"1650589294","130","72","5.2 MB","54","1.1.638.0");
+					cityTiles[34] = new CityTile(57,"Aguilera","Escape110","TBD",10,33253,"",false,21,244,"1650570873","130","70","5.2 MB","25","1.1.640.0");
+					cityTiles[35] = new CityTile(58,"New York City","drewhosick","TBD",10,5021,"",false,112,263,"1877505218","130","70","955 KB","57","1.0.0.0");
+					cityTiles[36] = new CityTile(59,"Dantown","poppawesty","TBD",10,685987,"",false,203,282,"1650578603","130","72","10.5 MB","743","1.1.638.0");
+					cityTiles[37] = new CityTile(60,"New Yeti Square","Broken_Pipe","TBD",10,128186,"",false,294,301,"1785970131","130","70","3.6 MB","85","1.0.0.0");
+					cityTiles[38] = new CityTile(61,"New City","TheGoldenGod03","TBD",10,0,"",false,385,320,"1375412771","130","71","882 KB","31","1.0.0.0");
+					cityTiles[39] = new CityTile(62,"Great Lakes City","rickmadlangbayan","TBD",10,352981,"",false,476,339,"2007659433","130","73","6.6 MB","152","1.1.638.0");
+					cityTiles[40] = new CityTile(63,"Yeti Square","tdavis75","TBD",10,11446,"",false,567,358,"1749399156","130","70","3.8 MB","51","1.0.0.0");
+					cityTiles[41] = new CityTile(67,"Yeti Square","Scotton1982","TBD",10,13370,"",false,75,308,"1749399156","130","70","5.3 MB","48","1.0.272.0");
+					cityTiles[42] = new CityTile(68,"Capitol","irc15","TBD",10,296919,"",false,166,327,"1962626291","130","70","9.1 MB","319","1.1.640.0");
+					cityTiles[43] = new CityTile(69,"New City","TobyFox2002","TBD",10,0,"",false,257,346,"1981109541","130","70","675 KB","71","1.1.610.0");
+					cityTiles[44] = new CityTile(70,"Harpersville","Bigmac60","TBD",10,8239,"",false,348,365,"2045365377","130","70","2.8 MB","64","1.0.272.0");
+					cityTiles[45] = new CityTile(71,"Lopuaque","Justy0711","TBD",10,115941,"",false,439,384,"1531184416","130","71","3.5 MB","114","1.0.272.0");
+					cityTiles[46] = new CityTile(76,"New-Yetiland","Ricky_Pela","TBD",10,252179,"",false,38,353,"1715497690","130","70","4.4 MB","62","1.1.638.0");
+					cityTiles[47] = new CityTile(77,"Culver Hills","crazyspic869","TBD",10,27655,"",false,129,372,"1650584945","130","73","4.3 MB","24","1.1.640.0");
+					
+				setEltVisibility(getElt("msgBox2"),"hidden");
+				setEltVisibility(getElt("wrapper_div"),"visible");
+				setEltVisibility(getElt("infopanel"),"visible");
+				hideHighlight();
+				hideCityHighlight();
+				hideJoinableCities();
+				
+				setDownloadMode();
+				
+				// if no previous selection, select a random city (cityId from 0..cityTileIndexes.length-1)
+				if (lastSelectedCity == "-1") {
+					var cityId = Math.floor( Math.random() * cityTileIndexes.length );
+					if ( cityId < 0 || cityTileIndexes.length <= cityId ) { cityId = 0 }
+					var tileId = CityToTile( cityId )
+					doTileClick( "tile" + tileId ); // highlights and selects city
+				} else {
+					doTileClick( "tile" + CityToTile(lastSelectedCity) );
+				}
+					
+				if ( !getElt( "BackloaderApplet" ))
+				{
+					var err = "SimCityscape requires that you have a Java Virtual Machine installed."
+					err += "  Go to <a href=\"http://java.sun.com/getjava/index.html\">java.sun.com/getjava/index.html</a> to download it."
+					showErrorMsg( err )
+					return
+				}
+				
+				// initialize the applet functions - URL should not have parameters
+				getElt("BackloaderApplet").addFunc("getAvailCities","http://simcity.ea.com/scape/request_handler.php");
+				getElt("BackloaderApplet").addFunc("getCitiesUpdatedAfter","http://simcity.ea.com/scape/request_handler.php");
+				getElt("BackloaderApplet").addFunc("joinCity","http://simcity.ea.com/scape/request_handler.php");
+				getElt("BackloaderApplet").addFunc("expireTurn","http://simcity.ea.com/scape/request_handler.php");
+				
+				if ( !document.Teleporter.Initialize( "simcity.ea.com" ))
+					{ showErrorMsg( "Teleporter.Intialize() failed" );
+					return;
+				}
+				
+			}
+			
+			// displays the error message with all errors currently held in applet (or given message)
+			function showErrorMsg(msg){
+				if(msg){
+					setEltContent(getElt("msgBoxText"),msg,false);
+				} else {
+					setEltContent(getElt("msgBoxText"),"",false);
+					var errors = document.BackloaderApplet.getErrors();
+					var cnt = errors.size();
+					for(var e=0; e<cnt; e++){
+						setEltContent(getElt("msgBoxText"),errors.elementAt(e),true);
+					}
+				}
+				setEltVisibility(getElt("msgBox"),"visible");
+			}
+			
+			// hides the error message box
+			function hideErrorMsg(){setEltVisibility(getElt("msgBox"),"hidden");}
+			
+			function showNoDownload(){
+				if(pri == true) {
+					showErrorMsg("Please join a city to access this feature. To join a city, highlight a square on the map while in Mayor Mode and click the Join button.");
+				} 
+				else {
+					showErrorMsg("You must be logged in and product registered to access this feature.");
+				}
+			}
+			
+			// displays the misc message with all errors currently held in applet (or given message)
+			function showJoinMsg(msg){
+				if(msg){
+					setEltContent(getElt("joinmsgBoxText"),msg,false);
+				} else {
+					setEltContent(getElt("joinmsgBoxText"),"",false);
+					var errors = document.BackloaderApplet.getErrors();
+					var cnt = errors.size();
+					for(var e=0; e<cnt; e++){
+						setEltContent(getElt("joinmsgBoxText"),errors.elementAt(e) + "<hr>",true);
+					}
+				}
+				setEltVisibility(getElt("joinmsgBox"),"visible");
+			}
+			
+			// hides the misc message box
+			function hideJoinMsg(){setEltVisibility(getElt("joinmsgBox"),"hidden");}
+			function JoinMsgDownload(){
+				setEltVisibility(getElt("joinmsgBox"),"hidden");
+				BeginDownloadCity( regionID, CityToTile(currentSelectedCity), -1, cityVersion)
+			}
+			
+			// highlights the joinable cities (data retrieved from applet) - updates internal data
+			var viewableCitiesShown = false;
+			function viewJoinableCities(){
+				if(viewableCitiesShown){
+					hideJoinableCities();
+					viewableCitiesShown = false;
+				} else {
+					// build and send the request
+					var params = document.BackloaderApplet.getHashtable();
+					params.put("regionID",regionID);
+					var response = document.BackloaderApplet.call("getAvailCities",params);
+					
+					// check for errors
+					if(document.BackloaderApplet.hasErrors()){showErrorMsg();}
+					else {
+						// highlight all the available cities
+						// cities has the tileId of the cities
+						var cities = response.getDataSet(1).getDBData("TILE_NO");
+						var cityCnt = cities.size();
+						if (cityCnt > 0) {
+							for(var c=0; c<cityCnt; c++)
+							{
+								var tileIndex = cities.elementAt(c);
+								highlightJoinableCity(tileIndex.toString());
+								var cityIndex = TileToCity(tileIndex);
+								cityTiles[cityIndex].available = true;
+							}
+							viewableCitiesShown = true;
+						} else {
+							showErrorMsg("There are no cities currently available, please try again later or try a different region.");
+						}
+					}
+				}
+			}
+			
+			// highlights the specified joinable city
+			function highlightJoinableCity(tileIndex){
+				toggleTileState("tile" + tileIndex,"Avail");
+			}
+			
+			// hides the joinable city highlights
+			function hideJoinableCities(){
+				for (var i=0; i<cityTileIndexes.length; i++){
+					clearTileState("tile" + cityTileIndexes[i],"Avail");
+				}
+			}
+			
+			// selects the tile that is clicked on
+			function doTileClick(eltId){
+				doClearClicks();
+				toggleTileState(eltId,"Click");
+				selectCity(eltId.substring(4));
+			}
+			
+			// clears the click highlights on all tiles
+			function doClearClicks(){
+				for(var i=0; i<cityTileIndexes.length; i++){
+					clearTileState("tile" + cityTileIndexes[i],"Click");
+				}
+			}
+			
+			function ShowMayorsLog()
+			{
+				if ( 0 <= currentSelectedCity )
+				{
+					popContent('mayors_log.php?regionID=81&tileNo=' + CityToTile(currentSelectedCity))
+				}
+				else { alert( "you must select a city first (the button should be grayed out)" ) }
+			}
+			
+			// End GUI functionality
+			
+			// Page state information
+			
+			var usersCityTileNo = -1; // -1 value means no city for user
+			var regionID = "81";
+			var lastSelectedCity = "-1";
+			var gridLayout = "4";
+			
+			// Time values
+			// Note that times from server are in seconds and must be
+			// converted to milliseconds to work with code in clock.js
+			
+			var clientTimeOnLoad = new Date().getTime();
+			
+			var serverTimeOnLoad = ( 1176038136 ) * 1000;
+			
+			// serverClientTimeDiff is the number of milliseconds of difference between
+			// the server and clients clocks.
+			var serverClientTimeDiff = serverTimeOnLoad - clientTimeOnLoad;
+			
+			var lastRefresh = serverTimeOnLoad;
+			
+			
+			var roundStartTime = ( 1052377200 ) * 1000;
+			
+			var turnEndTime = ( 0 ) * 1000;
+			
+			var turnLength = ( 432000 ) * 1000;
+			
+			var clockDirection = "";
+			
+			// Serial number of the city that the active player (avatar) can upload.
+			// If player is not active, then 0.
+			var serial = 0;
+			
+			// mayor name is avatar name
+			var mayorName = "";
+		</script>
+	</head>
+	<body onLoad="init()">
+	<!--loading box-->
+	<div id="msgBox2">
+		<div id="alert_box2"><script language="JavaScript">png("images/gui/generalalertbox.png",347,185,"");</script></div>
+		<div id="msgBoxText2">Loading region...</div>
+	</div>
+	<div id="wrapper_div" style='visibility:hidden;'>
+		<!-- Backloader applet -->
+		<applet id="BackloaderApplet" name="BackloaderApplet" width="1" height="1" style="position:absolute;visibility:hidden;" code="mxis.applets.BackloaderApplet.class" archive="applets.jar" mayscript>
+		<!-- <param name="debug" value="on">MAXIS: remove this param when put into service -->
+		</applet>
+		
+		<script language="JavaScript">
+		// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_0/city.png",130,70,"position:absolute;left:464px;top:-29px;"); // tile 0				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_1/city.png",130,74,"position:absolute;left:555px;top:-14px;"); // tile 1				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_2/city.png",130,74,"position:absolute;left:646px;top:5px;"); // tile 2				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_3/city.png",130,71,"position:absolute;left:737px;top:27px;"); // tile 3				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_4/city.png",130,70,"position:absolute;left:245px;top:-22px;"); // tile 4				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_5/city.png",130,71,"position:absolute;left:336px;top:-4px;"); // tile 5				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_6/city.png",130,71,"position:absolute;left:427px;top:15px;"); // tile 6				// playable tile
+		tile("tile7","/sc4_exchange/SimCityScape/region_81/city_7/turn_10/city.png",130,72,"Tile 7","position:absolute;left:518px;top:33px;");
+				// playable tile
+		tile("tile8","/sc4_exchange/SimCityScape/region_81/city_8/turn_10/city.png",130,75,"Tile 8","position:absolute;left:609px;top:49px;");
+				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_9/city.png",130,70,"position:absolute;left:700px;top:73px;"); // tile 9				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_10/city.png",130,70,"position:absolute;left:26px;top:-15px;"); // tile 10				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_11/city.png",130,75,"position:absolute;left:117px;top:-1px;"); // tile 11				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_12/city.png",130,73,"position:absolute;left:208px;top:20px;"); // tile 12				// playable tile
+		tile("tile13","/sc4_exchange/SimCityScape/region_81/city_13/turn_10/city.png",130,71,"Tile 13","position:absolute;left:299px;top:41px;");
+				// playable tile
+		tile("tile14","/sc4_exchange/SimCityScape/region_81/city_14/turn_10/city.png",130,70,"Tile 14","position:absolute;left:390px;top:61px;");
+				// playable tile
+		tile("tile15","/sc4_exchange/SimCityScape/region_81/city_15/turn_10/city.png",130,71,"Tile 15","position:absolute;left:481px;top:79px;");
+				// playable tile
+		tile("tile16","/sc4_exchange/SimCityScape/region_81/city_16/turn_10/city.png",130,74,"Tile 16","position:absolute;left:572px;top:95px;");
+				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_17/city.png",130,71,"position:absolute;left:663px;top:117px;"); // tile 17				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_18/city.png",130,70,"position:absolute;left:754px;top:137px;"); // tile 18				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_19/city.png",130,71,"position:absolute;left:-11px;top:29px;"); // tile 19				// playable tile
+		tile("tile20","/sc4_exchange/SimCityScape/region_81/city_20/turn_10/city.png",130,70,"Tile 20","position:absolute;left:80px;top:49px;");
+				// playable tile
+		tile("tile21","/sc4_exchange/SimCityScape/region_81/city_21/turn_10/city.png",130,73,"Tile 21","position:absolute;left:171px;top:65px;");
+				// playable tile
+		tile("tile22","/sc4_exchange/SimCityScape/region_81/city_22/turn_10/city.png",130,70,"Tile 22","position:absolute;left:262px;top:87px;");
+				// playable tile
+		tile("tile23","/sc4_exchange/SimCityScape/region_81/city_23/turn_10/city.png",130,71,"Tile 23","position:absolute;left:353px;top:105px;");
+				// playable tile
+		tile("tile24","/sc4_exchange/SimCityScape/region_81/city_24/turn_10/city.png",130,71,"Tile 24","position:absolute;left:444px;top:124px;");
+				// playable tile
+		tile("tile25","/sc4_exchange/SimCityScape/region_81/city_25/turn_10/city.png",130,71,"Tile 25","position:absolute;left:535px;top:143px;");
+				// playable tile
+		tile("tile26","/sc4_exchange/SimCityScape/region_81/city_26/turn_10/city.png",130,71,"Tile 26","position:absolute;left:626px;top:162px;");
+				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_27/city.png",130,73,"position:absolute;left:717px;top:179px;"); // tile 27				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_28/city.png",130,71,"position:absolute;left:-48px;top:74px;"); // tile 28				// playable tile
+		tile("tile29","/sc4_exchange/SimCityScape/region_81/city_29/turn_10/city.png",130,71,"Tile 29","position:absolute;left:43px;top:93px;");
+				// playable tile
+		tile("tile30","/sc4_exchange/SimCityScape/region_81/city_30/turn_10/city.png",130,70,"Tile 30","position:absolute;left:134px;top:113px;");
+				// playable tile
+		tile("tile31","/sc4_exchange/SimCityScape/region_81/city_31/turn_10/city.png",130,76,"Tile 31","position:absolute;left:225px;top:126px;");
+				// playable tile
+		tile("tile32","/sc4_exchange/SimCityScape/region_81/city_32/turn_10/city.png",130,91,"Tile 32","position:absolute;left:316px;top:130px;");
+				// playable tile
+		tile("tile33","/sc4_exchange/SimCityScape/region_81/city_33/turn_10/city.png",130,70,"Tile 33","position:absolute;left:407px;top:170px;");
+				// playable tile
+		tile("tile34","/sc4_exchange/SimCityScape/region_81/city_34/turn_10/city.png",130,73,"Tile 34","position:absolute;left:498px;top:186px;");
+				// playable tile
+		tile("tile35","/sc4_exchange/SimCityScape/region_81/city_35/turn_10/city.png",130,70,"Tile 35","position:absolute;left:589px;top:208px;");
+				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_36/city.png",130,76,"position:absolute;left:680px;top:221px;"); // tile 36				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_37/city.png",130,71,"position:absolute;left:-85px;top:119px;"); // tile 37				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_38/city.png",130,70,"position:absolute;left:6px;top:139px;"); // tile 38				// playable tile
+		tile("tile39","/sc4_exchange/SimCityScape/region_81/city_39/turn_10/city.png",130,70,"Tile 39","position:absolute;left:97px;top:158px;");
+				// playable tile
+		tile("tile40","/sc4_exchange/SimCityScape/region_81/city_40/turn_10/city.png",130,71,"Tile 40","position:absolute;left:188px;top:176px;");
+				// playable tile
+		tile("tile41","/sc4_exchange/SimCityScape/region_81/city_41/turn_10/city.png",130,72,"Tile 41","position:absolute;left:279px;top:194px;");
+				// playable tile
+		tile("tile42","/sc4_exchange/SimCityScape/region_81/city_42/turn_10/city.png",130,71,"Tile 42","position:absolute;left:370px;top:214px;");
+				// playable tile
+		tile("tile43","/sc4_exchange/SimCityScape/region_81/city_43/turn_10/city.png",130,70,"Tile 43","position:absolute;left:461px;top:234px;");
+				// playable tile
+		tile("tile44","/sc4_exchange/SimCityScape/region_81/city_44/turn_10/city.png",130,70,"Tile 44","position:absolute;left:552px;top:253px;");
+				// playable tile
+		tile("tile45","/sc4_exchange/SimCityScape/region_81/city_45/turn_10/city.png",130,71,"Tile 45","position:absolute;left:643px;top:271px;");
+				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_46/city.png",130,73,"position:absolute;left:734px;top:288px;"); // tile 46				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_47/city.png",130,73,"position:absolute;left:-31px;top:181px;"); // tile 47				// playable tile
+		tile("tile48","/sc4_exchange/SimCityScape/region_81/city_48/turn_10/city.png",130,70,"Tile 48","position:absolute;left:60px;top:203px;");
+				// playable tile
+		tile("tile49","/sc4_exchange/SimCityScape/region_81/city_49/turn_10/city.png",130,71,"Tile 49","position:absolute;left:151px;top:221px;");
+				// playable tile
+		tile("tile50","/sc4_exchange/SimCityScape/region_81/city_50/turn_10/city.png",130,71,"Tile 50","position:absolute;left:242px;top:240px;");
+				// playable tile
+		tile("tile51","/sc4_exchange/SimCityScape/region_81/city_51/turn_10/city.png",130,70,"Tile 51","position:absolute;left:333px;top:260px;");
+				// playable tile
+		tile("tile52","/sc4_exchange/SimCityScape/region_81/city_52/turn_10/city.png",130,70,"Tile 52","position:absolute;left:424px;top:279px;");
+				// playable tile
+		tile("tile53","/sc4_exchange/SimCityScape/region_81/city_53/turn_10/city.png",130,95,"Tile 53","position:absolute;left:515px;top:273px;");
+				// playable tile
+		tile("tile54","/sc4_exchange/SimCityScape/region_81/city_54/turn_10/city.png",130,72,"Tile 54","position:absolute;left:606px;top:315px;");
+				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_55/city.png",130,70,"position:absolute;left:697px;top:336px;"); // tile 55				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_56/city.png",130,71,"position:absolute;left:-68px;top:228px;"); // tile 56				// playable tile
+		tile("tile57","/sc4_exchange/SimCityScape/region_81/city_57/turn_10/city.png",130,70,"Tile 57","position:absolute;left:23px;top:248px;");
+				// playable tile
+		tile("tile58","/sc4_exchange/SimCityScape/region_81/city_58/turn_10/city.png",130,70,"Tile 58","position:absolute;left:114px;top:267px;");
+				// playable tile
+		tile("tile59","/sc4_exchange/SimCityScape/region_81/city_59/turn_10/city.png",130,72,"Tile 59","position:absolute;left:205px;top:284px;");
+				// playable tile
+		tile("tile60","/sc4_exchange/SimCityScape/region_81/city_60/turn_10/city.png",130,70,"Tile 60","position:absolute;left:296px;top:305px;");
+				// playable tile
+		tile("tile61","/sc4_exchange/SimCityScape/region_81/city_61/turn_10/city.png",130,71,"Tile 61","position:absolute;left:387px;top:323px;");
+				// playable tile
+		tile("tile62","/sc4_exchange/SimCityScape/region_81/city_62/turn_10/city.png",130,73,"Tile 62","position:absolute;left:478px;top:340px;");
+				// playable tile
+		tile("tile63","/sc4_exchange/SimCityScape/region_81/city_63/turn_10/city.png",130,70,"Tile 63","position:absolute;left:569px;top:362px;");
+				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_64/city.png",130,71,"position:absolute;left:660px;top:380px;"); // tile 64				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_65/city.png",130,70,"position:absolute;left:751px;top:400px;"); // tile 65				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_66/city.png",130,72,"position:absolute;left:-14px;top:291px;"); // tile 66				// playable tile
+		tile("tile67","/sc4_exchange/SimCityScape/region_81/city_67/turn_10/city.png",130,70,"Tile 67","position:absolute;left:77px;top:312px;");
+				// playable tile
+		tile("tile68","/sc4_exchange/SimCityScape/region_81/city_68/turn_10/city.png",130,70,"Tile 68","position:absolute;left:168px;top:331px;");
+				// playable tile
+		tile("tile69","/sc4_exchange/SimCityScape/region_81/city_69/turn_10/city.png",130,70,"Tile 69","position:absolute;left:259px;top:350px;");
+				// playable tile
+		tile("tile70","/sc4_exchange/SimCityScape/region_81/city_70/turn_10/city.png",130,70,"Tile 70","position:absolute;left:350px;top:369px;");
+				// playable tile
+		tile("tile71","/sc4_exchange/SimCityScape/region_81/city_71/turn_10/city.png",130,71,"Tile 71","position:absolute;left:441px;top:387px;");
+				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_72/city.png",130,73,"position:absolute;left:532px;top:404px;"); // tile 72				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_73/city.png",130,70,"position:absolute;left:623px;top:426px;"); // tile 73				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_74/city.png",130,71,"position:absolute;left:714px;top:444px;"); // tile 74				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_75/city.png",130,72,"position:absolute;left:-51px;top:336px;"); // tile 75				// playable tile
+		tile("tile76","/sc4_exchange/SimCityScape/region_81/city_76/turn_10/city.png",130,70,"Tile 76","position:absolute;left:40px;top:357px;");
+				// playable tile
+		tile("tile77","/sc4_exchange/SimCityScape/region_81/city_77/turn_10/city.png",130,73,"Tile 77","position:absolute;left:131px;top:373px;");
+				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_78/city.png",130,70,"position:absolute;left:222px;top:395px;"); // tile 78				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_79/city.png",130,70,"position:absolute;left:313px;top:414px;"); // tile 79				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_80/city.png",130,70,"position:absolute;left:404px;top:433px;"); // tile 80				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_81/city.png",130,70,"position:absolute;left:495px;top:452px;"); // tile 81				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_82/city.png",130,71,"position:absolute;left:586px;top:470px;"); // tile 82				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_83/city.png",130,74,"position:absolute;left:-88px;top:379px;"); // tile 83				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_84/city.png",130,70,"position:absolute;left:3px;top:402px;"); // tile 84				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_85/city.png",130,72,"position:absolute;left:94px;top:419px;"); // tile 85				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_86/city.png",130,76,"position:absolute;left:185px;top:434px;"); // tile 86				// static tile
+		png("/sc4_exchange/SimCityScape/region_81/city_87/city.png",130,70,"position:absolute;left:55px;top:465px;"); // tile 87				</script>
+		
+		<!-- gui frame -->
+		<div id="logo_corner" style="cursor:hand;" title="SimCityscape" onclick='open_main("index.php");'><script language="JavaScript">png('images/gui/logo_corner.png',192,45,'');</script></div>
+		<div id="top_right"><img src="images/gui/top_right.gif" width="572" height="25" alt=""></div>
+		<div id="region_text">Annarondacks : Download Mode</div>
+		<div id="rt_corner"><script language="JavaScript">png('images/gui/rt_corner.png',36,36,'');</script></div>
+		<div id="left_edge"><img src="images/gui/left_edge.jpg" width="25" height="555" alt=""></div>
+		<div id="right_edge"><img src="images/gui/rt_edge.jpg" width="25" height="564" alt=""></div>
+		<div id="top_lt_panel"><script language="JavaScript">png('images/gui/top_lt_panel.png',192,80,'');</script></div>
+		<div id="top_rt_panel"><script language="JavaScript">png('images/gui/top_rt_panel.png',558,69,'');</script></div>
+		<div id="btm_lt_panel"><img src="images/gui/btm_lt_panel.jpg" width="192" height="84" alt=""></div>
+		<div id="btm_rt_panel"><img src="images/gui/btm_rt_panel.gif" width="558" height="84" alt=""></div>
+		<!--panel - hole covers-->
+		<div id="left_edge_cov"><img src="images/gui/left_edge_cov.jpg" width="25" height="555" alt=""></div>
+		<div id="top_lt_panel_cov"><script language="JavaScript">png('images/gui/top_lt_panel_cov.png',192,80,'');</script></div>
+		<div id="btm_lt_panel_cov"><img src="images/gui/btm_lt_panel_cov.jpg" width="192" height="84" alt=""></div>
+		
+		<!-- any mode -->
+		<div id="mayor_btn" title="Read Mayor's Log for Selected City" onclick="ShowMayorsLog()"><script language="JavaScript">pngRollover('mayorBtn','images/gui/mayor_btn.png','images/gui/mayor_btn_on.png',60,47,'','');</script></div>
+		<div id="refresh" title="Refresh" onclick="doRefresh()"><script language="JavaScript">pngRollover('refreshBtn','images/gui/refresh.png','images/gui/refresh_on.png',34,31,'Refresh','');</script></div>
+		<div id="help" title="Help" onclick="popContent('help.php')"><script language="JavaScript">pngRollover('helpBtn','images/gui/help.png','images/gui/help_on.png',26,30,'Help','');</script></div>
+		<div id="clockDisplay">00d : 00h : 00m</div>
+		<div id="elapsed" style="width: 100;"><em>Region Inception</em></div>
+		
+		<!--download mode-->
+		<div id="spec_btns">
+			<!--buttons-->
+			<div id="downloadmode_btn_on" title="Download Mode"><script language="JavaScript">png('images/gui/downloadmode_btn_sel.png',68,53,'');</script></div>
+			<div id="mayormode_btn" title="Mayor Mode" onclick="setMayorMode(false)"><script language="JavaScript">pngRollover('mayormodeBtn','images/gui/mayormode_btn.png','images/gui/mayormode_btn_on.png',68,53,'Mayor Mode','');</script></div>
+		</div>
+		<div id="d_join">
+			<div id="download_btn" onclick="BeginDownloadCity(regionID,CityToTile(currentSelectedCity),-1,cityVersion)"><script language="JavaScript">pngRollover('downloadBtn','images/gui/download_btn.png','images/gui/download_btn_on.png',60,47,'Download City','Download City');</script></div>
+			<div id="hilite" title="Highlight Your City" onclick="toggleCityHighlight()"><script language="JavaScript">pngRollover('hiliteBtn','images/gui/hilite.png','images/gui/hilite_on.png',38,35,'Highlight Your City','');</script></div>
+		</div>
+		<div id="d_gray">
+			<div id="download_btn_gray" title="Download - Please Join a City to Access this Feature" onclick="showNoDownload()"><script language="JavaScript">png('images/gui/download_btn_gray.png',60,47,'');</script></div>
+			<div id="hilite_gray" title="Highlight Your City - Please Join a City to Access this Feature" onclick="showNoDownload()"><script language="JavaScript">png('images/gui/hilite_gray.png',38,35,'');</script></div>
+		</div>
+		
+		<!--mayor mode-->
+		<div id="active_btns">
+			<div id="downloadmode_btn" title="Download Mode" onclick="setDownloadMode()"><script language="JavaScript">pngRollover('downlmodeBtn','images/gui/downloadmode_btn.png','images/gui/downloadmode_btn_on.png',68,53,'Download Mode','');</script></div>
+			<div id="mayormode_btn_on" title="Mayor Mode"><script language="JavaScript">png('images/gui/mayormode_btn_sel.png',68,53,'');</script></div>
+			<div id="view_btn" title="View Joinable Cities" onclick="viewJoinableCities()"><script language="JavaScript">pngRollover('viewBtn','images/gui/view_btn.png','images/gui/view_btn_on.png',37,33,'View Joinable Cities','');</script></div>
+		</div>
+		<div id="m_join">
+			<div id="end_turn" title="End Your Turn With This City" onclick="expireTurn()"><script language="JavaScript">pngRollover('endBtn','images/gui/endturn_btn.png','images/gui/endturn_btn_on.png',60,47,'End Your Turn','');</script></div>
+			<div id="update_btn" title="Update Your City" onclick="doUploadCity()"><script language="JavaScript">pngRollover('updateBtn','images/gui/update_btn.png','images/gui/update_btn_on.png',60,47,'Update City','');</script></div>
+			<div id="log_update" title="Update Your City's Mayor's Log" onclick="popContent('log_updater.php')"><script language="JavaScript">pngRollover('logupBtn','images/gui/logupdater_btn.png','images/gui/logupdater_btn_on.png',60,47,'','');</script></div>
+		</div>
+		<div id="m_gray">
+			<div id="join_btn" title="Join City" onclick="joinCity()"><script language="JavaScript">pngRollover('joinBtn','images/gui/join_btn.png','images/gui/join_btn_on.png',60,47,'Join City','');</script></div>
+			<div id="join_btn_gray" title="Join City" onclick="joinCity()"><script language="JavaScript">png('images/gui/join_btn_gray.png',60,47,'');</script></div>
+			<div id="update_btn_gray" title="Update Your City - Please Join a City to Access this Feature" onclick="showNoDownload()"><script language="JavaScript">png('images/gui/update_btn_gray.png',60,47,'');</script></div>
+			<div id="log_update_gray" title="Update Your City's Mayor's Log - Please Join a City to Access this Feature" onclick="showNoDownload()"><script language="JavaScript">png('images/gui/logupdater_btn_gray.png',60,47,'');</script></div>
+		</div>
+		<!--interchangeable panels-->
+		<!--information panel-->
+		<div id="infopanel">
+			<div id="cityInfoPanel" style="position:absolute;width:145;height:95;overflow:auto;padding-right:5px;">No city selected</div>
+			<div id="cityThumbnailPanel"></div>
+			<div id="cityLogBg"><script language="JavaScript">png('images/gui/info_log_bg.png',271,112,'');</script></div>
+			<div id="cityLogPanel" style="position:absolute;width:265;height:92;overflow:auto;padding-right:5px;">No city selected</div>
+		</div>
+		
+		<!--bbs panel-->
+		<form name="bbsForm">
+			<div id="bbspanel">
+				<div id="send_btn" title="Send" onclick="doBbsSend()"><script language="JavaScript">png('images/gui/send_btn.png',35,31,'');</script></div>
+				<div id="all_btn" title="All" onClick="doBbsAll()"><script language="JavaScript">png('images/gui/all_btn.png',35,31,'');</script></div>
+				<div id="my_btn" title="My" onClick="doBbsMy()"><script language="JavaScript">png('images/gui/my_btn.png',35,31,'');</script></div>
+				<div id="bbsName"><select name="bbsNameField" style="width:221;background:#DEE8E3;"><option value="all">to: all</option></select></div>
+				<div id="bbs_write_bg"><script language="JavaScript">png('images/gui/bbs_write_bg.png',233,88,'');</script></div>
+				<div id="bbsText"><textarea name="bbsTextField" style="width:217;height:73;background:#DEE8E3;border:none;font-family:Arial;font-size:11px;"></textarea></div>
+				<div id="bbs_view_bg"><script language="JavaScript">png('images/gui/bbs_view_bg.png',248,112,'');</script></div>
+				<div id="bbsDisplay">No messages</div>
+			</div>
+		</form>
+		
+		<object
+			classid="CLSID:D3D83E08-54D1-4E9D-8EAF-9F979D139294"
+			codebase="teleport/MaxisSimCityScapeTeleX.cab#version=1,0,0,10"
+			width="1"
+			height="1"
+			name="Teleporter"
+			id="MaxisSimCityScapeTeleX Control">
+			<param name="_Version" value="65536">
+			<param name="_ExtentX" value="1323">
+			<param name="_ExtentY" value="1323">
+			<param name="_StockProps" value="0">
+		</object>
+		
+		<div id="updatePanel">
+			<div style="position:absolute;left:25;top:10;width:490;height:43;z-index:20;color:#000000;">
+				<!-- Display instructions on what player will do here. -->
+			</div>
+			<div style="position:absolute;left:25;top:65;">Progress:</div>
+			<div id="teleProgress" style="position:absolute;left:26;top:86;width:0;height:20;background:#0000ff;"></div>
+			<div id="teleProgressFrame" style="position:absolute;left:25;top:85;width:200;height:20;border:1px solid #000000;">&nbsp;</div>
+			<div id="teleMsg" style="position:absolute;left:25;top:110;width:200;height:30;"></div>
+		</div>
+		
+		<div id="telePopup" style="position:absolute;visibility:hidden;z-index:100;left:228;top:40">
+			<script language="JavaScript">png("images/gui/update_box.png",400,400,"position:absolute;");</script>
+			<div id="teleTitle" style="position:absolute;left:150;top:20;width:140;color:#3f4967;font-size:14px;">
+				<font size="4"><strong>Update City</strong></font></div>
+			<div id="EmptyCityInfo" style="position:absolute;left:150;top:80;width:140;color:#3f4967;font-size:14px;">
+				No city selected</div>
+			<div id="CityInfo" style="padding-right:2px;padding-left:3px;padding-bottom:2px;padding-top:2px;overflow: auto;position:absolute;left:40;top:40;width:330;height:100;"></div>	
+			<div id="telePath" style="position:absolute;left:50;top:140;width:310;height:40;background:#FFFFFF;padding-right:7px;padding-left:7px;padding-bottom:2px;padding-top:2px;overflow: auto;"></div>
+			<div style="position:absolute;left:50;top:184">Directories</div>
+			<div style="position:absolute;left:210;top:184">City Files</div>
+			<div id="teleDirs" style="padding-right: 2px;padding-left: 2px;padding-bottom: 2px;padding-top: 2px;overflow: auto;position:absolute;left:50;top:200;width:155;height:120;background:#FFFFFF;"></div>	
+			<div id="teleFiles" style="padding-right: 2px;padding-left: 2px;padding-bottom: 2px;padding-top: 2px;overflow: auto;position:absolute;left:210;top:200;width:150;height:120;background:#FFFFFF;"></div>
+			<div id="uploadButton" onClick="UploadSelectedCity()" style="position:absolute;left:142;top:340; visibility:hidden" title="Update City"><script language="JavaScript">png("images/gui/updatecity_btn.png",60,26,"");</script></div>
+			<div onClick="cancelTeleport()" style="position:absolute;left:215;top:340;" title="Cancel"><script language="JavaScript">png("images/gui/cancel_btn.png",60,26,"");</script></div>
+		</div>
+		
+		<!--error alert box-->
+		<div id="msgBox">
+			<div id="alert_box"><script language="JavaScript">png("images/gui/alert_box.png",347,185,"");</script></div>
+			<div id="msgBoxText">Undefined Error</div>
+			<div id="ok_button" onClick="hideErrorMsg()" title="OK" style="cursor:hand;">
+				<script language="JavaScript">png("images/gui/ok_button.png",46,31,"");</script></div>
+		</div>
+		
+		<!--join alert box-->
+		<div id="joinmsgBox" style="position:absolute;visibility:hidden;z-index:100;left:228;top:100">
+			<div id="joinmsg_box"><script language="JavaScript">png("images/gui/update_box_med.png",400,275,"");</script></div>
+			<div id="joinmsg_download_now" onclick="JoinMsgDownload()" title="Download now"><script language="JavaScript">png("images/gui/downloadnow_btn.png",60,26,"");</script></div>
+			<div id="joinmsg_download_later" onclick="hideJoinMsg()" title="Download later"><script language="JavaScript">png("images/gui/downloadlater_btn.png",60,26,"");</script></div>
+			<div id="joinmsgBoxText">Undefined Error</div>
+		</div>
+		
+		<div id="uploadBox">
+			<div id="upload_box"><script language="JavaScript">png("images/gui/generalalertbox.png",347,185,"");</script></div>
+			<div style="position:absolute;left:70;top:20;">Progress:</div>
+			<div id="uploadProgress" style="position:absolute;left:71;top:40;width:0;height:20;background:#0000ff;"></div>
+			<div id="uploadProgressFrame" style="position:absolute;left:70;top:39;width:201;height:21;border:1px solid #000000;">&nbsp;</div>
+			<div id="uploadMsg" style="position:absolute;left:70;top:70;width:300;height:60;"></div>
+			<div id="upload_close" style="position: absolute; left:150px; top:130px" onClick="CloseUploadBox()" title="Close"><script language="JavaScript">png("images/gui/ok_button.png",46,31,"");</script></div>
+		</div>
+
+<style type="text/css">
+	@import "scripts/guistyle.css";
+</style>
+
+<div id="legaleseBox"">
+	<div id="legalese_box"><script language="JavaScript">png("images/gui/update_box.png",400,400,"");</script></div>
+	<div id="legalese" style="position:absolute;left:25;top:20; width:360">
+<strong>Terms & Conditions of Downloading Materials</strong><p>
+The materials provided on this web site are provided "as is" without warranties of any kind. Electronic Arts Inc., its subsidiaries, divisions, affiliates and licensors ("EA") disclaim all warranties, either express of implied, including but not limited to, warranties of merchantability and fitness for a particular purpose. To the extent allowed by applicable law, in no event will EA be liable for damages of any kind to your hardware, peripherals or software programs as a result of your download or use of our materials. You may download one copy of the materials onto a single computer for your personal, non-commercial, home use only, provided you keep intact all copyright, trademark and other proprietary notices. No materials from this web site may be copied, reproduced, modified, republished, uploaded, posted, transmitted, broadcast or distributed in any way without the express written consent of EA. Unauthorized use of the materials is a violation of EA's copyright and constitutes infringement of EA's proprietary rights. By using these materials, you agree to the above terms and conditions.<br>
+	</div>
+	<div onclick="Accept()" style="cursor:hand;position:absolute;left:85;top:310;" title="Accept">
+		<script language="JavaScript">png("images/gui/accept_button.png",62,26,"");</script></div>
+	<div onclick="Decline()" style="cursor:hand;position:absolute;left:245;top:310;" title="Decline">
+		<script language="JavaScript">png("images/gui/decline_button.png",66,26,"");</script></div>
+</div>
+
+<div id="downloadBox">
+	<div id="download_box"><script language="JavaScript">png("images/gui/update_box_med.png",400,275,"");</script></div>
+	<div style="position:absolute;left:100;top:40;">Progress:</div>
+	<div id="downloadProgress" style="position:absolute;left:101;top:60;width:0;height:20;background:#0000ff;"></div>
+	<div id="downloadProgressFrame" style="position:absolute;left:100;top:59;width:201;height:21;border:1px solid #000000;">&nbsp;</div>
+	<div id="downloadMsg1" style="position:absolute;left:100;top:85;width:300;height:60;"></div>
+	<div id="downloadMsg2" style="position:absolute;left:55;top:115;width:300;height:60;"></div>
+	<div id="downloadMsg3" style="position:absolute;left:55;top:170;width:300;height:60;"></div>
+	<div id="download_close" style="position: absolute; left:180px; top:215px" onClick="CloseDownloadBox()" title="Close"><script language="JavaScript">png("images/gui/ok_button.png",46,31,"");</script></div>
+</div>
+
+		
+		</div>
+	</body>
+</html>

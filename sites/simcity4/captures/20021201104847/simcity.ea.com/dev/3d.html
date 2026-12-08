@@ -1,0 +1,117 @@
+<html>
+<head>
+  <title>SimCity&#153; 4</title>
+  <link rel="stylesheet" type="text/css" href="../stylesheets/main.css">
+  <SCRIPT SRC="../code/navcode.js" LANGUAGE="JavaScript"></SCRIPT>
+  <SCRIPT SRC="../code/nav.js" LANGUAGE="JavaScript"></SCRIPT>
+</head>
+<script language="Javascript">
+	writeBody();
+</script>
+<table align="center" width="760" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+    <td width="758"><img src="../images/header.jpg" width="758" height="118" border="0" alt="SimCity 4"></td>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+  </tr>
+</table>
+<table align="center" width="760" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+    <td width="758" bgcolor="#72A8FF" background="../images/about/bg_news.jpg">
+      <table width="758" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="165" valign="top">
+            <table width="165" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="6" valign="top"><img src="../images/p.gif" width="6" height="1"></td>
+                <td width="137" valign="top">
+<script language="Javascript">
+	writeNavAbout();
+</script></td>
+                <td width="22" valign="top"><img src="../images/p.gif" width="22" height="1"></td>
+              </tr>
+            </table></td>
+          <td width="559" valign="top">
+            <table width="559" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="559" valign="top"><img src="../images/about/header_about.gif" width="559" height="38" border="0" alt="About SimCity 4"></td>
+              </tr>
+              <tr>
+                <td width="559" valign="top" background="../images/about/bg_body.gif" bgcolor="#E7E7E5">
+                  <table width="559" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td width="15" bgcolor="#E7E7E5"><img src="../images/p.gif" width="15" height="1"></td>
+                      <td width="529">
+                        <table width="529" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td width="529" bgcolor="#E7E7E5" colspan="2"><img src="../images/p.gif" width="1" height="10"><br>
+<span class="article">Is SimCity 4 3D?</span><br>
+<span class="pipe"><i>- by Paul Pedriana, Software Engineer</i><br><br></span>
+
+<span class="normal">
+<p>The title of this article is "Is SimCity 3D?". I'm going to give you the answer right away and the answer is yes. The only difference between SimCity's 3D and a first-person game's 3D is that SimCity uses "orthographic projection" and limited view freedom. The intent of this article is to explain both of these differences and the reasons for the decision to implement them. Along the way I'll briefly mention some of the rendering techniques and used in SimCity 4 and the issues that come with them.</p>
+<p><b>Orthographic, Isometric, etc.</b></p>
+<p>I've stated that SimCity uses "orthographic projection." This is a term that's hard to describe but it means that the user views the 3D world as if all light rays going to the user's eye are parallel to each other. If you look at your computer and the room it is in, there are light rays coming into your eye from many different directions; they are certainly not parallel to each other. We call this non-parallel view "perspective" and first-person games use what's called "perspective projection." An exaggerated version of a perspective view is called a "fisheye" view where everything at the edges of a view are extremely warped. An orthographic view is the opposite of a fisheye view; all that you see is coming straight into your eye from directly in front of you, with all rays being parallel to each other.</p>
+<p><center><img src="../images/dev/3d1.gif" border="0" alt=""></center></p>
+<p>Isometric is a term that refers to an orthographic view of a cube where all angles of view are 45° three sides of the cube are equally visible. Dimetric is a term that describes an orthographic projection of a cube where any two angles of view are the same (not necessarily 45°) as each other. Trimetric is a term that describes an orthographic projection of a cube where none of the three angles of view are the same. Many games have been implemented as isometric, though no version of SimCity has actally been isometric. SimCity 2000 and SimCity 3000 were dimetric and SimCity 4 is trimetric. Sometimes people refer to these kinds of orthographic views as "2.5D" views and refer to games like SimCity 3000 as having 2.5D graphics. The view is 3D, but the game doesn't have the flexibility to move the view about arbitrarily as with first person 3D games. In fact, SimCity 3000 and SimCity 4 internally are entirely 3D; only the user's view of the city is limited to certain positions and angles.</p>
+<p><b>How the View is Implemented</b></p>
+<p>SimCity 3000 implemented a dimetric orthographic view via the use of depth-sorted sprites. An elaborate system of "dirty rectangles" and sprite layering gave the game the ability to animate objects about screen quickly and accurately. Cars would drive behind trees, into tunnels, and on top of freeways with decent graphical accuracy at high game frame rates. No 3D hardware accelleration was used, as all operations could be done without it. The downside was that sprites were "depth sorted" and not "depth buffered" and thus complicated sprite interactions on screen were difficult or impossible to draw perfectly. Also, there is only so much speed you can get without hardware accelleration.</p>
+<p>SimCity 4 implements a trimetric orthographic view completely via 3D operations. There are no sprites in SimCity 4; anything that looks like a sprite (e.g. dispatch icons) is actually a 3D polygon that is made to look like a sprite. The user interface (e.g. dialog boxes) as well is entirely drawn via 3D polygons, regardless of the fact that it might not look like it. Most top notch 3D games today in fact work this way. SimCity 4 uses polygonal models, polygonal sprites, oriented polygonal models, textured decals, multi-texturing, global and local lighting, mesh deformation, shadow mapping, various forms of multi-stage alpha blending, and a number of other modern 3D rendering techniques.</p>
+<p>So if SimCity 4 draws entirely with 3D, why doesn't it let you view the city from any viewpoint? The answer is quality. Look at this picture (below) of SimCity 4 (or some pictures of SimCity 3000 for that matter) and you'll often see a richness and volume of detail that you won't find in any first-person 3D game.</p>
+<p><center><a href="../images/dev/3d2_big.gif" onClick="window.open('../images/dev/3d2_big.jpg', '3d2_big', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,width=680,height=520'); return(false)" target="_blank"><img src="../images/dev/3d2.jpg" border="0" alt=""><br>Click To Enlarge...</a></center></p>
+<p>There are many games that implement an arbitrary 3D view above a city (flight simulators being an example), but if you look at the city -- the buildings in particular -- you'll always find that they lack the fine detail that you find in SimCity. Most significantly, the buildings will have look blurry as you move around them and will never show fine detail. They look awful when you get up close to them. The reason for this is that the building graphics ("textures") are made to be viewable from all angles and distances. The result is that you can view the building from any angle and distance, but the building doesn't look particularly good at any angle or distance. What we do with SimCity is design the building graphics to look best from a small set of angles and distances and don't let the user view them from any other. If you were to actually view these buildings from other angles or positions, they would not look good; they would look worse than the flight simulator buildings I describe above. So you see we have made a tradeoff here: great graphics from one view vs. average graphics from multiple views. We could choose to go with the latter, but in fact we have found that for a game like SimCity, there is little gameplay benefit from viewing the city from multiple views.</p>
+<p>After reading the explanation above, you might ask, "Why not simply increase the number of polygons in the buildings and increase the texture detail in the building textures and use mip-mapping to achieve high graphical detail from any viewpoint?" Yes, we could do this, but doing so to acheive a level similar to what we get with a fixed view would require a prohibitively large amount of memory and disk space and would require much faster 3D accelleration than currently available. How much more memory would we need and how much more 3D accelleration would we need? A conservative estimate would be that the game would require about 4-8GB of disk space, the video card would need to have about 1-2GB of RAM, and the video card would need to be about 10-20 times as fast as a current GeForce 4 card. And AGP is going to have to get 4-8 times as fast is it currently is. We are looking forward to the day when such a PC is available, but until then we'll be sticking with somewhat fixed viewing capabilities.</p>
+<p>It turns out that even with the simplified texturing and polygon usage that SimCity 4 has now, current PCs still aren't fast enough to draw a large (1024x768+) screen of a complex city viewed from far above. There are simply too many polyons, textures, lighting effects and particle effects for even the fastest GeForce 4 and Pentium 4 to be able to draw. Current measurements are that such a machine draws such a view at about 2 frames per second. You might say, "But my computer can render the same -sized screen in Quake or Unreal Tournament at 90 frames per second. Why is SimCity so much slower?" The answer is that the polygon detail visible in SimCity 4 is 10 or more times the detail you see in a first-person dungeon game. SimCity requires far more textures and far more polygons to draw its view than those games do. On top of that, SimCity's simulation gameplay logic is an order of magnitude more complicated as well and this eats into CPU time needed to draw 3D graphics. See the pictures below for some examples of high density polygons, lighting, and blending that are common in SimCity 4.</p>
+<p><center><a href="../images/dev/3d3_big.gif" onClick="window.open('../images/dev/3d3_big.jpg', '3d3_big', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,width=680,height=520'); return(false)" target="_blank"><img src="../images/dev/3d3.jpg" border="0" alt=""></a>&nbsp;<a href="../images/dev/3d4_big.gif" onClick="window.open('../images/dev/3d4_big.jpg', '3d4_big', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,width=680,height=520'); return(false)" target="_blank"><img src="../images/dev/3d4.jpg" border="0" alt=""></a>&nbsp;<a href="../images/dev/3d5_big.gif" onClick="window.open('../images/dev/3d5_big.jpg', '3d5_big', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,width=680,height=520'); return(false)" target="_blank"><img src="../images/dev/3d5.jpg" border="0" alt=""></a></center></p>
+
+<p><center><a href="../images/dev/3d6_big.gif" onClick="window.open('../images/dev/3d6_big.jpg', '3d6_big', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,width=680,height=520'); return(false)" target="_blank"><img src="../images/dev/3d6.jpg" border="0" alt=""></a>&nbsp;<a href="../images/dev/3d7_big.gif" onClick="window.open('../images/dev/3d7_big.jpg', '3d7_big', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,width=680,height=520'); return(false)" target="_blank"><img src="../images/dev/3d7.jpg" border="0" alt=""></a></center></p>
+
+<p><center><a href="../images/dev/3d8_big.gif" onClick="window.open('../images/dev/3d8_big.jpg', '3d8_big', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,width=680,height=520'); return(false)" target="_blank"><img src="../images/dev/3d8.jpg" border="0" alt=""></a>&nbsp;<a href="../images/dev/3d9_big.gif" onClick="window.open('../images/dev/3d9_big.jpg', '3d9_big', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,width=680,height=520'); return(false)" target="_blank"><img src="../images/dev/3d9.jpg" border="0" alt=""></a><br>Click Picture To Enlarge...</center></p>
+
+
+<p>So if current PCs aren't fast enough to draw SimCity 4, how is it that we draw SimCity 4? The answer is that we implement a surprisingly elaborate system of  "static view preservation," 3D dirty rectangles, billboarded, semi-polygonal, and fully-polygonal models. In essence, every time we update the screen view, we only redraw what has changed since the last draw. As long as you are viewing from the same position and angle, much of the view stays the same as you look at the city. When the user scrolls the view, however, the entire screen is changing constantly. So how do we scroll the view quickly? Well it turns out that because we have chosen to use an orthographic projection, the scrolled view is the exact same as the previous view, only moved sideways on the screen. So we can just copy the view bitmap without doing an expensive 3D draw of it. This is not the case with a perspective projection. Now you know why use use an orthographic projection in SimCity. I have left out a lot of tricky details here, but suffice it to say that the SimCity 4 graphics engine is not simple by any means. There are a lot of translucent texture issues, projective shadow issues, and "Z-fighting" issues that we've had to overcome. In addition, we have a powerful particle and effects system that is significant enough that it warrants an tech article of its own.</p>
+<p><b>The Future</b></p>
+<p>Unfortunately for us, video card manufacturers and 3D programming interfaces are designed much more for first-person games than for God-view games such as SimCity. This is the reason SimCity 4 has to do so many tricks to work well. If 3D card and programming interfaces were designed to better support God-view games such as SimCity, we would have the following features (which I won't go into detail explaining):</p>
+<p><ul>
+	<li>Scissoring</li>
+    <li>Depth sprites</li>
+    <li>Better support for offscreen color and depth surfaces</li>
+    <li>Much higher video RAM sizes</li>
+    <li>Viewport viewplane scrolling</li>
+    <li>Better support for depth offsetting</li>
+</ul>
+</p>
+<p>People frequently ask, "When are you going to make it so the player can walk around the city?" or "When are you going to make it first-person?" or from the more technically savvy, "When are you going to have a free camera?" The answer to this question should be clear from the discussion above: we will be able do it when PCs become powerful enough for us to do it to our standards of quality. When that day comes, the decision to implement such a feature and how to implement it will be based on the feature's relevance to gameplay.</p>
+<a href="about.html" class="link"><b>Return to About SimCity 4 >></b></a><br><br></span></td>
+                          </tr>
+                        </table></td>
+                      <td width="15"><img src="../images/p.gif" width="15" height="1"></td>
+                    </tr>
+                  </table></td>
+              </tr>
+            </table></td>
+          <td width="34"><img src="../images/p.gif" width="34" height="1"></td>
+        </tr>
+        <tr>
+          <td width="758" colspan="3"><img src="../images/p.gif" width="1" height="35" border="0"></td>
+        </tr>
+      </table></td>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+  </tr>
+  <tr>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+    <td width="758" bgcolor="#72A8FF">
+      <table width="758" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="758" colspan="3"><img src="../images/bottom_inner.gif" width="758" height="30" border="0" alt=""></td>
+        </tr>
+      </table></td>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+  </tr>
+</table>
+<script language="Javascript">
+	writeFooter();
+</script>
+</body>
+</html>

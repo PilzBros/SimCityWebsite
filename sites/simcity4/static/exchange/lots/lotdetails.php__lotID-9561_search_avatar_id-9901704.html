@@ -1,0 +1,319 @@
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>Lot Exchange - SimCity.com</title>
+							<link href="/stylesheets/main.css" rel="stylesheet" type="text/css">
+							<style type="text/css">
+.conts {
+	visibility:hidden;
+	position: absolute;
+	top: 0px;
+}
+
+.tab {
+	font-family:Verdana;
+	font-size:10pt;
+	text-align:center;
+	font-weight:normal;
+	cursor: hand;
+}
+
+.selTab {
+	font-weight:bold;
+	text-align:center;
+	cursor: hand;
+}
+
+</style>
+<SCRIPT LANGUAGE=JavaScript>
+
+//a public function that the container uses to pass in values for the labels
+function public_Labels(label1, label2, label3){
+	
+	t1.innerText = label1;
+	t2.innerText = label2;
+	t3.innerText = label3;
+}
+
+//a public function that the container uses to pass in values for the card containers
+function public_Contents(contents1, contents2, contents3){
+
+	t1Contents.innerHTML = contents1;
+	t2Contents.innerHTML = contents2;
+	t3Contents.innerHTML = contents3;
+
+	init();
+}
+
+//sets the default display to tab 1
+function init(){
+	tabContents.innerHTML = t1Contents.innerHTML;
+}	
+
+//this is the tab switching function
+var currentTab;
+var tabBase;
+var firstFlag = true;
+
+
+function changeTabs(){
+
+	if(firstFlag == true){
+		currentTab = t1;
+		tabBase = t1base;
+		firstFlag = false;
+	}
+
+	if(window.event.srcElement.className == "tab"){
+
+		currentTab.className = "tab";
+
+		tabBase.style.backgroundColor = "white";
+
+		currentTab = window.event.srcElement;
+
+		tabBaseID = currentTab.id + "base";
+
+		tabContentID = currentTab.id + "Contents";
+
+		tabBase = document.all(tabBaseID);
+
+		tabContent = document.all(tabContentID);
+
+		currentTab.className = "selTab";
+		
+		//tabBase.style.backgroundColor = "";
+
+		tabContents.innerHTML = tabContent.innerHTML;
+
+	}
+}
+
+</SCRIPT>
+
+		</head>
+		<body onload='init()' onclick='changeTabs()'>
+						<table width="577" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td><img src="/images/content_top.gif" width="577" height="11"></td>
+					</tr>
+					<tr>
+						<td align="center" bgcolor="#63769C">
+							<table width="575" border="0" cellspacing="0" cellpadding="0">
+								<tr>
+									<td bgcolor="#EDF3F0" align="center">
+										<table width="100%" border="0" cellspacing="0" cellpadding="0">
+											<tr>
+												<td width="20"><img src="/images/spacer.gif" width="20" height="10"></td>
+												<td class="PageTitle">Lot Exchange</td>
+												<td width="20"><img src="/images/spacer.gif" width="20" height="10"></td>
+											</tr>
+										</table>
+										<!-- Start main content table -->
+										<table width="100%" border="0" cellspacing="0" cellpadding="0" height="323">
+											<tr valign="top">
+												<td>
+													<table width="557" border="0" align="center" cellpadding="0" cellspacing="0">
+														<tr>
+															<td valign="top"><img src="/images/about/big_inner_top.gif" width="557" height="11" border="0"></td> 
+														</tr>
+														<tr>
+															<td>
+																<!-- Begin inner box -->
+																<table width="557" border="0" cellpadding="0" cellspacing="0" background="/images/about/big_inner_background.gif">
+																	<tr>
+																		<td width="10" valign="top"><img src="/images/spacer.gif" width="10" height="10"></td>
+																		<td width="537">
+				
+<!-- Begin Lot Details and Page Through -->
+<table width="525" align="center" border="0" cellspacing="0" cellpadding="0">
+	<tr>
+		<td><img src="../../images/exchange/lotdetails_top525_tabs.gif" width="525" height="35"></td>
+	</tr>
+	<tr>
+		<td>
+			<table width="525" align="center" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+				<td bgcolor="#999999" width="1"></td>
+				<td class="selTab" id="t1">Lot Details</td>
+					<td class="tab" id="t2">&nbsp;&nbsp;&nbsp;&nbsp;Modified Building Properties&nbsp;&nbsp;</td>
+					<td class="tab" id="t3">Screenshots</td>	
+					<td bgcolor="#999999" width="1"></td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr bgcolor="#999999">
+		<td>
+		<!-- Begin Lot Details -->
+		<table width="523" align="center" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF">
+			<tr><td height="25" colspan="5"><img src="../../images/spacer.gif" width="10" height="10"></td></tr>
+			<tr><!-- Begin Lot Content -->
+				<td width="10"><img src="../../images/spacer.gif" width="10" height="10"></td>
+				<td width="293" style="word-wrap: break-word">
+					<!-- Details Go In Here -->
+					<tr>
+						<td colspan="3" id="t1base" style="height:2"></td>
+						<td colspan="3" id="t2base" style="height:2; background-color:white"></td>
+						<td colspan="3" id="t3base" style="height:2; background-color:white"></td>
+					</tr>
+					<tr>
+						<td height="*" colspan="3" id="tabContents">sample contents</td>
+					</tr>
+					
+				</td>
+				<td width="10"><img src="../../images/spacer.gif" width="10" height="10"></td>
+				<td width="10"><img src="../../images/spacer.gif" width="10" height="10"></td>
+			</tr><!-- End Lot Content -->
+		</table>
+		<table width="523" align="center" border="0" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF">
+			<tr>
+				<td width="10"></td>
+				<td width="200" height="45">
+					<b><a href="#" onclick="window.open('rate_lot.php?lotID=9561', 'lot_rate_9561', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=620,height=360');">Rate this lot</a></b>
+				</td>
+				<td width="103"></td>
+				<td width="200" align="center"><b>	<a onclick="window.open('teleport/down/downloadinfo.php?assetID=9561', 'lot_download_9561', 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=615,height=450'); return(false)" href="teleport/down/downloadinfo.php?assetID=9561">Download lot (39 Kb)</a>
+	</b><br>
+				</td>
+				<td width="10"></td>
+			</tr>
+		</table>
+		<!-- Begin Lot Details -->
+		</td>
+	</tr>
+	<tr>
+		<td><img src="../../images/exchange/blurb_bottom525.gif" width="525" height="7"></td>
+	</tr>
+</table>
+
+<div align="center"><br><a href="javascript:window.close();"><img src="/images/exchange/close.gif" border=0></a></div>
+
+																		</td>
+																		<td width="10"><img src="/images/spacer.gif" width="10" height="10"></td>
+																	</tr>
+																</table>
+																<!---end inner box--->
+															</td>
+														</tr>
+														<tr>
+															<td><img src="/images/about/big_inner_bottom.gif" width="557" height="11"></td>
+														</tr>
+													</table>
+												</td>
+											</tr>
+										</table>
+										<!-- End main content table -->
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td><img src="/images/content_bottom.gif" width="577" height="11"></td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		
+<span class="conts" id="t1Contents">
+<table>
+	<tr>
+		<td>
+			&nbsp;
+		</td>
+		<td width="293" style="word-wrap: break-word; width: 293;">
+			<!-- Lot Details Stuff Pours in here -->
+			<span class="ExchangeItem">Lot Title:</span> Hydro Plasma Converter IV<br>
+			<span class="ExchangeItem">Lot Name:</span> Hydro Plasma  Converter<br>
+			<span class="ExchangeItem">Created By:</span> MayorRalphaelNinja<br>
+			<span class="ExchangeItem">Date Uploaded:</span> March     24, 2004<br>
+			<span class="ExchangeItem">Rating:</span> <img src="../../images/exchange/rating_full.gif" width="16" height="16" border="0" align="top" alt="*"><img src="../../images/exchange/rating_full.gif" width="16" height="16" border="0" align="top" alt="*"><img src="../../images/exchange/rating_full.gif" width="16" height="16" border="0" align="top" alt="*"><img src="../../images/exchange/rating_full.gif" width="16" height="16" border="0" align="top" alt="*"><img src="../../images/exchange/rating_half.gif" width="16" height="16" border="0" align="top" alt="1/2*"><br>
+			<span class="ExchangeItem">Total Votes:</span> 32<br>
+			<span class="ExchangeItem">Number of Downloads:</span> 3,866<br>
+			<span class="ExchangeItem">Number of Times Viewed:</span> 4,347			
+			<p>
+			<span class="ExchangeItem">Tile Size:</span> 1 x 1<br>
+			<span class="ExchangeItem">Lot Usage:</span> Unique<br>
+			<span class="ExchangeItem">Lot Type:</span> Power<br>
+			<span class="ExchangeItem">Zone Compatibility:</span> N/A<br>
+			<span class="ExchangeItem">Purpose:</span> Ploppable<br>
+			<span class="ExchangeItem">Lot Wealth:</span> N/A<br>
+			<span class="ExchangeItem">Prop Count:</span> 5<br>
+			<span class="ExchangeItem">Description from Creator:</span> The original Hydro Plasma Converter that gave you everything you needed to support a thriving city has been revised with the BAT for RushHour; retains the original specs with added ID jobs.<br>
+			<span class="ExchangeItem">Building Name:</span> hydroplasma<br>
+			</td>
+		<td>
+		<!-- Use this for the image -->
+		<td width="200" align="right" valign="top" bgcolor="#FFFFFF"><img src="/sc4_exchange/LotExchange/M/MayorRalphaelNinja/sc4lot687964726f20706c61736d612020636f6e766572746572_lot_9561/sc4lot687964726f20706c61736d612020636f6e766572746572_lot_9561.png" width="200" height="200"></td>
+		</td>
+	</tr>
+</table>
+</span>
+
+<span class="conts" id="t2Contents">
+	<table width="100%">
+		<tr valign="top">
+			<td width="50%">
+					<span class="ExchangeItem">Exemplar Type:</span> 2<br>
+							<span class="ExchangeItem">Exemplar Name:</span> hydroplasma<br>
+							<span class="ExchangeItem">Age to maintenance cost multiplier response curve:</span> 0, 1, 0.400, 1.029, 0.5, 1.049, 0.648, 1.149, 0.75, 1.299, 0.850, 1.549, 0.898, 1.850, 1, 3<br>
+							<span class="ExchangeItem">SFX:Ambience Decayed Sound:</span> 3930866829<br>
+							<span class="ExchangeItem">Occupant Size:</span> 15.979, 109, 15.979<br>
+							<span class="ExchangeItem">Resource Key Type 1:</span> 1523640343, 2909639261, 196608<br>
+							<span class="ExchangeItem">Wealth:</span> 1<br>
+							<span class="ExchangeItem">Demand Created:</span> 8208, 28, 8224, 15, 8240, 5, 6160, 28, 6176, 15, 6192, 5<br>
+							<span class="ExchangeItem">Pollution at center:</span> 0, 1, 0, 0<br>
+							<span class="ExchangeItem">Power Generated:</span> 40000<br>
+							<span class="ExchangeItem">Power Plant Type:</span> 8<br>
+							<span class="ExchangeItem">Flammability:</span> 10<br>
+							<span class="ExchangeItem">Query exemplar GUID:</span> 1784033110<br>
+							<span class="ExchangeItem">Exemplar Category:</span> 3971102817<br>
+							<span class="ExchangeItem">Waste to energy monthly Capacity:</span> 500000<br>
+							<span class="ExchangeItem">MaxFireStage:</span> 1<br>
+							<span class="ExchangeItem">Plop Cost:</span> 25000<br>
+							<span class="ExchangeItem">SFX:Activate Sound:</span> 1246513072<br>
+							<span class="ExchangeItem">Pollution radii:</span> 20, 19, 0, 0<br>
+							<span class="ExchangeItem">PluginPackID:</span> 2909660553<br>
+							<span class="ExchangeItem">Building foundation:</span> 0<br>
+							<span class="ExchangeItem">Item Name:</span> Hydro Plasma Converter<br>
+							<span class="ExchangeItem">Age to output level response curve:</span> 0, 1, 0.400, 0.949, 0.5, 0.920, 0.600, 0.860, 0.699, 0.768, 0.800, 0.600, 0.898, 0.349, 1, 0<br>
+							<span class="ExchangeItem">Item Description:</span> Waste to Energy Plasma Converter<br>
+							<span class="ExchangeItem">Item Icon:</span> 1299048308<br>
+							<span class="ExchangeItem">Item Order:</span> 1<br>
+							<span class="ExchangeItem">OccupantGroups:</span> 4100, 5120, 5122<br>
+							<span class="ExchangeItem">SFX:Query Sound:</span> 1250655442<br>
+							<span class="ExchangeItem">SFX:Default Plop Sound:</span> 1784595849<br>
+							<span class="ExchangeItem">Age degradation rate:</span> 0.000103<br>
+							<span class="ExchangeItem">Soft failure threshold:</span> 0.898<br>
+							<span class="ExchangeItem">Hard failure threshold:</span> 1<br>
+							<span class="ExchangeItem">Lot Resource Key:</span> 1299048308<br>
+							<span class="ExchangeItem">Budget Item: Department:</span> 2299575434<br>
+							<span class="ExchangeItem">Budget Item: Line:</span> 0<br>
+							<span class="ExchangeItem">Budget Item: Purpose:</span> 3394823488<br>
+							<span class="ExchangeItem">Budget Item: Cost:</span> 8000<br>
+						</td>
+			<td width="50%" align="center">
+				<img src="/sc4_exchange/LotExchange/M/MayorRalphaelNinja/sc4lot687964726f20706c61736d612020636f6e766572746572_lot_9561/building_day_thumb.jpg"><br>
+				Daytime view
+				
+				<br>
+				<br>
+				<img src="/sc4_exchange/LotExchange/M/MayorRalphaelNinja/sc4lot687964726f20706c61736d612020636f6e766572746572_lot_9561/building_night_thumb.jpg"><br>
+				Nighttime view
+			</td>
+		</tr>
+	</table>
+	</span>
+
+<span class="conts" id="t3Contents">
+<div align="center">
+	<p>
+	<img src="/sc4_exchange/LotExchange/M/MayorRalphaelNinja/sc4lot687964726f20706c61736d612020636f6e766572746572_lot_9561/snapshot0.jpg"><br>
+	Snapshot 1		</p>
+		<p>
+	<img src="/sc4_exchange/LotExchange/M/MayorRalphaelNinja/sc4lot687964726f20706c61736d612020636f6e766572746572_lot_9561/snapshot1.jpg"><br>
+	Snapshot 2		</p>
+	</div>
+</span>

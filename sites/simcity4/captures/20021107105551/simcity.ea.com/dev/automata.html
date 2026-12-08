@@ -1,0 +1,112 @@
+<html>
+<head>
+  <title>SimCity&#153; 4</title>
+  <link rel="stylesheet" type="text/css" href="../stylesheets/main.css">
+  <SCRIPT SRC="../code/navcode.js" LANGUAGE="JavaScript"></SCRIPT>
+  <SCRIPT SRC="../code/nav.js" LANGUAGE="JavaScript"></SCRIPT>
+</head>
+<script language="Javascript">
+	writeBody();
+</script>
+<table align="center" width="760" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+    <td width="758"><img src="../images/header.jpg" width="758" height="118" border="0" alt="SimCity 4"></td>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+  </tr>
+</table>
+<table align="center" width="760" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+    <td width="758" bgcolor="#72A8FF" background="../images/about/bg_news.jpg">
+      <table width="758" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="165" valign="top">
+            <table width="165" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="6" valign="top"><img src="../images/p.gif" width="6" height="1"></td>
+                <td width="137" valign="top">
+<script language="Javascript">
+	writeNavAbout();
+</script></td>
+                <td width="22" valign="top"><img src="../images/p.gif" width="22" height="1"></td>
+              </tr>
+            </table></td>
+          <td width="559" valign="top">
+            <table width="559" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="559" valign="top"><img src="../images/about/header_about.gif" width="559" height="38" border="0" alt="About SimCity 4"></td>
+              </tr>
+              <tr>
+                <td width="559" valign="top" background="../images/about/bg_body.gif" bgcolor="#E7E7E5">
+                  <table width="559" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td width="15" bgcolor="#E7E7E5"><img src="../images/p.gif" width="15" height="1"></td>
+                      <td width="529">
+                        <table width="529" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td width="529" bgcolor="#E7E7E5" colspan="2"><img src="../images/p.gif" width="1" height="10"><br>
+							<span class="article">Sims, Trains, and Automobiles</span><br>
+							<span class="pipe"><i>-- by Chuck Jordan, Programmer</i><br><br></span>
+							
+							<span class="normal">
+							<p>So you've terraformed your plot of land exactly the way you want it.  You've laid down a traffic network that would put real-world city planners to shame.  You've supplied power and water.  You've zoned areas for development, all conveniently located near each other and close to all your civic buildings.  But there's nobody around to appreciate all your hard work.  That's where the <em>automata system</em> comes in.</p>
+							<p>All of the vehicles and people that travel on land - cars, trucks, trains, buses, pedestrians, and whatever else the artists have decided to throw into the game - are called "automata" in the game engine.  This is because they really do act as independent agents; they're dropped onto the roads and left to control themselves as they navigate their way through the city.  (Ironically, there is a real automaton in SimCity 4, but it's not controlled by the automata system.  It's one of those little distinctions we like to put in the engine to keep the producers on their toes.)</p>
+							<p>When you start building your city, you'll be able to see automata laying down your roads, constructing your buildings, and then taking moving vans into their new homes.  Once they've moved in, they're all over the place.</p>
+							<p><strong>The People In Your Neighborhood</strong></p>
+							<p>Sims are nothing new to SimCity games, of course.  Previous versions showed cars, trains, and people traveling across your networks, giving you instant feedback on the level of traffic congestion in your city.  What's new in SimCity 4 is the sense of purpose and time, an additional layer of detail to make your city feel more alive.</p>
+							<p>Each automaton has a fairly simple set of behaviors it can follow.  At any moment they know where they are and where they're headed, and can do things like move along paths, play animations and sound effects, and react to certain objects and buildings in the game.  Vehicles know how to wait at stoplights and try to keep from colliding with other vehicles.</p>
+							<p>I know a lot of you like to get a peek "under the hood" of these games, so here's part of a screenshot that shows the path network through a city.  This is from a view that we use internally for debugging; each line that you see is a path that the automata can follow.  The automata are constrained to paths (kind of like slot cars) that tell them where they can and can't go.  And yes, all the paths had to be drawn by hand, a task which drove one of our designers certifiably insane.</p>
+							<p><center><img src="../images/dev/automata1.jpg" border="0" alt=""></center></p>
+							<p>So the automata know how to move themselves along these paths.  What do they do when it's time to choose which path to take?</p>
+							<p>If you've read Alex Peck's description of the traffic simulator (go ahead and read it now; you'll be quizzed on all this before you buy the game), you've seen that the simulator is always cranking away, calculating all your sims' trips through your city.  In SimCity 4, the traffic simulation is divided into layers, calculating separate routes for commute traffic via car, foot, or bus; freight truck and train traffic; commuter train traffic; and more.  Instead of just getting a figure representing the traffic across a cell, you can find out how much of that was pedestrian traffic, commuter cars, freight trucks, etc.  So the problem's solved: just take each route from the traffic simulator and draw a little car or person following that route through the city.</p>
+							<p>Not so fast.  Well, that's part of the problem; that approach wouldn't be so fast, especially for a city with tens of thousands of people in it.  But even if everyone were playing the game on powerful supercomputers, we still couldn't show players every single sim making his commute from home to work and back.</p>
+							<p>The reason for this is time of day.  That whole day/night business isn't just for making spectacular screenshots; with SimCity 4 your sims are on the clock.  As time passes, you can see the sims going about their daily business, from the moment they wake up to the moment they turn the lights out and go to sleep.  We figured that watching your city go from day to night in real time would be less than compelling, so we took the liberty of speeding up the clock a bit.  So at each moment, you see a sampling of the traffic that's going on at the time on the 24-hour clock.</p>
+							<p>Here are two screenshots of the same intersection in a small city.  The one on the left is taken at 6 AM, and you can see all of the commuters heading from their homes (at the top of the screen) towards their jobs in the commercial & industrial zones (off the bottom).  The screenshot on the right was taken around 9 PM, and shows all of the commuters heading back home.</p>
+							<p><center><img src="../images/dev/automata2.jpg" border="0" alt=""></center></p>
+							<p>When the automata system is populating the scene, it checks the traffic simulator values for each piece of the network at the current time of day, then places the correct number (and type) of automata.  Whenever the automata need to decide what direction they're going, they check with the traffic simulator, again for the current time of day, and make turns and stops based on those values.</p>
+							<p>The end result is that you can see not only where your sims are, but where they're headed and what they're doing.  At 6 AM you can see commuter cars leaving their homes for work.  At 8 AM the soccer moms drop the kids off at school.  Around noon, sims are walking and driving all around your commercial district, running errands or looking for a place to have lunch.  Around 6 PM, they start to head home from the commercial and industrial areas.  Next morning, the whole cycle starts over again.</p>
+							<p><strong>Am I Attractive Or Not</strong></p>
+							<p>As anyone who's ever gotten into a car with me can attest, sometimes people get on the road with absolutely no idea where they're going.  The sims are no different.  Often the automata will break free of the confining rules of the traffic simulator and head off on their own path.  (More often than not, this is intentional behavior.)</p>
+							<p>Controlling all of this are <em>attractors</em> and <em>repulsors</em>.  Just about any object in the game can have a set of attraction properties attached to it, defined in script files.  Automata tend to head towards attractive buildings and away from repulsive ones, based on their purpose.</p>
+							<p>Children are attracted to school buildings in the morning and run away from them when the school day's through.  Prison escapees run away from chasing police officers.  Tourists line up in front of landmark buildings.  Walking sims will be attracted to new reward buildings that you place in your city, and they'll run screaming from fires and other disasters.  In short, the sims will have a reaction to everything you do.</p>
+							<p><b>Emergency Dispatch:  In Color!</b></p>
+							<p>If you've played <em>The Sims</em> for any length of time, you've seen how the little guys are all prone to disastrous cooking accidents.  Yes, there will be fires in your city, and it's your job as mayor to take care of them.</p>
+							<p>You've also seen how the Sims are an irritable lot, never hesitating to complain about anything and everything that's bothering them.  For a family of four to six, this means a lot of hand-waving and protests; for a city of thousands, this means riots.</p>
+							<p>Like every other aspect of SimCity 4, with this version we've tried to make the game more interactive and more responsive to your actions.  In the case of emergencies, you've got more direct control over your fire and police force than you ever had before.  With the dispatch tools, you can send a fire engine or police car to any point in your city.  But once you've placed your dispatch pylon, it's a race against time to see if the sims can actually make it to the scene and handle the event in time.</p>
+							<p>If you haven't built an efficient road network throughout your city, then your fire engine or patrol car will get blocked and the helpless crew will stand outside their vehicle asking for help.  If you've placed too few stations or put them in inconvenient locations, then the crew can arrive on the scene to find a burned-down building or a riot that's progressed out of control.  And if you've under-funded your fire or police departments, you'll be the laughing stock of SimNation when your crew gets to a burning building and points their fire hose at the house across the street.</p>
+							<p><strong>It Lives!  My Creation Lives!</strong></p>
+							<p>I've been a fan of the SimCity games since the original, so it's exciting for me to see all of the detail that's going into this version.  All these details make the city feel more alive, as if you're really interacting with the sims that live in your city.  We've added a few toys to the interface to let you get up-close and personal with your sims: in emergency dispatch mode, you can shift-click or double-click on a dispatch pylon to have the camera zoom in on the emergency vehicle and follow it as it heads to the scene of the disaster.  For other vehicles, trains, boats, and planes, go to query mode and shift-click on the automaton to zoom in and track it as it travels through the city.  If you've got a nasty clog at one of your intersections, go to query mode and shift-click on one of the stoplights to switch the lights from red to green.</p>
+							<p>And even though it's my job to stare at little cars driving around all day, I still find myself getting engrossed in the little scenes that play out throughout the city.  As the city grows dark, the evening commute cycle dies down and freight trucks start appearing throughout the industrial areas.  They make their way towards the main thoroughfare and speed up as they hit the on-ramp to the highway, the main connection to the rest of the region.  Other trucks head towards the closest freight train station to deliver their goods for waiting trains.  The train blows its horn, pulls away from the station, and travels over a railroad crossing as it heads towards its neighbor rail connection.  At the intersection, a late-night driver (at this hour, must be a game developer) waits for the train to pass, until the crossing arms move up and he continues on his way.  And the coolest part of the whole scene is knowing that it happened in a city that I built.</p>
+							<a href="about.html" class="link"><b>Return to About SimCity 4 >></b></a><br><br></span></td>
+                          </tr>
+                        </table></td>
+                      <td width="15"><img src="../images/p.gif" width="15" height="1"></td>
+                    </tr>
+                  </table></td>
+              </tr>
+            </table></td>
+          <td width="34"><img src="../images/p.gif" width="34" height="1"></td>
+        </tr>
+        <tr>
+          <td width="758" colspan="3"><img src="../images/p.gif" width="1" height="35" border="0"></td>
+        </tr>
+      </table></td>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+  </tr>
+  <tr>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+    <td width="758" bgcolor="#72A8FF">
+      <table width="758" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="758" colspan="3"><img src="../images/bottom_inner.gif" width="758" height="30" border="0" alt=""></td>
+        </tr>
+      </table></td>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+  </tr>
+</table>
+<script language="Javascript">
+	writeFooter();
+</script>
+</body>
+</html>

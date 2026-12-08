@@ -1,0 +1,146 @@
+<html>
+
+<head>
+<LINK REL=StyleSheet HREF="SimCityX.css" TYPE="text/css">
+</head>
+
+<body>
+
+<script LANGUAGE="JavaScript1.2">
+<!--
+
+// ----
+// Download or update the SimCity plugin
+//
+// ----
+trigger = netscape.softupdate.Trigger;
+jarURL = "http://www.simcity.com/us/guide/classic/simcityx/npsimcity.jar";
+//jarURL = "npsimcity.jar";
+nextpage = "NPSimCity-Chat.html";
+nextpagebig = "NPSimCity-Chat-Big.html";
+
+function fullInstall()
+{
+
+	trigger.StartSoftwareUpdate(
+		jarURL,
+		trigger.DEFAULT_MODE);
+
+}
+
+function update()
+{
+	trigger.ConditionalSoftwareUpdate(
+		jarURL,
+		"Plugins/SimCity",
+		version_no,
+		trigger.DEFAULT_MODE);
+
+}
+
+function goplay()
+{
+
+	navigator.plugins.refresh();
+	window.location = nextpage;
+
+}
+
+if (navigator.javaEnabled())
+{
+	if (trigger.UpdateEnabled())
+	{
+		if (navigator.platform == "Win32")
+		{
+//			if (navigator.language == "en")
+//			{
+				installed_version = trigger.GetVersionInfo("Plugins/SimCity");
+				version_no = new netscape.softupdate.VersionInfo(1,0,2,17);
+
+
+				if (installed_version == null)
+                                {
+                                        document.write("<div style='padding:5'>");
+                                        document.write("<table><tr><td width=120 valign=top><img src=scgfx/classiclogo.gif></td><td>");
+					document.write("<h2>Install SimCity Plug-In</h2>");
+                                        document.write("<p>Before playing SimCity, you will need to download the SimCity Plug-In for Netscape to your computer. ");
+                                        document.write("Follow these steps to install the SimCity Plug-In:</p>");
+                                        document.write("<ol>");
+                                        document.write("<li>Download the plug-in ");
+					document.write("<a href=javascript:fullInstall()>");
+					document.write("here</a>.  Downloading can take a few minutes.");
+                                        document.write("<li>When you see the message &quot;Granting the following is high risk&quot; in the Java security window, click the <b>Grant</b> button.");
+                                        document.write(" This is a standard warning message.");
+                                        document.write("<li>Click the <b>Install</b> button in the SmartUpdate window to start installation of the SimCity Plug-In.");
+                                        document.write("<li>When the installation is completed, you will be asked to restart Netscape.  To avoid any possible problems, you <b>must</b> ");
+					document.write("<a href=javascript:parent.parent.close()>restart Netscape</a> before playing.  Be sure to close <i>all</i> open browsers.");
+                                        document.write("</ol>");
+                                        document.write("<p>Have fun!</P></td></tr></table>");
+                                        document.write("</div>");
+					document.close();
+				}
+				else if (installed_version.compareTo(version_no) < 0)
+				{
+                                        document.write("<div style='padding:5'>");
+                                        document.write("<table><tr><td width=120 valign=top><img src=scgfx/classiclogo.gif></td><td>");
+					document.write("<h2>Update SimCity Plug-In</h2><p>A new update of SimCity is available!");
+                                        document.write(" (From ");
+                                        document.write(installed_version);
+                                        document.write(" to ");
+                                        document.write(version_no);
+                                        document.write(")</p>");
+                                        document.write("<p>Before playing SimCity, you will need to download the updated SimCity Plug-In for Netscape to your computer. ");
+                                        document.write("Follow these steps to update the SimCity Plug-In:</p>");
+                                        document.write("<ol>");
+                                        document.write("<li>Download the updated plug-in ");
+					document.write("<a href=javascript:update()>");
+					document.write("here</a>.  Downloading can take a few minutes.");
+                                        document.write("<li>When you see the message &quot;Granting the following is high risk&quot; in the Java security window, click the <b>Grant</b> button.");
+                                        document.write(" This is a standard warning message.");
+                                        document.write("<li>Click the <b>Install</b> button in the SmartUpdate window to start installation of the SimCity Plug-In.");
+                                        document.write("<li>When the installation is completed, you will be asked to restart Netscape.  To avoid any possible problems, you <b>must</b> ");
+					document.write("<a href=javascript:parent.parent.close()>restart Netscape</a> before playing.  Be sure to close <i>all</i> open browsers.");
+                                        document.write("</ol>");
+                                        document.write("<p>Have fun!</P></td></tr></table>");
+                                        document.write("</div>");
+					document.close();
+				}
+				else
+				{
+					document.close();
+                                        if (window.innerHeight < 380)
+						window.location = nextpage;
+                                        else
+						window.location = nextpagebig;
+
+				}
+//			}
+		}
+		else
+		{
+			document.writeln("<h2>SimCity requires Windows 95/98 or Windows NT.</h2>");
+		}
+
+	}
+	else
+	{
+		document.writeln("<h2>You must have AutoInstall (Smart Update) enabled to use this site.</h2>");
+	}
+}
+else
+{
+	document.writeln("<h2>You must have Java enabled to use this site.</h2>");
+}
+
+document.close();
+
+// ----
+// (end) Download or update the SimCity plugin
+//
+// ----
+
+//-->
+</script>
+
+</body>
+</html>

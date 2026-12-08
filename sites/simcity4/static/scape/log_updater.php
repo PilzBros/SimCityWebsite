@@ -1,0 +1,1 @@
+You must be an active player to use this feature.

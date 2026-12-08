@@ -1,0 +1,184 @@
+# Settings of the site "simcity4" for the WaybackSiteKit build.
+# The kit README tells what each value does. Text that we write here
+# (banner, descriptions) must obey ASD-STE100 (see the kit STE-CHECKLIST.md).
+
+[site]
+id = "simcity4"
+name = "SimCity 4 Archive"
+game = "SimCity 4"
+host = "simcity4.pilzbros.com"                       # our host
+original_hosts = ["simcity.ea.com"]
+language = "en"
+hugo = true                           # false: copy static/ only, no Hugo
+case_insensitive = false              # true: the old server ignored the case of paths (IIS); use lowercase paths
+ignore_query = []                     # query parameters that do not change the page, for example ["sid"]
+origin = ""                           # for Wayback links, for example "http://www.microsoft.com" (default: http://www.<first original host>)
+
+[official]
+# The time when the site was official. Captures outside these dates are not
+# used as page versions (for example parked or spam pages after the domain lapsed).
+# The SimCity 4 pages start in May 2002 (/simcity4/, before the game came out
+# in January 2003). Before that, this host held SimCity 3000 Unlimited.
+# The last SimCity 4 home page is from 12 June 2007. From 16 June 2007 the
+# home page is SimCity Societies. That site is in a different folder of this repo.
+start = "2002-05-01"
+end = "2007-06-14"
+
+[paths]
+versions = "versions.json"
+captures = "captures"
+known_missing = "known_missing.txt"
+public = "public"
+
+[rights]
+holder = "Electronic Arts Inc."
+companies = ["Electronic Arts", "Maxis"]
+wayback = "https://web.archive.org/web/20050101000000*/simcity.ea.com"
+
+[theme]
+# Colours, font and width of the banner and the PAGE HISTORY bar.
+# From /stylesheets/main.css of 2003 to 2007: the dark blue #3F4967, the
+# pale green-grey #EEF4F1, links #4169E1, the yellow #FFFF99 and the red
+# #FA0707. Verdana, and tables 760 pixels wide.
+header_bg = "#3F4967"
+header_fg = "#FFFFFF"
+body_bg = "#EEF4F1"
+body_fg = "#000000"
+link = "#4169E1"
+accent = "#C00000"                    # older-version state and year titles (a darker #FA0707)
+old_bg = "#FFFF99"                    # background of the bar on an older version
+font = "Verdana,Arial,Helvetica,sans-serif"
+font_size = "8pt"
+width = "760px"
+
+[banner]
+label = ""                            # default: UNOFFICIAL ARCHIVE — NOT AN <first company> WEBSITE
+era = "2002 to 2007"
+text = ""                             # full text in HTML; empty = the kit text
+
+[seo]
+site_name = ""                        # default: [site] name
+title_suffix = " | SimCity 4 Archive"
+image = "/_archive/share.png"         # share image, made from the recovered art (not an original file)
+home_description = "The SimCity 4 and SimCity 4 Rush Hour website from 2002 to 2007, rebuilt from the Internet Archive: about the game, developer diaries, tips and tricks, Cool Stuff, updates, the Lot Exchange and SimCityScape."
+default_description = "A page from the SimCity 4 website (simcity.ea.com, 2002 to 2007), rebuilt from captures in the Internet Archive."
+noindex = ["404.html"]
+
+[seo.game]
+name = "SimCity 4"
+platform = "Windows, Mac OS X"
+date_published = "2003-01-14"
+developer = "Maxis"
+publisher = "Electronic Arts"
+
+[[seo.descriptions]]                  # first match gives the description
+prefix = "about/rushhour/"
+text = "Page about SimCity 4 Rush Hour, the expansion pack of 2003, from the official SimCity 4 website."
+
+[[seo.descriptions]]
+prefix = "about/inside_scoop/"
+text = "Inside Scoop article from the SimCity 4 website (2003 to 2007): game tips and background from the Maxis team."
+
+[[seo.descriptions]]
+prefix = "about/"
+text = "Page about the game SimCity 4 from its official website (2003 to 2007)."
+
+[[seo.descriptions]]
+prefix = "dev/"
+text = "SimCity 4 developer diary from the official website (2002): the Maxis team tells how they made the game."
+
+[[seo.descriptions]]
+prefix = "simcity4/"
+text = "Page from the first SimCity 4 website (2002), before the game came out."
+
+[[seo.descriptions]]
+prefix = "coolstuff/"
+text = "Cool Stuff page from the SimCity 4 website (2003 to 2007): downloads, tools, landmarks, wallpapers and music."
+
+[[seo.descriptions]]
+prefix = "tipstricks/"
+text = "Tips and tricks page from the SimCity 4 website (2003 to 2007)."
+
+[[seo.descriptions]]
+prefix = "update/"
+text = "Update page from the SimCity 4 website (2003 to 2007)."
+
+[[seo.descriptions]]
+prefix = "exchange/"
+text = "SimCity 4 Lot Exchange page (2003 to 2007): lots that players made and shared."
+
+[[seo.descriptions]]
+prefix = "scape/"
+text = "SimCityScape page from the SimCity 4 website (2003 to 2007): an online game where players built cities in shared regions."
+
+[[seo.descriptions]]
+prefix = "play/"
+text = "Play page from the SimCity 4 website (2003 to 2007): SimCity Classic Live and other online games."
+
+[[seo.descriptions]]
+prefix = "community/"
+text = "Community page from the SimCity 4 website (2003 to 2007): chats, contests and fan sites."
+
+[[seo.descriptions]]
+prefix = "news/"
+text = "News page from the SimCity 4 website (2002 to 2003)."
+
+[[seo.descriptions]]
+prefix = "downloads/"
+text = "Download page from the SimCity 4 website."
+
+# [[seo.languages]]                   # hreflang between language folders
+# prefix = ""
+# lang = "en"
+# default = true
+
+[versions]
+max_versions = 50
+volatile = []                         # regex of text that changes on each visit (session codes)
+# "Browser Incompatible": a browser check page (2007). "SimCity Societies":
+# the next game, on this host from June 2007.
+not_real_titles = ["Browser Incompatible", "SimCity Societies"]
+not_real_text = []                    # page text of captures that are not real pages
+min_text_chars = 200
+redirects_are_pages = true             # false: a page that only redirects at once (refresh of 0 seconds) is not a version
+exclude = []                          # path prefixes with no history (forums)
+index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
+
+[placeholders]
+# Many crawls kept a page but not all of its images. Show a box with the alt
+# text for each image that was not archived, and not a broken-image icon.
+enabled = true
+fill = ""                             # default: [theme] body_bg
+border = ""                           # default: [theme] accent
+text = ""                             # default: [theme] body_fg
+
+[flash]
+ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+
+[localize]
+wayback_hosts = []                    # links to files on these hosts go to their capture (see the requisites tool, --external)
+
+[crosslinks]
+enabled = true
+
+[contents]
+enabled = false                       # true: make a page with a link to each recovered page
+path = "/contents/"
+banner_link = true                    # buttons HOME and ALL PAGES in the archive notice
+sections = []                         # headings for folders, for example [["/gallery/", "Galleries"]]
+labels = {}                           # names for pages with an unclear old title
+
+[checks]
+max_files = 19000
+issue_ref_patterns = []
+
+[gaps]
+dynamic = ["/cgi-bin/", "/servlet/", "/servlets/"]   # path parts of server programs (forms, chat, search)
+
+[download]
+scope = ["simcity.ea.com"]
+match_type = "domain"
+# In 2001 and 2002 this host held SimCity 3000 Unlimited: the SimExchange
+# (/us/), the Online Building Exchange (/obe/), Teleport and MySimPage. That
+# site is in a different folder of this repo.
+exclude = ['^https?://(www\.)?simcity\.ea\.com(:80)?/(us/|obe/|userdata/|teleport/|simexchange/|guide/|index\.phtml|chatbbs/|chat/|edit_avatar/|language_entry/|kr/|uk/|tw/|de/|es/|fr/|eacom/|3000/|buildingex/|citycam/|classic/|luc/|images/sc_societies/|css/scsocieties)']

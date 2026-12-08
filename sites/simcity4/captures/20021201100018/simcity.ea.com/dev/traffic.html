@@ -1,0 +1,97 @@
+<html>
+<head>
+  <title>SimCity&#153; 4</title>
+  <link rel="stylesheet" type="text/css" href="../stylesheets/main.css">
+  <SCRIPT SRC="../code/navcode.js" LANGUAGE="JavaScript"></SCRIPT>
+  <SCRIPT SRC="../code/nav.js" LANGUAGE="JavaScript"></SCRIPT>
+</head>
+<script language="Javascript">
+	writeBody();
+</script>
+<table align="center" width="760" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+    <td width="758"><img src="../images/header.jpg" width="758" height="118" border="0" alt="SimCity 4"></td>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+  </tr>
+</table>
+<table align="center" width="760" cellspacing="0" cellpadding="0" border="0">
+  <tr>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+    <td width="758" bgcolor="#72A8FF" background="../images/about/bg_news.jpg">
+      <table width="758" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="165" valign="top">
+            <table width="165" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="6" valign="top"><img src="../images/p.gif" width="6" height="1"></td>
+                <td width="137" valign="top">
+<script language="Javascript">
+	writeNavAbout();
+</script></td>
+                <td width="22" valign="top"><img src="../images/p.gif" width="22" height="1"></td>
+              </tr>
+            </table></td>
+          <td width="559" valign="top">
+            <table width="559" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="559" valign="top"><img src="../images/about/header_about.gif" width="559" height="38" border="0" alt="About SimCity 4"></td>
+              </tr>
+              <tr>
+                <td width="559" valign="top" background="../images/about/bg_body.gif" bgcolor="#E7E7E5">
+                  <table width="559" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td width="15" bgcolor="#E7E7E5"><img src="../images/p.gif" width="15" height="1"></td>
+                      <td width="529">
+                        <table width="529" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td width="529" bgcolor="#E7E7E5" colspan="2"><img src="../images/p.gif" width="1" height="10"><br>
+<span class="article">Programmer's Diary: Traffic Simulation</span><br>
+<span class="pipe"><i>-- by Alex Peck, Software Engineer</i><br><br></span>
+
+<span class="normal">
+<p><b>Looking ahead</b></p>
+<p>There were two major goals for improving traffic simulation in SimCity 4: Intent and visualization.  <i>Intent</i> means that we wanted the Sims to express intent in where they were going; we wanted them to travel along logical routes to their destinations.  <i>Visualization</i> means that we wanted the user to be able to see the intent of the Sims as well as the volume of traffic they were producing.  This is how we achieved the first goal and got Sims to work on time.</p>
+<p>SimCity's traffic model has relied on the concept of <i>trip generation</i>.  The idea behind trip generation is that for each building, we periodically attempt to see if we can find a route along the city's <i>traffic networks</i> (meaning, roads, highways, rails, etc) to some destination.  If the trip is unable to find a destination it is called a <i>trip failure</i> and that is recorded.  Several trip failures in a row can mean unhappy Sims who might decide to move out.  For SimCity 4, our main forms of trip generation are commuters trying to get to work and industries trying to ship their goods to the rest of SimNation. </p>
+<p>In previous SimCity games, Sims traveled about town without a lot of thought towards where they were going, allowing chance to guide them.  Once a Sim had made a successful trip, other Sims tended to act like lemmings and follow along even if the route wasn't very good.  We decided this was an area in which the simulator could be improved. </p>
+<p><b>A* studded route</b></p>
+<p>Fortunately, the problem of finding your way from one place to another was actually solved several decades ago by an algorithm called A* (A-star).  A* has become very popular in game programming because it will always find the shortest path to a destination if it has the right information.  Things are rarely that simple, though. Programmers often feed it guesses to speed it up, which can sometimes cause it to find a path that is longer than necessary. </p>
+<p>This brings us to the main disadvantage of A*, namely that it can take a lot of time to execute.  This is especially true if you have a large search space like SimCity 4, which has to make decisions at every single road tile.  Nevertheless, computer speed has improved, and we felt it was worth devoting CPU resources to traffic simulation because it is an important factor in the functioning of a city. </p>
+<p>Getting a Sim from home to work is not as simple as just finding the path with the least amount of road tiles.  The Sim has to be able to do things like walk in the opposite direction from work, enter a bus station, come back out in a bus, and travel over the same tiles he just walked on.  Some Sims prefer mass transit; some will take it if it saves them time, and some will only take cars.  Sims also need to try to avoid heavily-congested roadways and intersections. </p>
+<p>This was all made possible by measuring the cost of paths in travel time.  In other words, the shortest path is not necessarily the shortest path in terms of distance, but rather the shortest path in terms of time.  Since riding a bus is much faster than walking, it may be worth it for a Sim to walk in the wrong direction in order to get on a bus which will, in the long run, get that Sim to work more quickly. </p>
+<p>Travel time is calculated by a number of factors.  Each form of transportation can move over each different kind of tile at a different speed.  Pedestrians can travel over all types of roads at a fixed rate, but cars and busses can go faster on main roads than on residential streets.  In addition, they can go really fast on highways, which are forbidden to pedestrians by the laws of the city. </p>
+<p>Most forms of transportation are affected by how much traffic has previously traveled over a tile.  Each type of road has a different capacity for traffic, and once a tile reaches capacity traffic slows down.  A very congested tile can be extremely slow, causing Sims to investigate other paths first. </p>
+<p><b>On the right track</b></p>
+<p>In the end, the time it takes to get from a residence to a job effects how desirable that residence is.  If you want Sims to move into a neighborhood, be sure to provide a good transportation network for them to use.  Low-income Sims are especially appreciative of mass transit options if you provide them, while rich Sims prefer to take their fancy luxury cars.  Get your Sims to work fast, and they'll be happier for it.  While you're at it, don't forget to provide your industry with a way to get their goods out of town, like a well-connected seaport or a train connection to Sim Nation.</p>
+<a href="about.html" class="link"><b>Return to About SimCity 4 >></b></a><br><br></span></td>
+                          </tr>
+                        </table></td>
+                      <td width="15"><img src="../images/p.gif" width="15" height="1"></td>
+                    </tr>
+                  </table></td>
+              </tr>
+            </table></td>
+          <td width="34"><img src="../images/p.gif" width="34" height="1"></td>
+        </tr>
+        <tr>
+          <td width="758" colspan="3"><img src="../images/p.gif" width="1" height="35" border="0"></td>
+        </tr>
+      </table></td>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+  </tr>
+  <tr>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+    <td width="758" bgcolor="#72A8FF">
+      <table width="758" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="758" colspan="3"><img src="../images/bottom_inner.gif" width="758" height="30" border="0" alt=""></td>
+        </tr>
+      </table></td>
+    <td width="1" bgcolor="#0066CC"><img src="../images/p.gif" width="1" border="0"></td>
+  </tr>
+</table>
+<script language="Javascript">
+	writeFooter();
+</script>
+</body>
+</html>

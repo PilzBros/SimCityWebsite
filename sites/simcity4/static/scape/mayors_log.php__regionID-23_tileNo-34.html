@@ -1,0 +1,689 @@
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>Mayor's Log - SimCityscape</title>
+							<link href="/scape/scripts/main.css" rel="stylesheet" type="text/css">
+											<script language="JavaScript" src="/scape/scripts/xbdhtml.js"></script>
+				<script language="JavaScript" src="/scape/scripts/mmjs.js"></script>
+				<style type="text/css">
+					#reg_wing {position: absolute; visibility: visible;}
+					#reg_wing_in {position: absolute; visibility: hidden;}
+				</style>
+				<style type="text/css">
+	@import "scripts/guistyle.css";
+</style>
+
+<div id="legaleseBox"">
+	<div id="legalese_box"><script language="JavaScript">png("images/gui/update_box.png",400,400,"");</script></div>
+	<div id="legalese" style="position:absolute;left:25;top:20; width:360">
+<strong>Terms & Conditions of Downloading Materials</strong><p>
+The materials provided on this web site are provided "as is" without warranties of any kind. Electronic Arts Inc., its subsidiaries, divisions, affiliates and licensors ("EA") disclaim all warranties, either express of implied, including but not limited to, warranties of merchantability and fitness for a particular purpose. To the extent allowed by applicable law, in no event will EA be liable for damages of any kind to your hardware, peripherals or software programs as a result of your download or use of our materials. You may download one copy of the materials onto a single computer for your personal, non-commercial, home use only, provided you keep intact all copyright, trademark and other proprietary notices. No materials from this web site may be copied, reproduced, modified, republished, uploaded, posted, transmitted, broadcast or distributed in any way without the express written consent of EA. Unauthorized use of the materials is a violation of EA's copyright and constitutes infringement of EA's proprietary rights. By using these materials, you agree to the above terms and conditions.<br>
+	</div>
+	<div onclick="Accept()" style="cursor:hand;position:absolute;left:85;top:310;" title="Accept">
+		<script language="JavaScript">png("images/gui/accept_button.png",62,26,"");</script></div>
+	<div onclick="Decline()" style="cursor:hand;position:absolute;left:245;top:310;" title="Decline">
+		<script language="JavaScript">png("images/gui/decline_button.png",66,26,"");</script></div>
+</div>
+
+<div id="downloadBox">
+	<div id="download_box"><script language="JavaScript">png("images/gui/update_box_med.png",400,275,"");</script></div>
+	<div style="position:absolute;left:100;top:40;">Progress:</div>
+	<div id="downloadProgress" style="position:absolute;left:101;top:60;width:0;height:20;background:#0000ff;"></div>
+	<div id="downloadProgressFrame" style="position:absolute;left:100;top:59;width:201;height:21;border:1px solid #000000;">&nbsp;</div>
+	<div id="downloadMsg1" style="position:absolute;left:100;top:85;width:300;height:60;"></div>
+	<div id="downloadMsg2" style="position:absolute;left:55;top:115;width:300;height:60;"></div>
+	<div id="downloadMsg3" style="position:absolute;left:55;top:170;width:300;height:60;"></div>
+	<div id="download_close" style="position: absolute; left:180px; top:215px" onClick="CloseDownloadBox()" title="Close"><script language="JavaScript">png("images/gui/ok_button.png",46,31,"");</script></div>
+</div>
+
+
+<script language="JavaScript" src="scripts/xbdhtml.js"></script>
+<script language="JavaScript" src="scripts/mmjs.js"></script>
+<script language="JavaScript" src="scripts/download.js"></script>
+<style type="text/css">
+	.menu a {text-decoration:none; }
+	.menu_top {background:url(/scape/images/all/menu_top.gif); width:227; height:33; margin:0; padding:0; }
+	.menu_mid {background:url(/scape/images/all/menu_item.gif); width:227; height:25; margin:0; padding:0; }
+	.menu_btm {background:url(/scape/images/all/menu_btm.gif); width:227; height:31; margin:0; padding:0; }
+	.menu_btm_lt {background:url(/scape/images/all/menu_btm_lt.gif); width:227; height:13; margin:0; padding:0; }
+	.submenu {background:url(/scape/images/all/menu_bg_lt.gif); width:227; font: normal 12px; margin:0; padding:0; }
+	.top_item {font:bold 14px Arial; color:#339; margin:0 0 4 23; padding:12 0 0 0; text-decoration:none; }
+	.mid_item {font:bold 14px Arial; color:#339; margin:0 0 4 23; padding:4 0 0 0; text-decoration:none; }
+	.subitem {margin:0 17 0 23; padding:6 0 6 0; text-decoration:none; border-bottom:1px solid #f90; }
+	.sub_btm {margin:0 17 0 23; padding:6 0 0 0; text-decoration:none; }
+	.log_mid {width:554; }
+	.divider {width:1;height:159;background:#3f4967;float:right;}
+	.mid_box {float:right;width:154;height:157;margin:0 10 0 4;}
+	.mid_btns {margin:8 0; }
+	#city_name {position: absolute; font-size: 19px; font-weight: bold; font-style: italic; visibility:hidden;}
+	#updater_lnk {position: absolute; font-size: 12px; visibility:hidden;}
+	#logs {visibility:hidden;}
+	#top {position: absolute; background:url(/scape/images/all/log_top.gif); width:624; height:16; visibility = hidden;}
+	#content_bg {position: absolute; background:url(/scape/images/hof/content_bg.gif); width:624; height:420; visibility = hidden;}
+	#content {position: absolute; width:575; height:417; overflow:auto; padding-right:5px; visibility = hidden;}
+	#btm {position: absolute; visibility = hidden;}
+	#headerdiv {visibility = hidden;}
+	#footerdiv {visibility = hidden;}
+	#reg_wing { visibility : hidden; }
+	#reg_wing_in { visibility : hidden; }
+	#mayorMsgBox {position:absolute; visibility:hidden;z-index:10;}
+	#mayorAlert_box {position:absolute; left:228; top:141; }
+	#mayorMsgBoxText {position:absolute;left:347;top:171;width:202;height:95;overflow:auto;color:#3f4967;font-size:14px; }
+	#mayor_ok_button {position:absolute;left:385;top:265;z-index:11; }
+</style>
+<script language="JavaScript">
+	function SetUp()
+	{
+		if ( !document.Teleporter.Initialize( "simcity.ea.com" ))
+			{ showErrorMsg( "Teleporter initialization failed" ) }
+		
+		repaint()
+	}
+	
+	// recenters the display, done when browser resized
+	function repaint(){
+		repaintCommon();
+		
+		// Page-specific elements
+		moveEltTo(getElt("section_title"),getAdjX(89),getAdjY(83));
+		moveEltTo(getElt("top"),getAdjX(89),getAdjY(140));
+		moveEltTo(getElt("content_bg"),getAdjX(89),getAdjY(156));
+		moveEltTo(getElt("content"),getAdjX(114),getAdjY(156));
+		moveEltTo(getElt("btm"),getAdjX(89),getAdjY(575));
+		moveEltTo(getElt("city_name"),getAdjX(261),getAdjY(106));
+		moveEltTo(getElt("updater_lnk"),getAdjX(569),getAdjY(105));
+		moveEltTo(getElt("logs"),getAdjX(89),getAdjY(140));
+		
+		setEltVisibility(getElt("top"), "visible");
+		setEltVisibility(getElt("content_bg"), "visible");
+		setEltVisibility(getElt("content"), "visible");
+		setEltVisibility(getElt("btm"), "visible");
+		setEltVisibility(getElt("city_name"), "visible");
+		
+		setEltVisibility(getElt("logs"), "visible");
+		setEltVisibility(getElt("headerdiv"), "visible");
+		setEltVisibility(getElt("footerdiv"), "visible");
+		setEltVisibility(getElt("reg_wing"), "visible");
+		setEltVisibility(getElt("reg_wing_in"), "visible");
+		
+		moveEltTo(getElt("footerdiv"),getAdjX(110),getAdjY(630));
+		// select the thumbnails
+		for ( var i = 0; i < snapshots.length; ++i )
+		{
+			setSnapshot( i, 0 )
+		}
+		
+		var top = logs.offsetTop + logs.offsetHeight + 20
+	}
+	
+	// open the voting window
+	function doVote(turnID) {
+		if ("" != "yes") {
+			alert("You must be logged in to vote on cities.");
+		} else {
+			var url = "vote.php?turnID=" + turnID;
+			var name = "vote_win" + turnID;
+			var features = "width=323,height=271";
+			window.open(url,name,features);
+		}
+	}
+	
+	// simple object to hold individual snapshot data
+	function Snapshot(photo,path,caption){
+		this.photo = photo;
+		this.caption = caption;
+		this.path = path;
+	}
+	
+	var logEntries = new Array();
+	var snapshots = new Array();
+	logEntries[0] = "<b>City Name:</b> Mordor<br><b>Mayor:</b> AndromedaRoach<br><b>Turn:</b> 10<br><b>File Size:</b> 1.6 MB<br><b>Downloads:</b> 174<br><b>Version:</b> " + VersionToName("1.1.610.0") + "<div class='mid_btns'></div>Turn 10. Andro wins.\n\n<P>\nhttp://www.simglobal.net/simcity/lotr/lo\ntrsc4.shtml\n\n<P>\nThis completed tile shows the\ndevelopment of Andro\'s first LotR in SC4\nattempt. Thanks to WoutWestland for\nstarting a tile here called \"Mordor,\"\nwhich got me started. View the Mayor\'s\nLog for many screenshots. :)";
+
+	snapshots[0] = new Array();
+		snapshots[0][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_10/city.png","","Mordor");
+			snapshots[0][1] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_10/mlog/snapshot_7563.jpg","","You probably don\'t want to  move here....");
+				snapshots[0][2] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_10/mlog/snapshot_7564.jpg","","I didn\'t feed you, either.");
+				snapshots[0][3] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_10/mlog/snapshot_7565.jpg","","Daylight");
+				snapshots[0][4] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_10/mlog/snapshot_7566.jpg","","Duskfire");
+				snapshots[0][5] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_10/mlog/snapshot_7567.jpg","","Currents");
+				snapshots[0][6] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_10/mlog/snapshot_7568.jpg","","Paths in the Night");
+			logEntries[1] = "<b>City Name:</b> Koala County<br><b>Mayor:</b> kyle98<br><b>Turn:</b> 9<br><b>File Size:</b> 914 KB<br><b>Downloads:</b> 42<br><b>Version:</b> " + VersionToName("1.0.272.0") + "<div class='mid_btns'></div>";
+
+	snapshots[1] = new Array();
+		snapshots[1][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_9/city.png","","Koala County");
+		logEntries[2] = "<b>City Name:</b> Mordor<br><b>Mayor:</b> zrybarczyk<br><b>Turn:</b> 8<br><b>File Size:</b> 1.6 MB<br><b>Downloads:</b> 10<br><b>Version:</b> " + VersionToName("1.1.610.0") + "<div class='mid_btns'></div>";
+
+	snapshots[2] = new Array();
+		snapshots[2][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_8/city.png","","Mordor");
+		logEntries[3] = "<b>City Name:</b> Mordor<br><b>Mayor:</b> AndromedaRoach<br><b>Turn:</b> 7<br><b>File Size:</b> 1.6 MB<br><b>Downloads:</b> 10<br><b>Version:</b> " + VersionToName("1.1.610.0") + "<div class='mid_btns'></div>Well, that certainly gets a big \"FRAH\"\nfrom me! Warin! :D";
+
+	snapshots[3] = new Array();
+		snapshots[3][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_7/city.png","","Mordor");
+			snapshots[3][1] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_7/mlog/snapshot_6642.jpg","","River");
+				snapshots[3][2] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_7/mlog/snapshot_6643.jpg","","Out");
+				snapshots[3][3] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_7/mlog/snapshot_6644.jpg","","An Eye, Lidless, Wreathed in Flame....");
+				snapshots[3][4] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_7/mlog/snapshot_6645.jpg","","Lava");
+				snapshots[3][5] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_7/mlog/snapshot_6646.jpg","","Base");
+				snapshots[3][6] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_7/mlog/snapshot_6647.jpg","","Higher....");
+				snapshots[3][7] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_7/mlog/snapshot_6648.jpg","","And higher....");
+				snapshots[3][8] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_7/mlog/snapshot_6649.jpg","","Orodruin");
+			logEntries[4] = "<b>City Name:</b> Mordor<br><b>Mayor:</b> zamotamil<br><b>Turn:</b> 6<br><b>File Size:</b> 1.1 MB<br><b>Downloads:</b> 30<br><b>Version:</b> " + VersionToName("1.0.0.0") + "<div class='mid_btns'></div>";
+
+	snapshots[4] = new Array();
+		snapshots[4][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_6/city.png","","Mordor");
+		logEntries[5] = "<b>City Name:</b> Mordor<br><b>Mayor:</b> AndromedaRoach<br><b>Turn:</b> 5<br><b>File Size:</b> 907 KB<br><b>Downloads:</b> 33<br><b>Version:</b> " + VersionToName("1.0.0.0") + "<div class='mid_btns'></div>I\'ve tried to add a black coating, but\nthere are so many crashes....";
+
+	snapshots[5] = new Array();
+		snapshots[5][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_5/city.png","","Mordor");
+		logEntries[6] = "<b>City Name:</b> Mordor<br><b>Mayor:</b> AndromedaRoach<br><b>Turn:</b> 4<br><b>File Size:</b> 904 KB<br><b>Downloads:</b> 8<br><b>Version:</b> " + VersionToName("1.0.0.0") + "<div class='mid_btns'></div>This is the version I have developed in\nbetween turns to help boost\nNorthEastResin. The previous Barad-d�r\nrose above the border and caused\nproblems with the Scape, so I had to\nlevel it and turn it into Orodruin, then\nraise the existing Orodruin into a new,\nstumpy Barad-d�r. It still looks good\nenough, I think. The industrial\npopulation is considerably greater than\nthe previous turn.";
+
+	snapshots[6] = new Array();
+		snapshots[6][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_4/city.png","","Mordor");
+			snapshots[6][1] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_4/mlog/snapshot_3321.jpg","","This was the old Barad-d�r. The new one is closer to the movies (and neither are close to the book), but doesn\'t look as good in the game.");
+			logEntries[7] = "<b>City Name:</b> Mordor<br><b>Mayor:</b> AndromedaRoach<br><b>Turn:</b> 3<br><b>File Size:</b> 838 KB<br><b>Downloads:</b> 12<br><b>Version:</b> " + VersionToName("1.0.0.0") + "<div class='mid_btns'></div>Apparently it sometimes positions the\nimages by reference of the top instead\nof the bottom. Of well, it\'s about the\nsame as before.\n\n<P>\nAny way, I\'ve copied out the previous\nturn onto the original terrain. I just\nhad to add Orodruin and the\nBarad-d�r... seriously.\n\n<P>\nAnd be glad I didn\'t add Ents. :)";
+
+	snapshots[7] = new Array();
+		snapshots[7][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_3/city.png","","Mordor");
+			snapshots[7][1] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_3/mlog/snapshot_2781.jpg","","I don\'t know why I like this one....");
+				snapshots[7][2] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_3/mlog/snapshot_2782.jpg","","The city rendered by base in the game....");
+				snapshots[7][3] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_3/mlog/snapshot_2783.jpg","","Move the eye to the left a bit!");
+				snapshots[7][4] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_3/mlog/snapshot_2784.jpg","","Without names....");
+				snapshots[7][5] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_3/mlog/snapshot_2785.jpg","","Wee Burg from here....");
+				snapshots[7][6] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_3/mlog/snapshot_2786.jpg","","Better....");
+				snapshots[7][7] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_3/mlog/snapshot_2787.jpg","","Aha! :p");
+			logEntries[8] = "<b>City Name:</b> Mordor<br><b>Mayor:</b> Woutwestland<br><b>Turn:</b> 2<br><b>File Size:</b> 407 KB<br><b>Downloads:</b> 5<br><b>Version:</b> " + VersionToName("1.0.0.0") + "<div class='mid_btns'></div>";
+
+	snapshots[8] = new Array();
+		snapshots[8][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_2/city.png","","Mordor");
+		logEntries[9] = "<b>City Name:</b> New City<br><b>Mayor:</b> CKirst<br><b>Turn:</b> 1<br><b>File Size:</b> 116 KB<br><b>Downloads:</b> 4<br><b>Version:</b> " + VersionToName("1.0.0.0") + "<div class='mid_btns'></div>";
+
+	snapshots[9] = new Array();
+		snapshots[9][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_1/city.png","","New City");
+		logEntries[10] = "<b>City Name:</b> New City<br><b>Turn:</b> 0<br><b>File Size:</b> 116 KB<br><b>Downloads:</b> 1<br><b>Version:</b> " + VersionToName("1.0.0.0") + "<div class='mid_btns'></div>";
+
+	snapshots[10] = new Array();
+		snapshots[10][0] = new Snapshot("/sc4_exchange/SimCityScape/region_23/city_34/turn_0/city.png","","New City");
+		
+	// build image array from snapshot data
+	var imageObjs = new Array(snapshots.length);
+	for(var j=0; j<imageObjs.length; j++){
+		imageObjs[j] = new Array(snapshots[j].length);
+		for(var i=0; i<imageObjs[j].length; i++){
+			imageObjs[j][i] = new Image(258, 160);
+			imageObjs[j][i].src = snapshots[j][i].photo;
+		}
+	}
+	
+	// set the visible snapshot
+	function setSnapshot(row,idx){
+		eval("document.photoImg" + row + ".src = imageObjs[row][idx].src;");
+		// snapshots and thumbnails have different dimensions
+		{
+			var img;
+			eval( "img = document.photoImg" + row );
+			if ( idx == 0 )
+			{
+				img.width = 130;
+				img.height = 92;
+				img.style.left = 30;
+				img.style.top = 30;
+			}
+			else
+			{
+				img.width = 192;
+				img.height = 156;
+				img.style.left = 0;
+				img.style.top = 1;
+			}
+		}
+		for(var i=0; i<snapshots[row].length; i++){
+			eval("document.camera" + row + i + ".src = 'images/mayorslog/camera.gif'");
+		}
+		eval("document.camera" + row + idx + ".src = 'images/mayorslog/camera_hi.gif'");
+	}
+	
+	function highlightFirst(){
+		for(var i=0; i<logEntries.length; i++){
+			eval("document.camera" + i + "0.src='images/mayorslog/camera_hi.gif'");
+		}
+	}
+</script>
+
+<script language="JavaScript">
+	// These functions were copied from region.php and modified.  download.js expects
+	// showErrorMsg() to exist.
+	function showErrorMsg(msg){
+		setEltContent(getElt("mayorMsgBoxText"),msg,false);
+		setEltVisibility(getElt("mayorMsgBox"),"visible");
+	}
+	function hideErrorMsg(){setEltVisibility(getElt("mayorMsgBox"),"hidden");}
+</script>
+
+<div id="headerdiv">
+		</head>
+		<body onResize="repaint()" onload="SetUp()">
+							<!--begin interior content-->
+					<div id="section_title"><img src="/scape/images/mayorslog/log_title.gif" width="624" height="57" alt="Mayor's Log"></div>
+									<!--common framework-->
+				<!--top-->
+				<div id="logo"><a href="index.php"><img src="/scape/images/all/logo.gif" width="432" height="73" alt="SimCityscape"></a></div>
+				<div id="reg_wing">
+									<div id="top_rt"><img src="/scape/images/all/top_rt.gif" width="272" height="13" alt="Username Password"></div>
+					<form action="/scape/mayors_log.php?&regionID=23&tileNo=34" method="post">
+					<div id="textfld">
+						<div style="padding: 2 2 0 11;"><input type="text" name="username" value="" size="15" class="LoginBox"> &nbsp;  &nbsp;  &nbsp;<input type="password" name="password" size="15" class="LoginBox"></div>
+					</div>
+					<div id="go_btn"><input type="image" src="images/all/go_btn.gif" width="28" height="26" alt="Login"></div>
+					<input type="hidden" name="login" value="process">
+										<div id="register_pnl">
+						<div style="padding: 6 0 0 165;"><a href="/registration/start.php"><img src="/scape/images/all/register_btn.gif" width="59" height="21" alt="Register"></a></div>
+					</div>
+					</form>
+									</div>
+				<div id="reg_wing_in">
+								</div>
+				<!--button nav-->
+				<div id="home_btn"><a href="/scape/index.php"><img src="/scape/images/all/home_btn.jpg" width="69" height="48" alt="Home"></a></div>
+				<div id="about_btn"><a href="/scape/about.php"><img src="/scape/images/all/about_btn.jpg" width="75" height="54" alt="About"></a></div>
+				<div id="news_info"><a href="/scape/news.php"><img src="/scape/images/all/news_info.jpg" width="78" height="53" alt="News & Info"></a></div>
+				<div id="hof_btn"><a href="/scape/hof.php"><img src="/scape/images/all/hof_btn.jpg" width="80" height="52" alt="Hall of Fame"></a></div>
+				<div id="bbs_btn"><a href="/scape/bbs/"><img src="/scape/images/all/bbs_btn.jpg" width="78" height="52" alt="BBS"></a></div>
+				<div id="help_btn"><a href="/scape/help.php"><img src="/scape/images/all/help_btn.jpg" width="75" height="52" alt="Help"></a></div>
+				<div id="simcity4_btn"><a href="/"><img src="/scape/images/all/simcity4_btn.jpg" width="69" height="53" alt="SimCity 4"></a></div>
+				<div id="btm_left"><img src="/scape/images/all/btm_left.jpg" width="36" height="23" alt=""></div>
+				<!--end button nav-->
+				<div id="console_rt"><img src="/scape/images/all/console_rt.gif" width="32" height="385" alt=""></div>
+				<!--end framework-->
+				</div>
+
+<div id="mayorMsgBox">
+	<div id="mayorAlert_box"><script language="JavaScript">png("images/gui/alert_box.png",347,185,"");</script></div>
+	<div id="mayorMsgBoxText">Undefined Error</div>
+	<div id="mayor_ok_button" onClick="hideErrorMsg()" title="OK">
+		<script language="JavaScript">png("images/gui/ok_button.png",46,31,"");</script></div>
+</div>
+
+<div id="city_name">Mordor</div>
+<div id="updater_lnk" title="Update Your City's Mayor's Log"><a href="log_updater.php"><img src="images/mayorslog/updater_btn.gif" width="122" height="24" alt="Update Your City's Mayor's Log" border="0"></a></div>
+
+<!--content area-->
+<div id="top"></div>
+<div id="content_bg"></div>
+<div id="content">
+
+	<div id="logs">
+	<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg0" name="photoImg0" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[0]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[0].length; i++){
+								document.writeln("<div onClick='setSnapshot(0," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera0" + i + "' width='12' height='13'> &nbsp;" + snapshots[0][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg1" name="photoImg1" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[1]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[1].length; i++){
+								document.writeln("<div onClick='setSnapshot(1," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera1" + i + "' width='12' height='13'> &nbsp;" + snapshots[1][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg2" name="photoImg2" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[2]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[2].length; i++){
+								document.writeln("<div onClick='setSnapshot(2," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera2" + i + "' width='12' height='13'> &nbsp;" + snapshots[2][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg3" name="photoImg3" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[3]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[3].length; i++){
+								document.writeln("<div onClick='setSnapshot(3," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera3" + i + "' width='12' height='13'> &nbsp;" + snapshots[3][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg4" name="photoImg4" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[4]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[4].length; i++){
+								document.writeln("<div onClick='setSnapshot(4," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera4" + i + "' width='12' height='13'> &nbsp;" + snapshots[4][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg5" name="photoImg5" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[5]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[5].length; i++){
+								document.writeln("<div onClick='setSnapshot(5," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera5" + i + "' width='12' height='13'> &nbsp;" + snapshots[5][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg6" name="photoImg6" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[6]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[6].length; i++){
+								document.writeln("<div onClick='setSnapshot(6," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera6" + i + "' width='12' height='13'> &nbsp;" + snapshots[6][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg7" name="photoImg7" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[7]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[7].length; i++){
+								document.writeln("<div onClick='setSnapshot(7," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera7" + i + "' width='12' height='13'> &nbsp;" + snapshots[7][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg8" name="photoImg8" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[8]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[8].length; i++){
+								document.writeln("<div onClick='setSnapshot(8," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera8" + i + "' width='12' height='13'> &nbsp;" + snapshots[8][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg9" name="photoImg9" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[9]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[9].length; i++){
+								document.writeln("<div onClick='setSnapshot(9," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera9" + i + "' width='12' height='13'> &nbsp;" + snapshots[9][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+				<hr size="1">
+				</div>
+	<!--end log entry-->
+		<!--begin log entry-->
+		<div>
+			<div class="log_mid">
+			<!--left box snapshot-->
+				<!--for some reason, having both the <SPAN> and <IMG> with absolute position
+					allows me to do the placement that happens in repaint(). -->
+				<span id="photoDisplay" style="margin:0 9 0 11; position: absolute;">
+					<img id="photoImg10" name="photoImg10" src="images/mayorslog/sample_snap.jpg" width="192" height="156" style="position: absolute;">
+				</span>
+			<!--right box log text panel-->
+				<span id="photoTextPanel" style="width:135;height:161;overflow:auto;margin:0 22 0 10;float:right;padding-right:5px;">
+					<script language="JavaScript">
+						document.write(logEntries[10]);
+					</script>
+				</span>
+				<span class="divider"></span>
+			<!--middle box with captions and buttons-->
+				<span class="mid_box">
+					<div id="photoCaptions" style="width:154;height:157;overflow:auto;">
+						<script language="JavaScript">
+							for(var i=0; i<snapshots[10].length; i++){
+								document.writeln("<div onClick='setSnapshot(10," + i + ")' style='cursor:pointer;margin:0 6 0 23;text-indent:-18px'>" + "<img src='images/mayorslog/camera.gif' name='camera10" + i + "' width='12' height='13'> &nbsp;" + snapshots[10][i].caption + "</div>");
+							}
+						</script>
+					</div>
+				</span>
+				<span class="divider"></span>
+			</div>
+			</div>
+	<!--end log entry-->
+		</div>
+</div>
+<object
+	classid="CLSID:D3D83E08-54D1-4E9D-8EAF-9F979D139294"
+	codebase="teleport/MaxisSimCityScapeTeleX.cab#version=1,0,0,10"
+	width="1"
+	height="1"
+	name="Teleporter"
+	id="MaxisSimCityScapeTeleX Control">
+	<param name="_Version" value="65536">
+	<param name="_ExtentX" value="1323">
+	<param name="_ExtentY" value="1323">
+	<param name="_StockProps" value="0">
+</object>
+<div id="btm"><img src="/scape/images/all/btm_full.gif" width="624" height="22" alt=""></div>
+<!--end content area-->
+<div id="footerdiv">
+				<table width="577" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td align="center"><img src="/images/footers/maxislogo.gif" width="86" height="50" hspace="15" alt="Maxis"><a href="http://www.thesims.com" target="_new"><img src="/images/footers/simsdeluxe_logo.gif" width="72" height="50" hspace="5" vspace="5" border="0" alt="The Sims Deluxe Edition"></a><a href="http://simcity3000unlimited.ea.com" target="_new"><img src="/images/footers/sc3logo.gif" width="120" height="50" hspace="5" vspace="5" border="0" alt="SimCity 3000 Unlimited"></a><a href="http://www.thesimsonline.com" target="_new"><img src="/images/footers/tsologo.gif" width="67" height="50" hspace="5" vspace="5" border="0" alt="The Sims Online"></a><a href="http://www.thesimsconsole.com" target="_new"><img src="/images/footers/ps2_logo2.gif" width="70" height="50" hspace="5" vspace="5" border="0" alt="The Sims For PlayStation&trade;2"></a><a href="http://www.ea.com" target="_new"><img src="/images/footers/eagames_logo.gif" width="50" height="50" hspace="15" border="0" alt="EA"></a></td>
+					</tr>
+					<tr>
+						<td align="center"><a href="http://www.esrb.com" target="_new"><img src="/images/footers/esrbe.gif" width="48" height="68" hspace="35" vspace="10" border="0" alt="Everyone"></a><a href="http://www.ea.com/global/legal/privacy.jsp" target="_new"><img src="/images/footers/Priv.jpg" width="116" height="43" hspace="35" vspace="10" border="0" alt="Privacy Policy"></a></td>
+					</tr>
+					<tr>
+						<td align="center" class="LegalFooter">
+							<p>&copy;2003 Electronic Arts Inc. All rights reserved.<br>
+							<a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank" style="color: #FFFFFF">Legal Notices</a> | <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank" style="color: #FFFFFF">Terms of Service</a> | <a href="http://www.ea.com/global/legal/privacy.jsp" target="_blank" style="color: #FFFFFF">Privacy Policy</a></p>
+						</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		</div>

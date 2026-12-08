@@ -1,0 +1,743 @@
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>Tour SimCity 4 - SimCity.com</title>
+							<link href="/stylesheets/main.css" rel="stylesheet" type="text/css">
+							<SCRIPT LANGUAGE="JavaScript">
+
+
+		var preloadFlag = false;
+		function preloadRollImages() {
+			if (document.images) {
+				// these variables never get used - just used for preloading
+				1 = newImage("../../images/about/tour/arrow_left_on.gif");
+				2 = newImage("../../images/about/tour/arrow_right_on.gif");
+				3 = newImage("../../images/about/tour/mysims_on.giff");
+				4 = newImage("../../images/about/tour/disasters_on.gif");
+				5 = newImage("../../images/about/tour/dispatch_on.gif");
+				6 = newImage("../../images/about/tour/alive_on.gif");
+				7 = newImage("../../images/about/tour/nightday_on.gif");
+				8 = newImage("../../images/about/tour/regions_on.gif");
+				9 = newImage("../../images/about/tour/flash_on.gif");
+				preloadFlag	 = true;
+			}
+		}
+	</SCRIPT>
+
+	
+		
+		
+				<script language="JavaScript" type="text/JavaScript">
+				// used by ticker.js
+				var g_ticker = null
+				</script>
+				<script language="JavaScript" type="text/JavaScript" src="/code/ticker.js"></script>
+				<script language="JavaScript" type="text/JavaScript" src="/code/position.js"></script>
+				<style type="text/css">
+					.MenuPart
+					{
+						position : absolute;
+						left : 0;
+						top : 0;
+						visibility : hidden;
+						z-index : 2
+					}
+					.TickerPanel
+					{
+						left : 0
+						top : 0;
+						position : absolute;
+						clip : auto;
+						visibility : hidden;
+						z-index : 1
+					}
+				</style>
+						</head>
+		<body onload="OnLoad()" onresize="OnResize()" onmouseout="OnMouseEvent()" onmousemove="OnMouseEvent()" onmouseover="OnMouseEvent()" onclick="OnClick()">
+							<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" id="foreground" style="visibility: hidden;">
+						<tr>
+							<td width="134" valign="top">
+								<table width="134" border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td><img src="/images/1.gif" width="134" height="60"></td>
+									</tr>
+									<tr>
+										<td id="menuBar1_frame"><img src="/images/nav/home_background_off.gif" width="134" height="50" border="0"></td>
+									</tr>
+									<tr>
+										<td id="menuBar2_frame"><img src="/images/nav/about_background_on.gif" width="134" height="50" border="0"></td>
+									</tr>
+									<tr>
+										<td id="menuBar3_frame"><img src="/images/nav/tipstricks_background_off.gif" width="134" height="50"></td>
+									</tr>
+									<tr>
+										<td id="menuBar4_frame"><img src="/images/nav/community_background_off.gif" width="134" height="50"></td>
+									</tr>
+									<tr>
+										<td id="menuBar5_frame"><img src="/images/nav/coolstuff_background_off.gif" width="134" height="50"></td>
+									</tr>
+									<tr>
+										<td id="menuBar7_frame"><img src="/images/nav/play_background_off.gif" width="134" height="50"></td>
+									</tr>
+									<tr>
+										<td id="menuBar6_frame"><img src="/images/nav/exchange_background_off.gif" width="134" height="50"></td>
+									</tr>
+									<tr>
+										<td id="menuBar8_frame"><img src="/images/nav/help_background_off.gif" width="134" height="50"></td>
+									</tr>
+									<tr>
+										<td><img src="/images/nav_bottom.gif" width="134" height="116"></td>
+									</tr>
+								</table>
+							</td>
+							<td width="466" valign="top">
+								<table width="100%" border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td>
+											<table border="0" align="center" cellpadding="0" cellspacing="0" name="main">
+												<tr>
+													<td colspan="2">
+														<table border="0" cellspacing="0" cellpadding="0">
+															<tr> 
+																<td><img src="/images/2.gif" width="354" height="70" border="0"></td>
+																<td width="284" height="70">
+																						<!-- Not logged in box -->
+																	<table width="283" height="70" border="0" cellpadding="0" cellspacing="0" background="/images/login/background_master.gif">
+																		<form action="/about/simcity4/tour_html_smarts_02.php?" method="post">
+																		<tr>
+																			<td align="right" valign="top">
+																				<table width="255" border="0" cellspacing="0" cellpadding="0">
+																					<tr>
+																						<td valign="bottom"><img src="/images/login/screenname.gif" width="63" height="8" hspace="13" vspace="3"></td>
+																						<td width="10"><img src="/images/spacer.gif" width="10" height="20"></td>
+																						<td valign="bottom"><img src="/images/login/password.gif" width="46" height="8" vspace="3"></td>
+																					</tr>
+																					<tr>
+																						<td align="right"><input type="text" name="username" value="" size="15" class="LoginBox"></td>
+																						<td width="10"><img src="/images/spacer.gif" width="10" height="8"></td>
+																						<td><input type="password" name="password" size="15" class="LoginBox"></td>
+																					</tr>
+																					<tr>
+																						<td>&nbsp;</td>
+																						<td width="10"><img src="/images/spacer.gif" width="10" height="8"></td>
+																						<td valign="bottom"><a href="/registration/start.php"><img src="/images/login/button_register.gif" width="62" height="22" hspace="20" vspace="3" border="0"></a></td>
+																					</tr>
+																				</table>
+																			</td>
+																			<td width="28" valign="top">
+																				<table width="28" border="0" cellspacing="0" cellpadding="0">
+																					<tr>
+																						<td><img src="/images/spacer.gif" width="1" height="17"></td>
+																					</tr>
+																					<tr>
+																						<td><input type="image" src="/images/login/button_go.gif" alt="Login" width="28" height="28" border="0"></td>
+																					</tr>
+																				</table>
+																			</td>
+																		</tr>
+																		<input type="hidden" name="login" value="process">
+																																				</form>
+																	</table>
+																						</td>
+															</tr>
+														</table>
+													</td>
+												</tr>
+												<tr>
+													<td width="411" height="376" align="right" valign="bottom" bgcolor="#BDCDC6">
+														<table width="100%" border="0" cellspacing="0" cellpadding="0">
+															<tr>
+																<td><img src="/images/spacer.gif" width="1" height="375"></td>
+															</tr>
+															<tr>
+																<td><img src="/images/inner_corners.gif" width="583" height="10"></td>
+															</tr>
+														</table>
+													</td>
+													<td width="55" valign="top"><img src="/images/rt_side.gif" width="55" height="385" border="0"></td>
+												</tr>
+												<tr>
+													<td bgcolor="#BDCDC6"><img src="/images/bottom.gif" width="583" height="121"></td>
+													<td valign="top"><img src="/images/rt_side_lower.gif" width="55" height="121" border="0"></td>
+												</tr>
+											</table>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+					
+					<div id="content" style="position:absolute; z-index:1; left: 285px; top: 91px; width: 577px; height: 315px; visibility: hidden;">
+									<table width="577" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td><img src="/images/content_top.gif" width="577" height="11"></td>
+					</tr>
+					<tr>
+						<td align="center" bgcolor="#63769C">
+							<table width="575" border="0" cellspacing="0" cellpadding="0">
+								<tr>
+									<td bgcolor="#EDF3F0" align="center">
+				
+
+
+<table width="575" border="0" cellspacing="0" cellpadding="0" align="center">
+  <tr>
+  	<td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td width="2"><img src="../../images/spacer.gif" width="2" height="1"></td>
+              <td><img src="../../images/about/tour/citysmarts_on.gif" width="69" height="21" border="0" name="smarts"><a href="tour_html_sims_01.php" onMouseOver='mysims.src="../../images/about/tour/mysims_on.gif"' 				onMouseOut='mysims.src="../../images/about/tour/mysims_off.gif"'><img src="../../images/about/tour/mysims_off.gif" width="67" height="21" border="0" 				name="mysims"></a><a href="tour_html_disasters_01.php" onMouseOver='disasters.src="../../images/about/tour/disasters_on.gif"' 				onMouseOut='disasters.src="../../images/about/tour/disasters_off.gif"'><img src="../../images/about/tour/disasters_off.gif" width="67" height="21" border="0" 				name="disasters"></a><a href="tour_html_dispatch_01.php" onMouseOver='dispatch.src="../../images/about/tour/dispatch_on.gif"' 				onMouseOut='dispatch.src="../../images/about/tour/dispatch_off.gif"'><img src="../../images/about/tour/dispatch_off.gif" width="67" height="21" border="0" 				name="dispatch"></a><a href="tour_html_alive_01.php" onMouseOver='alive.src="../../images/about/tour/alive_on.gif"' 				onMouseOut='alive.src="../../images/about/tour/alive_off.gif"'><img src="../../images/about/tour/alive_off.gif" width="67" height="21" border="0" name="alive"></a><a 				href="tour_html_nightday_01.php" onMouseOver='nightday.src="../../images/about/tour/nightday_on.gif"' onMouseOut='nightday.src="../../images/about/tour/nightday_off.gif"'><img 				src="../../images/about/tour/nightday_off.gif" width="68" height="21" border="0" name="nightday"></a><a href="tour_html_regions_01.php" 				onMouseOver='regions.src="../../images/about/tour/regions_on.gif"' onMouseOut='regions.src="../../images/about/tour/regions_off.gif"'><img 				src="../../images/about/tour/regions_off.gif" width="64" height="21" border="0" name="regions"></a><img src="../../images/about/tour/tour_spacer.gif" width="34" 				height="21"><a href="flash.php" onMouseOver='flash.src="../../images/about/tour/flash_on.gif"' 				onMouseOut='flash.src="../../images/about/tour/flash_off.gif"'><img src="../../images/about/tour/flash_off.gif" width="65" height="21" border="0" 				name="flash"></a></td>
+        </tr>
+      </table></td>
+  </tr>
+  <tr>
+    <td align="right"><img src="../../images/about/screens_box_top.gif" width="575" height="9" hspace="0" vspace="0" border="0"></td>
+  </tr>
+  <tr>
+    <td>
+	  <table width="557" border="0" align="center" cellpadding="0" cellspacing="0">
+        <tr>
+		  <!--the image below must be 2 pixels smaller than the table height--->
+          <td height="248"><img src="../../images/about/tour/tour_smarts_screenshot_02.jpg" width="575" height="246"></td>
+        </tr>
+      </table>
+	</td>
+  </tr>
+  <tr>
+    <td height="2"><img src="../../images/about/tour/tour_pic_bottom.gif" width="575" height="2"></td>
+  </tr>
+  <tr>
+    <td height="22" align="left" valign="middle" background="../../images/about/tour/tour_title_background.gif" class="Title"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td width="10"><img src="../../images/spacer.gif" width="10" height="8"></td>
+          <td><strong>Want a successful city?  That depends on you.</strong></td>
+          <td width="10"><img src="../../images/spacer.gif" width="10" height="8"></td>
+          <td width="23"><a href="tour_html_smarts_01.php" onMouseOver='left.src="../../images/about/tour/arrow_left_on.gif"' onMouseOut='left.src="../../images/about/tour/arrow_left_off.gif"'><img src="../../images/about/tour/arrow_left_off.gif" width="23" height="20" vspace="1" border="0" alt="Previous" name="left"></a></td>
+          <td width="5"><img src="../../images/spacer.gif" width="5" height="8"></td>
+          <td width="23"><a href="tour_html_smarts_03.php" onMouseOver='right.src="../../images/about/tour/arrow_right_on.gif"' onMouseOut='right.src="../../images/about/tour/arrow_right_off.gif"'><img src="../../images/about/tour/arrow_right_off.gif" width="23" height="20" vspace="1" border="0" alt="Next" name="right"></a></td>
+        </tr>
+      </table>
+      
+    </td>
+  </tr>
+  <tr>
+    <td background="../../images/about/tour/page_box_background.gif">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td width="30"><img src="../../images/spacer.gif" width="30" height="8"></td>
+          <td>Law and order will keep the crime rate down (as will good schools!), 
+            but if you don't tend to it, vandalism will run rampant in your city 
+            streets.</td>
+          <td width="30"><img src="../../images/spacer.gif" width="30" height="8"></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td height="8"><img src="../../images/about/tour/page_box_bottom.gif" width="575" height="8"></td>
+  </tr>
+</table>
+
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td><img src="/images/content_bottom.gif" width="577" height="11"></td>
+					</tr>
+				</table>
+											<br>
+							<br>
+							<br>
+							<br>
+							<br>
+							<br>
+													<br>
+						<table width="640" border="0" cellspacing="0" cellpadding="0">
+							<tr>
+								<td align="center"><a href="http://www.maxis.com" target="_new"><img src="/images/footers/maxislogo.gif" width="86" height="50" alt="Maxis" border="0"></a>
+								<a href="http://www.thesims.com" target="_new"><img src="/images/footers/sims_megadeluxe.gif" border="0" alt="The Sims Deluxe Edition"></a>
+								<a href="http://www.thesims2.com" target="_new"><img src="/images/footers/sims2logo.gif" border="0" alt="The Sims 2"></a>
+								<a href="http://simcity3000unlimited.ea.com" target="_new"><img src="/images/footers/sc3logo.gif" width="120" height="50" border="0" alt="SimCity 3000 Unlimited"></a>
+								<a href="http://www.thesimsonline.com" target="_new"><img src="/images/footers/tsologo.gif" width="67" height="50" border="0" alt="The Sims Online"></a>
+								<a href="http://www.urbzsims.com" target="_new"><img src="/images/footers/urbz_logo.gif" border="0" alt="The Urbz"></a>
+								<a href="http://www.ea.com" target="_new"><img src="/images/footers/eagames_logo.gif" width="50" height="50" border="0" alt="EA"></a></td>
+							</tr>
+							<tr>
+								<td align="center"><a href="http://www.esrb.com" target="_new"><img src="/images/footers/esrbe.gif" width="48" height="68" hspace="35" vspace="10" border="0" alt="Everyone"></a><a href="http://www.ea.com/global/legal/privacy.jsp" target="_new"><img src="/images/footers/Priv.jpg" width="116" height="43" hspace="35" vspace="10" border="0" alt="Privacy Policy"></a></td>
+							</tr>
+							<tr>
+								<td align="center" class="LegalFooter">
+									<p>&copy; 2006 Electronic Arts Inc. All rights reserved.<br>
+									<a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">Legal Notices</a> | <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a> | <a href="http://www.ea.com/global/legal/privacy.jsp" target="_blank">Privacy Policy</a></p>
+								</td>
+							</tr>
+						</table>
+						<br>
+						<br>
+											</div>
+					
+					<div id="menuButton1" class="MenuPart">
+						<img src="/images/nav/home_button_off.gif" width="65" height="39" border="0">
+					</div>
+					
+					<div id="menuButton2" class="MenuPart">
+						<img src="/images/nav/about_button_on.gif" width="65" height="39" border="0">
+					</div>
+					
+					<div id="menuButton3" class="MenuPart">
+						<img src="/images/nav/tipstricks_button_off.gif" width="65" height="39" border="0">
+					</div>
+					
+					<div id="menuButton4" class="MenuPart">
+						<img src="/images/nav/community_button_off.gif" width="65" height="39" border="0">
+					</div>
+					
+					<div id="menuButton5" class="MenuPart">
+						<img src="/images/nav/coolstuff_button_off.gif" width="65" height="39" border="0">
+					</div>
+					
+					<div id="menuButton6" class="MenuPart">
+						<img src="/images/nav/play_button_off.gif" width="65" height="39" border="0">
+					</div>
+					
+					<div id="menuButton7" class="MenuPart">
+						<img src="/images/nav/exchange_button_off.gif" width="65" height="39" border="0">
+					</div>
+					
+					<div id="menuButton8" class="MenuPart">
+						<img src="/images/nav/help_button_off.gif" width="65" height="39" border="0">
+					</div>
+					
+					<div class="MenuPart" id="menu2">
+						<table border="0" cellspacing="0" cellpadding="0">
+							<tr>
+							<td valign="top"><img src="/images/nav2/loop_about.gif" id="menu2_loop" width="140" height="50" vspace="10" border="0"></td>
+							<td>
+							  <table border="0" cellspacing="0" cellpadding="0" height="10">
+								<tr>
+								  <td height="10" align="left"><img src="/images/nav2/secondary_top.gif" width="100" height="13" border="0"></td>
+								</tr>
+								<tr>
+								  <td colspan="3">
+								    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/secondary_bg.gif" width="100">
+
+					              <TR>
+					                <TD class=SecondaryMenu id=menuButton2_1 align="center">What is <br>SimCity 4?</TD></TR>
+					              <TR>
+								  	<TD class=SecondaryMenu id=menuButton2_3 align="center">What is <br>Rush Hour?</TD></TR>
+					              <TR>
+					                <TD class=SecondaryMenu id=menuButton2_2><a href="/about/simcityweb/simcityweb.php" class="menulink1">What is SimCity.com?</a></TD>
+								  </TR>
+								  <TR>
+					                <TD class=SecondaryMenu id=menuButton2_2><a href="http://www.eamobile.com/Web/Catalog/US/en/game/mobile/ProductDetailOverviewView/genre-1099517234372/product-25102" class="menulink1" target="_new">What is SimCity Mobile?</a></TD>
+								  </TR>
+									</table>
+								  </td>
+								</tr>
+								<tr>
+								  <td align="left"><img src="/images/nav2/secondary_bottom.gif" width="100" height="13" border="0"></td>
+								</tr>
+							  </table>
+							</td>
+						  </tr>
+						</table>
+					</div>
+					
+					<div id="menu2_1" class="MenuPart">
+						    <table border="0" cellspacing="0" cellpadding="0">
+							  <tr>
+								<td rowspan="8" valign="top"><img src="/images/nav2/cross_bar.gif" width="15" height="22" border="0" vspace="20" id="menu2_1_connector"></td>
+								<td>
+								  <table border="0" cellspacing="0" cellpadding="0">
+									<tr>
+									  <td height="10" align="left"><img src="/images/nav2/tertiary_top.gif" width="131" height="12" border="0"></td>
+									</tr>
+									<tr>
+									  <td>
+									    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/tertiary_bg.gif" width="131">
+										  <tr>
+											<td class="TertiaryMenu"><a href="/about/simcity4/overview.php" class="menulink2">Overview</a></td>
+										  </tr>
+										  <tr>
+											<td class="TertiaryMenu"><a href="/about/simcity4/media_buzz.php" class="menulink2">Media Buzz</a></td>
+										  </tr>
+										  <tr>
+											<td class="TertiaryMenu"><a href="/about/inside_scoop/index.php" class="menulink2">Inside Scoop</a></td>
+										  </tr>
+										  <tr>
+										    <td class="TertiaryMenu"><a href="/about/simcity4/screenshots.php" class="menulink2">Screenshots</a></td>
+										  </tr>
+										  <tr>
+										    <td class="TertiaryMenu"><a href="/about/simcity4/videos_01.php" class="menulink2">Videos</a></td>
+										  </tr>
+										  <tr>
+										  	<td class="TertiaryMenu"><a href="/about/simcity4/flash.php" class="menulink2">Animated Tour</a></td>
+										  </tr>
+										  <tr>
+										    <td class="TertiaryMenu"><a href="/about/simcity4/tour_html_smarts_01.php" class="menulink2">Picture Tour</a></td>
+										  </tr>
+									    </table>
+									  </td>
+								    </tr>
+									<tr>
+								  	  <td><img src="/images/nav2/tertiary_bottom.gif" width="131" height="12" border="0"></td>
+								    </tr>
+							      </table>
+								</td>
+							  </tr>
+							</table>
+					</div>
+					
+					<div id="menu2_3" class="MenuPart">
+						    <table border="0" cellspacing="0" cellpadding="0">
+							  <tr>
+								<td rowspan="8" valign="top"><img src="/images/nav2/cross_bar.gif" width="15" height="22" border="0" vspace="20" id="menu2_3_connector"></td>
+								<td>
+								  <table border="0" cellspacing="0" cellpadding="0">
+									<tr>
+									  <td height="10" align="left"><img src="/images/nav2/tertiary_top.gif" width="131" height="12" border="0"></td>
+									</tr>
+									<tr>
+									  <td>
+									    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/tertiary_bg.gif" width="131">
+										  <tr>
+											<td class="TertiaryMenu"><a href="/about/rushhour/overview.php" class="menulink2">Overview</a></td>
+										  </tr>
+										 	<tr>
+											<td class="TertiaryMenu"><a href="/about/inside_scoop/index_rushhour.php" class="menulink2">Inside Scoop</a></td>
+										  </tr> 
+										  <tr>
+										    <td class="TertiaryMenu"><a href="/about/rushhour/screenshots_ep1.php" class="menulink2">Screenshots</a></td>
+										  </tr>
+										  <tr>
+										    <td class="TertiaryMenu"><a href="/about/rushhour/videos_05.php" class="menulink2">Videos</a></td>
+										  </tr>
+										  <tr>
+										    <td class="TertiaryMenu"><a href="/about/rushhour/media_buzz.php" class="menulink2">Media Buzz</a></td>
+										  </tr>
+									    </table>
+									  </td>
+								    </tr>
+									<tr>
+								  	  <td><img src="/images/nav2/tertiary_bottom.gif" width="131" height="12" border="0"></td>
+								    </tr>
+							      </table>
+								</td>
+							  </tr>
+							</table>
+					</div>
+					
+					<div id="menu4" class="MenuPart">
+					<table border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td valign="top"><img src="/images/nav2/loop_community.gif" name="menu4_loop" id="menu4_loop" width="140" height="50" vspace="57" border="0"></td>
+							<td>
+							  <table border="0" cellspacing="0" cellpadding="0" height="10">
+								<tr>
+								  <td height="10" align="left"><img src="/images/nav2/secondary_top.gif" width="100" height="13" border="0"></td>
+								</tr>
+								<tr>
+								  <td colspan="3">
+								    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/secondary_bg.gif" width="100">
+						              <TR>
+						                <TD class=SecondaryMenu id=menuButton4_1 align="center">Fansites</TD></TR>
+						              <TR>
+						                <TD class=SecondaryMenu id=menuButton4_2><a href="/bbs/" class="menulink1">BBS</a></TD></TR>
+						              <TR>
+						                <TD class=SecondaryMenu id=menuButton4_3 align="center">Events</TD></TR>
+									  <TR>
+						                <TD class=SecondaryMenu id=menuButton4_4><a href="/community/international.php" class="menulink1">International Sites</a></TD></TR>
+									</table>
+								  </td>
+								</tr>
+								<tr>
+								  <td align="left"><img src="/images/nav2/secondary_bottom.gif" width="100" height="13" border="0"></td>
+								</tr>
+							  </table>
+							</td>
+						  </tr>
+						</table>
+					</div>
+					
+					<div id="menu4_1" class="MenuPart">
+				        <table border="0" cellspacing="0" cellpadding="0">
+						  <tr>
+							<td rowspan="8" valign="top"><img src="/images/nav2/cross_bar.gif" width="15" height="22" border="0" vspace="20" id="menu4_1_connector"></td>
+							<td>
+							  <table border="0" cellspacing="0" cellpadding="0">
+								<tr>
+								  <td height="10" align="left"><img src="/images/nav2/tertiary_top.gif" width="131" height="12" border="0"></td>
+								</tr>
+								<tr>
+								  <td>
+								    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/tertiary_bg.gif" width="131">
+									  <tr>
+										<td class="TertiaryMenu"><a href="/community/fansites/fansites.php" class="menulink2">Fansite Directory</a></td>
+									  </tr>
+									  <tr>
+										<td class="TertiaryMenu"><a href="/community/fansites/fansites_kit.php" class="menulink2">Fansite Kit</a></td>
+									  </tr>
+								    </table>
+								  </td>
+							    </tr>
+								<tr>
+							  	  <td><img src="/images/nav2/tertiary_bottom.gif" width="131" height="12" border="0"></td>
+							    </tr>
+						      </table>
+							</td>
+						  </tr>
+						</table>
+					</div>
+					
+					<div id="menu4_3" class="MenuPart">
+						<table border="0" cellspacing="0" cellpadding="0">
+						  <tr>
+							<td rowspan="8" valign="top"><img src="/images/nav2/cross_bar.gif" width="15" height="22" border="0" vspace="20" id="menu4_3_connector"></td>
+							<td>
+							  <table border="0" cellspacing="0" cellpadding="0">
+								<tr>
+								  <td height="10" align="left"><img src="/images/nav2/tertiary_top.gif" width="131" height="12" border="0"></td>
+								</tr>
+								<tr>
+								  <td>
+								    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/tertiary_bg.gif" width="131">
+								 <!-- <tr>
+										<td class="TertiaryMenu"><a href="/community/fansites/fansites.php" class="menulink2">Current Chat Events</a></td>
+									  </tr>-->
+									  <tr>
+										<td class="TertiaryMenu"><a href="/community/events/chat_archive.php" class="menulink2">Chat Archive</a></td>
+									  </tr>
+								  <!--<tr>
+										<td class="TertiaryMenu"><a href="/community/fansites/fansites_kit.php" class="menulink2">Current Contests</a></td>
+									  </tr>	-->	
+									  <tr>
+										<td class="TertiaryMenu"><a href="/community/events/contestarchive.php" class="menulink2">Contest Archive</a></td>
+									  </tr>
+								    </table>
+								  </td>
+							    </tr>
+								<tr>
+							  	  <td><img src="/images/nav2/tertiary_bottom.gif" width="131" height="12" border="0"></td>
+							    </tr>
+						      </table>
+							</td>
+						  </tr>
+						</table>
+					</div>
+					
+					<div id="menu5" class="MenuPart">
+						<table border="0" cellspacing="0" cellpadding="0">
+						  <tr>
+							<td valign="top"><img src="/images/nav2/loop_coolstuff.gif" name="menu5_loop" id="menu5_loop" width="140" height="50" vspace="58" border="0"></td>
+							<td>
+							  <table border="0" cellspacing="0" cellpadding="0" height="10">
+								<tr>
+								  <td height="10" align="left"><img src="/images/nav2/secondary_top.gif" width="100" height="13" border="0"></td>
+								</tr>
+								<tr>
+								  <td colspan="3">
+								    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/secondary_bg.gif" width="100">
+						              <TR>
+						                <TD class=SecondaryMenu id=menuButton5_1 align="center">Tools</TD>
+									  </TR>
+						              <TR>
+						                <TD class=SecondaryMenu id=menuButton5_2 align="center">Downloads</TD>
+									  </TR>
+									</table>
+								  </td>
+								</tr>
+								<tr>
+								  <td align="left"><img src="/images/nav2/secondary_bottom.gif" width="100" height="13" border="0"></td>
+								</tr>
+							  </table>
+							</td>
+						  </tr>
+						</table>
+					</div>
+					
+					<div id="menu5_1" class="MenuPart">
+						<table border="0" cellspacing="0" cellpadding="0">
+						  <tr>
+							<td rowspan="8" valign="top"><img src="/images/nav2/cross_bar.gif" width="15" height="22" border="0" vspace="20" id="menu5_1_connector"></td>
+							<td>
+							  <table border="0" cellspacing="0" cellpadding="0">
+								<tr>
+								  <td height="10" align="left"><img src="/images/nav2/tertiary_top.gif" width="131" height="12" border="0"></td>
+								</tr>
+								<tr>
+								  <td>
+								    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/tertiary_bg.gif" width="131">
+									 <tr>
+										<td class="TertiaryMenu"><a href="/coolstuff/bat/index.php" class="menulink2">Building Architect Tool (B.A.T.)</a></td>
+									  </tr>
+									  <tr>
+										<td class="TertiaryMenu"><a href="/coolstuff/terrain/terrain_01.php" class="menulink2">Terrain Generator</a></td>
+									  </tr>
+								      <tr>
+										<td class="TertiaryMenu"><a href="/coolstuff/loteditor/loteditortool_01.php" class="menulink2">Lot Editor</a></td>
+									  </tr>	
+									 </table>
+								  </td>
+							    </tr>
+								<tr>
+							  	  <td><img src="/images/nav2/tertiary_bottom.gif" width="131" height="12" border="0"></td>
+							    </tr>
+						      </table>
+							</td>
+						  </tr>
+						</table>
+					</div>
+					
+					<div id="menu5_2" class="MenuPart">
+						<table border="0" cellspacing="0" cellpadding="0">
+						  <tr>
+							<td rowspan="8" valign="top"><img src="/images/nav2/cross_bar.gif" width="15" height="22" border="0" vspace="20" id="menu5_2_connector"></td>
+							<td>
+							  <table border="0" cellspacing="0" cellpadding="0">
+								<tr>
+								  <td height="10" align="left"><img src="/images/nav2/tertiary_top.gif" width="131" height="12" border="0"></td>
+								</tr>
+								<tr>
+								  <td>
+								    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/tertiary_bg.gif" width="131">
+								 	  <tr>
+										<td class="TertiaryMenu"><a href="/coolstuff/landmarks/index.php" class="menulink2">Landmarks & Props</a></td>
+									  </tr>
+									  <tr>
+										<td class="TertiaryMenu"><a href="/coolstuff/citiesregions/index.php" class="menulink2">Cities and Regions</a></td>
+									  </tr>		
+									  <tr>
+										<td class="TertiaryMenu"><a href="/coolstuff/wallpaper/wallpapers.php" class="menulink2">Wallpapers</a></td>
+									  </tr> 
+									  <tr>
+										<td class="TertiaryMenu"><a href="/coolstuff/screensavers/screensavers.php" class="menulink2">ScreenSavers</a></td>
+									  </tr>
+									  <tr>
+										<td class="TertiaryMenu"><a href="/coolstuff/manuals/index.php" class="menulink2">Manuals</a></td>
+									  </tr>
+									  <tr>
+										<td class="TertiaryMenu"><a href="/coolstuff/music_index.php" class="menulink2">Music</a></td>
+									  </tr>
+								    </table>
+								  </td>
+							    </tr>
+								<tr>
+							  	  <td><img src="/images/nav2/tertiary_bottom.gif" width="131" height="12" border="0"></td>
+							    </tr>
+						      </table>
+							</td>
+						  </tr>
+						</table>
+					</div>
+				
+					<div id="menu6" class="MenuPart">
+					<table border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td valign="top"><img src="/images/nav2/loop_play.gif" name="menu6_loop" id="menu6_loop" width="140" height="50" vspace="9" border="0"></td>
+							<td>
+							  <table border="0" cellspacing="0" cellpadding="0" height="10">
+								<tr>
+								  <td height="10" align="left"><img src="/images/nav2/secondary_top.gif" width="100" height="13" border="0"></td>
+								</tr>
+								<tr>
+								  <td colspan="3">
+								    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/secondary_bg.gif" width="100">
+						              <TR>
+						                <TD class=SecondaryMenu id=menuButton6_1 align="center"><a href="/play/waterskichallenge.php" class="menulink1">Waterski Challenge</a></TD>
+									  </TR>
+						              <TR>
+						                <TD class=SecondaryMenu id=menuButton6_2 align="center"><a href="/scape/index.php" class="menulink1">SimCityscape</a></TD>
+									  </TR>
+						              <TR>
+						                <TD class=SecondaryMenu id=menuButton6_1 align="center"><a href="/play/simcity_classic.php" class="menulink1">SimCity Classic</a></TD>
+									  </TR>
+									</table>
+								  </td>
+								</tr>
+								<tr>
+								  <td align="left"><img src="/images/nav2/secondary_bottom.gif" width="100" height="13" border="0"></td>
+								</tr>
+							  </table>
+							</td>
+						  </tr>
+						</table>
+					</div>
+					
+					<div id="menu8" class="MenuPart">
+					<table border="0" cellspacing="0" cellpadding="0">
+						  <tr>
+							<td valign="top"><img src="/images/nav2/loop_help.gif" name="menu8_loop" id="menu8_loop" width="140" height="50" vspace="8" border="0"></td>
+							<td>
+							  <table border="0" cellspacing="0" cellpadding="0" height="10">
+								<tr>
+								  <td height="10" align="left"><img src="/images/nav2/secondary_top.gif" width="100" height="13" border="0"></td>
+								</tr>
+								<tr>
+								  <td colspan="3">
+								    <table border="0" cellspacing="0" cellpadding="5" background="/images/nav2/secondary_bg.gif" width="100">
+						              <tr>
+						                <td class=SecondaryMenu id=menuButton6_2 align="center"><a href="/update/index.php" class="menulink1">Update</a></TD>
+									  </tr>
+						              <tr>
+						                <td class=SecondaryMenu id=menuButton6_1 align="center"><a href="/help/sitemap.php" class="menulink1">Sitemap</a></TD>
+									  </tr>
+									  <tr>
+						                <td class=SecondaryMenu id=menuButton6_1 align="center"><a href="/help/help.php" class="menulink1">Help</a></TD>
+									  </tr>
+									  <!-- <tr>
+						                <td class=SecondaryMenu id=menuButton6_1 align="center"><a href="/help/knowledgebase.php" class="menulink1">Knowledge Base</a></TD>
+									  </tr> -->
+									</table>
+								  </td>
+								</tr>
+								<tr>
+								  <td align="left"><img src="/images/nav2/secondary_bottom.gif" width="100" height="13" border="0"></td>
+								</tr>
+							  </table>
+							</td>
+						  </tr>
+						</table>
+					</div>
+					
+					<div id="menuButton1_hi" class="MenuPart">
+					<img src="/images/nav2/loop_home_end.gif" width="140" height="50" border="0">
+					</div>
+					
+					<div id="menuButton3_hi" class="MenuPart">
+					<img src="/images/nav2/loop_tipstricks_end.gif" width="140" height="50" border="0">
+					</div>
+					
+					<div id="menuButton7_hi" class="MenuPart">
+					<img src="/images/nav2/loop_exchange_end.gif" width="140" height="50" border="0">
+					</div>
+					
+					
+					<div id="tickerMsg1" class="TickerPanel">
+					<!---<b>Explore a Maxis created Region in <a href="/coolstuff/citiesregions/index.php" class="Link">City and Region Downloads</a></b>
+					</div>
+					<!---<b>Missed our last chat event? Read transcripts in the <a href="../community/events/chat_archive.php" class="Link">Chat Archive</a></b>
+					</div>--->
+					<b>Make your city noteworthy with <a href="/coolstuff/landmarks/index.php" class="Link">Landmarks & Props</a>!</b>
+					</div>
+					
+					<div id="tickerMsg2" class="TickerPanel">
+					<b>Improve your games performance with the<a href="../patch/index.php" class="Link"><font color="#FF0000"> SimCity™ 4 Update!</font></a></b>
+					</div>
+					
+					<!--div id="tickerMsg3" class="TickerPanel">
+					<b>See what the SimCity™ Community is doing in <a href="../community/fansites/fansites.php" class="Link">Fansites</a></b>
+					</div -->
+					<div id="tickerMsg3" class="TickerPanel">
+					<b>Grab new cities in <a href="../scape/" class="Link" target="_blank">SimCityscape™!</font></a></b>
+					</div>
+					
+					<div id="tickerMsg4" class="TickerPanel">
+					<b>Having Problems With Your City? <a href="../help/faq.php" class="Link">Try the SimCity 4 FAQ</a></b>
+					</div>
+							</body>
+		</html>
+		
+
