@@ -1,0 +1,114 @@
+<!DOCTYPE html public "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+	<TITLE>Creating Custom Props 1</TITLE><LINK rel="stylesheet" href="../../../mainstyle.css">
+	<SCRIPT SRC="../../../code/copyright.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/sharednav.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/banner.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">// change the image xsImageName to the xsImageSrc
+		function changeImages(xsImageName, xsImageSrc) {
+			if (document.images && (preloadFlag == true)) {
+				//alert("Image name = " + xsImageName + " ,Changed image = " + xsImageSrc);
+				document.images[xsImageName].src = xsImageSrc;
+			}
+		}
+
+		// declares a new image
+		function newImage(xsSrc) {
+			if (document.images) {
+				voTheImage = new Image();
+				voTheImage.src = xsSrc;
+				return voTheImage;
+			}
+		}
+
+		var preloadFlag = false;
+		function preloadRollImages() {
+			if (document.images) {
+				// these variables never get used - just used for preloading
+				tipsbtnimage = newImage("images/local/tipspicbtnroll.gif");
+				preloadFlag	 = true;
+			}
+		}
+	</SCRIPT>
+</HEAD>
+<BODY bgcolor="white" onLoad='setLeftNav("tips", 2);preloadRollImages();'>
+<!-- the master table (3 rows x 1 col) -->
+<TABLE width="610" border="0" cellspacing="0" cellpadding="0">
+	<!------------------------------ ROW 1 (Banner) -------------------------------------->
+	
+			<!-- Begin banner row-->
+		<tr>
+			<SCRIPT LANGUAGE="JavaScript">writeBannerHTML(2);</SCRIPT>
+		</tr>
+		<!-- End banner row -->
+
+		<!------------------------------ ROW 2 (Spacer) -------------------------------------->
+	<TR>
+		<TD>&nbsp;</TD>
+	</TR><!------------------------------ ROW 3 (Content) -------------------------------------->
+	<TR>
+		<TD><!----------------- content layout table, 2 rows x 3 cols ----------------->
+			<table border="0" cellpadding="0" cellspacing="0">
+					<tr>
+						<td colspan="3"><!-- header image --><IMG height=24 src="images/local/sc3ktipsheader.gif" width=566></td>
+					</tr>
+					<tr>
+						<td valign="top"><!-- vertical line  --><IMG border=0 height=255 src="../../../images/global/longthickline.gif" width=2></td>
+						<td valign="top"><!-- spacer --><IMG border=0 height=1 src="../../../images/global/onepixel.gif" width=25></td>
+						<td valign="top">
+							<!------------ content sub table, 10 rows x 3 cols ------------>
+							<table border="0" cellpadding="0" cellspacing="0">
+								<tr><!-- spacer, row 1 -->
+									<td colspan="3"><IMG border=0 height=20 src="../../../images/global/onepixel.gif" width=1></td>
+								</tr>
+								<tr><!-- content sub table, row 2 -->
+									<td valign="top"><!-- table - image - 2 rows x 1 col -->
+										<table border="0" cellpadding="0" cellspacing="0">
+											<tr>
+												<td valign="top"><IMG border=0 height=122 src="images/local/details.jpg" width=183></td>
+											</tr>
+											
+										</table><!-- end image table -->
+									</td>
+									<td valign="top"><IMG border=0 height=1 src="../../../images/global/onepixel.gif" width=25></td>
+									<td valign="top">
+<P><SPAN class="GlobalText"><B>Creating Custom Props For BA Plus</B></SPAN></P>
+<P>So, you are interested in creating custom props for the Building Architect?  Great!  The props feature is a very powerful and flexible way to enhance your building, making ANYTHING possible.  All you'll need is a basic graphics editing program and a lot of patience and willpower - creating good props is not easy!</P>
+
+<p><SPAN class="GlobalText"><B>What Is A Prop?</B></SPAN></p>
+ 
+<P>Props, as you know from the BA Plus, are objects that you can place around your BA block constructions.  They have infinitely more detail than block buildings, and you can see them from all sides.</P>
+<P>
+<SPAN class="GlobalText"><B>Quick Start</B></SPAN></P>
+<P>Actually, props are simply sets of flat images - usually called "sprites" - and by specifying a series of images you can give the illusion of rotating them.  To create a prop, you need to create an image of the object from four positions and then create a special text file - called a .met file - for defining the prop's attributes.</P>
+
+<IMG height=97 src="images/global/prop1pic1.jpg" width=400>
+
+<p><B>Three Approaches</B></p>
+<p>These tips give you three ways that you might go about creating custom props.</p>
+<ul>
+<li>The easiest way would be to take SimCity 3000 Unlimited snapshots and crop the items you want to use a BA Plus props in an image editor.   This approach will be limited to what already appears in the game but there is plenty to choose from there.<br><A href="ccp2.phtml">Creating Custom Props 2</A>
+<li>You can also paint your own from scratch, or modifying images copied from elsewhere.  This is the most flexible yet probably the most difficult method from making custom props.  I hope you are an artist!<br><A href="ccp3.phtml">Creating Custom Props 3</A>
+<li>The way we at Maxis make props is to use a 3D modeling tool.  We simply render the model from the correct angles in the right lighting and we are guaranteed to get a prop that looks like it belongs in the game.<br><A href="ccp4.phtml">Creating Custom Props 4</A></li>
+</ul>
+<p>The articles above make reference to a template file which can be downloaded here.
+<a href="../../../simexchange/downloads/bat_plus_template/template.zip">Template Zip File - 101k</a> 
+              </p>
+                  <P><B>The .bld File</B></P>
+<p>One final word about custom props in the BA:  Like all custom art on buildings, including paints and details, custom props images are saved in the actual building .bld file.  This is so that others can use your building with your props after downloading it from the Building Exchange.  Therefore, when you apply custom props to a building, the file size of the building .bld file starts to quickly grow, and it may get really large if you start to use a lot of custom props.   So don't be surprised if you one day find yourself dealing with mega-byte sized buildings!</p>
+<p><A href="../tips/index.phtml">Back</A></p>
+								</td>
+							</tr>
+						</table><!-- end content sub table -->
+					</td>
+				</tr>
+			</table><!-- end content layout table -->
+		</TD>
+	</TR>
+</TABLE><!-- end master table -->
+<SCRIPT language="Javascript">writeCopyright("basic", 2);
+</SCRIPT>
+</BODY>
+</HTML>
+

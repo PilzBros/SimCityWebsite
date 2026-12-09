@@ -1,0 +1,134 @@
+<html>
+
+	<head>
+		<title>navbar</title>
+		
+<script language="Javascript">
+var selectedItem = "none";
+var preloadFlag = false;
+
+//!!!!!!!!!!! NOTE! Any changes to these functions must be made in the guidenavbar.html also 
+function navClick(xsWhich) {
+	if(xsWhich!=selectedItem){
+		// set some variables. 
+		vsOldSelectedItem = selectedItem;
+		selectedItem      = "none" // needed because "home" on is not the "roll" state. 
+	
+		// turn the old one off
+		changeImages(vsOldSelectedItem, "images/local/" + vsOldSelectedItem + "off.gif");
+
+		selectedItem = xsWhich;
+	}
+	
+	// go the page in the content frame
+	switch(xsWhich) {
+		case "exchange":
+			vsURL = "../simexchange/home/mainreg.phtml";
+			break;
+		default:
+			vsURL = "../simexchange/" + xsWhich + "/index.phtml";		
+	}
+	
+	parent.content.document.location = vsURL;
+}
+
+// declares a new image
+function newImage(xsSrc) {
+	if (document.images) {
+		voTheImage = new Image();
+		voTheImage.src = xsSrc;
+		return voTheImage;
+	}
+}
+
+// change the image xsImageName to the xsImageSrc
+function changeImages(xsImageName, xsImageSrc) {
+	if (document.images && (preloadFlag == true)) {
+		if(xsImageName != selectedItem && xsImageName!="none") {
+			document.images[xsImageName].src = xsImageSrc;
+		}
+	}
+}
+
+function preloadRollImages() {
+	if (document.images) {
+		//just used for preloading
+		newImage("images/local/homeroll.gif");
+		newImage("images/local/exchangeroll.gif");
+		newImage("images/local/buildingsroll.gif");
+		newImage("images/local/citiesroll.gif");
+		newImage("images/local/contestsroll.gif");
+		newImage("images/local/downloadsroll.gif");
+		newImage("images/local/scenariosroll.gif");
+		newImage("images/local/toguideroll.gif");
+		preloadFlag = true;
+	}
+}
+</SCRIPT>
+		<link rel="stylesheet" href="../mainstyle.css">
+</head>
+
+	<body bgcolor="white" background="images/local/exchangebg.jpg" onload="preloadRollImages();">
+
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td><a href="../index.phtml" target="_top" 
+					onmouseover='changeImages("home", "images/local/homeroll.gif");' 
+					onmouseout='changeImages("home", "images/local/homeoff.gif");'>
+					<img src="images/local/homeoff.gif" border="0"  name="home" alt="home"></a></td>
+			</tr>
+			<tr>
+				<td><a href="#"
+					onmouseover='changeImages("exchange", "images/local/exchangeroll.gif");' 
+					onmouseout='changeImages("exchange", "images/local/exchangeoff.gif");'
+					onclick='navClick("exchange"); return false;'>
+					<img src="images/local/exchangeoff.gif" border="0" name="exchange" alt="exchange"></a></td>
+			</tr>
+			<tr>
+				<td><a href="#" 
+					onmouseover='changeImages("buildings", "images/local/buildingsroll.gif");' 
+					onmouseout='changeImages("buildings", "images/local/buildingsoff.gif");'
+					onclick='navClick("buildings"); return false;'>
+					<img src="images/local/buildingsoff.gif" border="0" name="buildings" alt="buildings"></a></td>
+			</tr>
+			<tr>
+				<td><a href="#"
+					onmouseover='changeImages("scenarios", "images/local/scenariosroll.gif");' 
+					onmouseout='changeImages("scenarios", "images/local/scenariosoff.gif");'
+					onclick='navClick("scenarios"); return false;'>
+					<img src="images/local/scenariosoff.gif" border="0"  name="scenarios" alt="scenarios"></a></td>
+			</tr>
+			<tr>
+				<td><a href="#"
+					onmouseover='changeImages("cities", "images/local/citiesroll.gif");' 
+					onmouseout='changeImages("cities", "images/local/citiesoff.gif");'
+					onclick='navClick("cities"); return false;'>
+					<img src="images/local/citiesoff.gif" border="0" name="cities" alt="cities"></a></td>
+			</tr>
+			<tr>
+				<td><a href="#"
+					onmouseover='changeImages("downloads", "images/local/downloadsroll.gif");' 
+					onmouseout='changeImages("downloads", "images/local/downloadsoff.gif");'
+					onclick='navClick("downloads"); return false;'>
+					<img src="images/local/downloadsoff.gif" border="0" name="downloads" alt="downloads"></a></td>
+			</tr>
+			<tr>
+				<td><a href="#"
+					onmouseover='changeImages("contests", "images/local/contestsroll.gif");' 
+					onmouseout='changeImages("contests", "images/local/contestsoff.gif");'
+					onclick='navClick("contests"); return false;'>
+					<img src="images/local/contestsoff.gif" border="0" name="contests" alt="contests"></a></td>
+			</tr>
+			<tr>
+				<td><a href="../guide/index.phtml" target="_top"
+					onmouseover='changeImages("toguide", "images/local/toguideroll.gif");' 
+					onmouseout='changeImages("toguide", "images/local/toguideoff.gif");'>
+					<img src="images/local/toguideoff.gif" border="0"  name="toguide" alt="toguide"></a></td>
+			</tr>
+			<tr>
+				<td><img src="images/local/maxis.gif" border="0" alt="Maxis"></td>
+			</tr>
+		</table>
+	</body>
+
+</html>

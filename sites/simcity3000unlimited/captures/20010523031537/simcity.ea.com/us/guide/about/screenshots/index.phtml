@@ -1,0 +1,228 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+	<TITLE>Screenshots</TITLE>
+	<link rel="stylesheet" href="../../../mainstyle.css">
+	<SCRIPT SRC="../../../code/copyright.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/sharednav.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/banner.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">
+		// change the image xsImageName to the xsImageSrc
+		function changeImages(xsImageName, xsImageSrc) {
+			if (document.images && (preloadFlag == true)) {
+				//alert("Image name = " + xsImageName + " ,Changed image = " + xsImageSrc);
+				document.images[xsImageName].src = xsImageSrc;
+			}
+		}
+
+		// declares a new image
+		function newImage(xsSrc) {
+			if (document.images) {
+				voTheImage = new Image();
+				voTheImage.src = xsSrc;
+				return voTheImage;
+			}
+		}
+
+		var preloadFlag = false;
+		function preloadRollImages() {
+			if (document.images) {
+				// these variables never get used - just used for preloading
+				prevroll = newImage("images/local/prevroll.gif");
+				nextroll = newImage("images/local/nextroll.gif");
+				preloadFlag	 = true;
+			}
+		}
+	</SCRIPT>
+
+	<SCRIPT language="Javascript"><!--
+/////////////////// CHANGE THIS TO THE TOTAL OF IMAGES AND THUMBNAILs and the # of # field	
+var gkMaxPics = 20;
+///////////////////
+
+var giCurPic = 1;
+
+function scrollPic(xsDirection) {
+	switch(xsDirection) {
+		case "next":
+			giCurPic = 1 + (giCurPic % gkMaxPics);
+			break;
+		case "prev":
+			giCurPic = 1 + ((giCurPic + (gkMaxPics - 2)) % gkMaxPics);
+			break;
+	}
+	
+	showScreen(giCurPic);
+}
+
+function showScreen(xiWhich) {
+	giCurPic = xiWhich; // this is in case the function is called from the thumbnail click
+	document.ScreenNum.CurPicNum.value = xiWhich;
+	document["screenpic"].src = "images/global/screen" + eval(xiWhich) + ".jpg";
+}
+
+function getNumPics() {
+	return gkMaxPics;
+}
+// -->
+		</SCRIPT>
+
+</HEAD>
+<BODY BGCOLOR="white" onload='setLeftNav("about", 2);preloadRollImages();'>
+
+	<!-- the master table (5 rows x 1 col) -->
+	<table width="610" border="0" cellspacing="0" cellpadding="0">
+
+		<!------------------------------ ROW 1 (Banner) -------------------------------------->
+	
+		<!-- Begin banner row-->
+		<tr>
+			<SCRIPT LANGUAGE="JavaScript">writeBannerHTML(2);</SCRIPT>
+		</tr>
+		<!-- End banner row -->
+
+		<!------------------------------ ROW 2 (Spacer) -------------------------------------->
+
+		<tr>
+			<td>&nbsp;</td>
+		</tr>
+
+		<!------------------------------ ROW 3 (Header and Viewer) -------------------------------------->
+
+		<tr>
+			<td valign="top">
+				<table width="566" border="0" cellpadding="0" cellspacing="0">
+					<tr>
+						<td colspan="5"><!-- header image --><IMG src="images/local/subscreenheader.gif"></td>
+					</tr>
+					<tr>
+						<td valign="top" width="2"><!-- vertical line  --><IMG src="../../../images/global/longthickline.gif"></td>
+						<td width="20"><IMG alt="" height=20 src="../../../images/global/onepixel.gif" width=20></td>
+						<td valign="top" width="359"><!-- table - image -->
+						
+							<!-- Viewer Table -->
+							<table border="0" cellpadding="0" cellspacing="0">
+								<tr>
+									<td width="20"><IMG alt="" height=20 src="../../../images/global/onepixel.gif" width=10></td>
+								</tr>
+								<tr>
+									<td width="359" colspan=4><IMG alt="" height=269 name=screenpic src="images/global/screen1.jpg" width=359></td>
+								</tr>
+								<tr>
+									<td colspan="4"><nobr>
+										<IMG alt="" src="images/global/bottom1.gif"><A href="#"
+									      onclick='scrollPic("prev");return false;' 
+										  onmouseout='changeImages("prev", "images/local/prevoff.gif");'
+										  onmouseover='changeImages("prev", "images/local/prevroll.gif");'><IMG alt=previous border=0 name=prev src="images/local/prevoff.gif"></a><A href="#"
+									      onclick='scrollPic("next");return false;' 
+										  onmouseout='changeImages("next", "images/local/nextoff.gif");'
+										  onmouseover='changeImages("next", "images/local/nextroll.gif");'><IMG alt=next border=0 name=next src="images/local/nextoff.gif"></a><IMG src="images/global/bottom2.gif"></nobr>
+									</td>
+								</tr>
+								<tr>
+									<td align="middle" colspan="3">
+										<form name="ScreenNum">
+											<input name="CurPicNum" size="4" value="1" > of <font face="courier">
+											<script lanugage="Javascript"><!--
+												document.write(getNumPics());
+											// -->
+											</script>
+											</font>
+										</form>
+									</td>
+									<td></td>					
+								</tr>
+							</table>
+
+						</td>
+						<!-- spacer -->
+						<td width="10"><IMG alt="" height=20 src="../../../images/global/onepixel.gif" width=10></td>
+						<!-- text -->
+						<td width="175" valign="top">
+							<font size="-1"><br><br><br><br><br><i>Use the arrows on the viewer to see different screen 
+							shots or click on a thumbnail below to jump directly to that image.</i></font></td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+
+		<!------------------------------ ROW 4 (Spacer) -------------------------------------->
+
+		<tr>
+			<td><IMG height=10 src="../../../images/global/onepixel.gif" width=2></td>
+		</tr>
+
+		<!------------------------------ ROW 5 (Thumbs) -------------------------------------->
+
+		<tr>
+			<td valign="top">
+			<!-- THUMBNAIL TABLE -->
+				<table border="0" cellpadding="0" cellspacing="0">
+					<tr>
+						<td><IMG height=10 src="../../../images/global/onepixel.gif" width=20></td>
+						<td><table bordercolor="#333399" border="1" cellpadding="8" cellspacing="2">
+								<tr bgcolor="#ccccdd">
+									<td align="middle"><A href="javascript:showScreen(1);"><IMG alt="Screen 1" border=0 height=38 src="images/global/thumb1.jpg" width=50 ><br>
+										1</a></td>
+									<td align="middle"><A href="javascript:showScreen(2);"><IMG alt="Screen 2" border=0 height=38 src="images/global/thumb2.jpg" width=50 ><br>
+										2</a></td>
+									<td align="middle"><A href="javascript:showScreen(3);"><IMG alt="Screen 3" border=0 height=38 src="images/global/thumb3.jpg" width=50 ><br>
+										3</a></td>
+									<td align="middle"><A href="javascript:showScreen(4);"><IMG alt="Screen 4" border=0 height=38 src="images/global/thumb4.jpg" width=50 ><br>
+										4</a></td>
+									<td align="middle"><A href="javascript:showScreen(5);"><IMG alt="Screen 5" border=0 height=38 src="images/global/thumb5.jpg" width=50 ><br>
+										5</a></td>
+								</tr>
+								<tr bgcolor="#ccccdd">
+									<td align="middle"><A href="javascript:showScreen(6);"><IMG alt="Screen 6" border=0 height=38 src="images/global/thumb6.jpg" width=50 ><br>
+										6</a></td>
+									<td align="middle"><A href="javascript:showScreen(7);"><IMG alt="Screen 7" border=0 height=38 src="images/global/thumb7.jpg" width=50 ><br>
+										7</a></td>
+									<td align="middle"><A href="javascript:showScreen(8);"><IMG alt="Screen 8" border=0 height=38 src="images/global/thumb8.jpg" width=50 ><br>
+										8</a></td>
+									<td align="middle"><A href="javascript:showScreen(9);"><IMG alt="Screen 9" border=0 height=38 src="images/global/thumb9.jpg" width=50 ><br>
+										9</a></td>
+									<td align="middle"><A href="javascript:showScreen(10);"><IMG alt="Screen 10" border=0 height=38 src="images/global/thumb10.jpg" width=50 ><br>
+										10</a></td>
+								</tr>
+								<tr bgcolor="#ccccdd">
+									<td align="middle"><A href="javascript:showScreen(11);"><IMG alt="Screen 11" border=0 height=38 src="images/global/thumb11.jpg" width=50 ><br>
+										11</a></td>
+									<td align="middle"><A href="javascript:showScreen(12);"><IMG alt="Screen 12" border=0 height=38 src="images/global/thumb12.jpg" width=50 ><br>
+										12</a></td>
+									<td align="middle"><A href="javascript:showScreen(13);"><IMG alt="Screen 13" border=0 height=38 src="images/global/thumb13.jpg" width=50 ><br>
+										13</a></td>
+									<td align="middle"><A href="javascript:showScreen(14);"><IMG alt="Screen 14" border=0 height=38 src="images/global/thumb14.jpg" width=50 ><br>
+										14</a></td>
+									<td align="middle"><A href="javascript:showScreen(15);"><IMG alt="Screen 15" border=0 height=38 src="images/global/thumb15.jpg" width=50 ><br>
+										15</a></td>
+								</tr>
+								<tr bgcolor="#ccccdd">
+									<td align="middle"><A href="javascript:showScreen(16);"><IMG alt="Screen 16" border=0 height=38 src="images/global/thumb16.jpg" width=50 ><br>
+										16</a></td>
+									<td align="middle"><A href="javascript:showScreen(17);"><IMG alt="Screen 17" border=0 height=38 src="images/global/thumb17.jpg" width=50 ><br>
+										17</a></td>
+									<td align="middle"><A href="javascript:showScreen(18);"><IMG alt="Screen 17" border=0 height=38 src="images/global/thumb18.jpg" width=50 ><br>
+										18</a></td>
+									<td align="middle"><A href="javascript:showScreen(19);"><IMG alt="Screen 17" border=0 height=38 src="images/global/thumb19.jpg" width=50 ><br>
+										19</a></td>
+									<td align="middle"><A href="javascript:showScreen(20);"><IMG alt="Screen 17" border=0 height=38 src="images/global/thumb20.jpg" width=50 ><br>
+										20</a></td>
+								</tr>
+
+							</table></td>
+						<td><IMG alt="" height=20 src="../../../images/global/onepixel.gif" width=25></td>
+						<td width="150" valign="top">
+								<font size="-1"><i>Click on a thumbnail to jump directly to that image.</i></font>
+						</td>
+					</tr>
+				</table><!-- end thumbnail table -->
+			</td>
+		</tr>
+	</table><!-- end master table -->
+	<SCRIPT language="Javascript">
+		writeCopyright("basic", 2);
+	</SCRIPT>
+
+</BODY>
+</HTML>

@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+
+	<head>
+		<title>EA bar</title>
+<script language="Javascript">
+
+function navClick(xsWhich) {
+	// turn the clicked btn
+	changeImages(xsWhich, "images/local/" + xsWhich + "off.gif");
+	
+	if(xsWhich == "store" || xsWhich == "eacom") {
+		setTimeout("openExternalLink(\"" + xsWhich + "\")", 500);
+	} else {
+		parent.content.location = "../" + xsWhich + "/index.phtml";
+		turnOffLeftNav();
+	}	
+}
+
+// opens the store or eacom. Necessary because we have to give the browser time to change to 
+// button back to off state before the new window opens or trouble, with a capital T and...
+function openExternalLink(xsWhich) {	
+	if(xsWhich == "store") 
+		vsLink = "http://www.eastore.ea.com/cgi-bin/eastore.storefront/EN/product/15009";
+	else // ea.com
+		vsLink = "http://aolcom.ea.com/home/home.jsp";
+		
+	gNewWin = open(vsLink,"newWin", "width=600,height=450,directories=yes,location=yes,menubar=yes,toolbar=yes,status=yes,scrollbars=auto,resizable=yes");
+   	gNewWin.focus();	
+}
+
+
+// change the image xsImageName to the xsImageSrc
+function changeImages(xsImageName, xsImageSrc) {
+	if (document.images && (preloadFlag == true)) {
+		//alert("Image name = " + xsImageName + " ,Changed image = " + xsImageSrc);
+		document.images[xsImageName].src = xsImageSrc;
+	}
+}
+
+// declares a new image
+function newImage(xsSrc) {
+	if (document.images) {
+		voTheImage = new Image();
+		voTheImage.src = xsSrc;
+		return voTheImage;
+	}
+}
+
+// turn off the left nav bar -- meant to be called from 
+function turnOffLeftNav() {
+	// see if the left navbar exists yet
+	if(parent.navbar == null) {
+		vsFunctionCall = "turnOffLeftNav()";
+		// if there isn't, set a timer and recursively call this function
+		setTimeout(vsFunctionCall, 500);
+	} else {
+		vsLeftNavSelection = parent.navbar.selectedItem;
+
+		if(vsLeftNavSelection != "none") {
+			parent.navbar.document.images[vsLeftNavSelection].src = "images/local/" + vsLeftNavSelection + "off.gif";
+			parent.navbar.selectedItem = "none";
+		}
+	}
+}
+
+var preloadFlag = false;
+function preloadRollImages() {
+	if (document.images) {
+		// these variables never get used - just used for preloading
+		registerroll = newImage("images/local/registerroll.gif");
+		helprol	     = newImage("images/local/helproll.gif");
+		sitemaproll  = newImage("images/local/sitemaproll.gif");
+		eacomroll  	 = newImage("images/local/eacomroll.gif");
+		storeroll    = newImage("images/local/storeroll.gif");
+		preloadFlag = true;
+	}
+}
+</SCRIPT>	</head>
+
+	<body bgcolor="white" onload="preloadRollImages();">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td colspan="6" align="left">
+					<table width="546" border="0" cellpadding="0" cellspacing="0">
+						<tr>
+							<td width="216"><img src="images/local/eaanim1.gif"></td>
+							<td width="115"><img src="images/local/eaanim2.gif"></td>
+							<td width="216"><img src="images/local/eaanim3.gif"></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td><img src="images/local/easpacer.gif"></td>
+				<td><a href="/registration/start.php?PHPSESSID=90ee916d5daa4a0945eed0975a91f4c3" target="content" 
+					onmouseover='changeImages("register", "images/local/registerroll.gif");' 
+					onmouseout='changeImages("register", "images/local/registeroff.gif");'>
+					<img src="images/local/registeroff.gif" border="0" alt="register" name="register"></a></td>
+					
+				<td><a href="/us/buildframes.phtml?guide/tips&PHPSESSID=90ee916d5daa4a0945eed0975a91f4c3" target="_top" 
+					onmouseover='changeImages("help", "images/local/helproll.gif");' 
+					onmouseout='changeImages("help", "images/local/helpoff.gif");'>
+					<img src="images/local/helpoff.gif" border="0" alt="help" name="help"></a></td>
+				<td><a href="#" 
+					onmouseover='changeImages("sitemap", "images/local/sitemaproll.gif");' 
+					onmouseout='changeImages("sitemap", "images/local/sitemapoff.gif");'
+				 	onclick='navClick("sitemap"); return false;'>
+					<img src="images/local/sitemapoff.gif" border="0" alt="sitemap" name="sitemap"></a></td>
+				<td><a href="#" target="_blank" 
+					onmouseover='changeImages("eacom", "images/local/eacomroll.gif");' 
+					onmouseout='changeImages("eacom", "images/local/eacomoff.gif");'
+				 	onclick='navClick("eacom"); return false;'>
+					<img src="images/local/eacomoff.gif" border="0" alt="eacom" name="eacom"></a></td>
+				<td><a href="../store/index.phtml?PHPSESSID=90ee916d5daa4a0945eed0975a91f4c3" target="content" 
+					onmouseover='changeImages("store", "images/local/storeroll.gif");' 
+					onmouseout='changeImages("store", "images/local/storeoff.gif");'>
+					<img src="images/local/storeoff.gif" border="0" alt="store" name="store"></a></td>
+			</tr>
+		</table>
+	</body>
+
+</html>

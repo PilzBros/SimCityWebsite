@@ -1,0 +1,366 @@
+<!--
+SimCity Classic
+Copyright 1998, Electronic Arts, Inc.
+
+SimCity Designed by Will Wright
+Web Version Designed and Programmed by Michael Perry
+Art and Layout by Bonnie Boruki
+-->
+
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>SimCity Classic - Chat City</title>
+<link rel="StyleSheet" href="SimCityX.css" type="text/css">
+<!--
+
+BULLDOZER 0
+ROAD      1
+LTRAIL    2   /* Light Rail */
+UTIL      3
+GREEN     4
+RES       5
+COM       6
+INDST     7
+FIRED     8
+POLICED   9
+
+POWER    10
+STADIUM  11
+APORT    12
+OPORT    13
+NukePower	14
+
+-->
+</head>
+
+<body bgcolor="#ffffff" link=#990000 vlink=#993300 onload="CheckValidLocation()">
+<script language="JavaScript" for="SimCityX"
+event="UpdateCityInfo()">
+
+	theDate.Caption = SimCityX.GetCityDate();
+	funds.Caption = SimCityX.GetFunds();
+	population.Caption = SimCityX.GetCityPopulation();
+	//simMessage.Caption = SimCityX.GetSimMessage();
+        message = SimCityX.GetSimMessage();
+	if (lastsimmessage != message)
+        {
+                lastsimmessage = message;
+		simMessage = message;
+                if (message != "")
+                {
+	                chatout = "CityInfo: " + message;
+	                //document.EAChat.say(chatout);
+                }
+        }
+
+</script><script language="JavaScript">
+
+function setTool(toolSelected)
+{
+
+	SimCityX.toolSelected = toolSelected;
+
+}
+
+function setSimSpeed(speed)
+{
+
+	SimCityX.SimSpeed = speed;
+
+}
+
+function newCity()
+{
+        var newCity;
+        var oldSpeed;
+        newCity = window.confirm("Are you sure you want to start a new city?");
+        if (newCity)
+        {
+		oldSpeed = SimCityX.SimSpeed;
+	        SimCityX.StartNewCity();
+	        SimCityX.CityName = parent.LoginInfo.document.LoginInfo.UserName.value;
+		setSimSpeed(oldSpeed);
+        }
+
+}
+
+function loadCity()
+{
+
+	SimCityX.LoadSavedCity();
+	setSimSpeed(SimCityX.SimSpeed);
+
+}
+function saveCityAs()
+{
+
+        if (SimCityX.CityName == "")
+	        SimCityX.CityName = parent.LoginInfo.document.LoginInfo.UserName.value;
+
+	SimCityX.SaveCityAs();
+	setSimSpeed(SimCityX.SimSpeed);
+
+}
+
+function scrollX(x)
+{
+        SimCityX.ScrollEditX(x);
+}
+
+function scrollY(y)
+{
+        SimCityX.ScrollEditY(y);
+}
+
+function autoGotoReturn()
+{
+
+	SimCityX.ReturnFromAutoGoto();
+
+}
+
+function CheckValidLocation()
+{
+
+	SimCityX.SetValidLocation(document.CheckValidLoc.ValidateLocation());
+        setTimeout("updatePromo()", 8000);
+
+
+}
+
+
+var helpwindow;
+var budgetwindow;
+var ratingswindow;
+
+
+function popwin(URL, Name, Props, thisWin)
+{
+	var newwin = open(URL, Name, Props);
+        if (newwin.opener == null)
+        	newwin.opener = window;
+        newwin.opener.name = thisWin;
+        return newwin;
+}
+
+function popHelp()
+{
+
+	helpwindow = window.open("help/index.html", "Help", "width=450,height=400,resizable=1,scrollbars=1,status=0,toolbar=0");
+
+}
+function popBudget()
+{
+
+	budgetwindow = popwin("SimCityX-IE3-Budget.html", "Budget", "width=400,height=300,resizable=1,scrollbars=0,status=0,toolbar=0", "CityWindow");
+
+}
+
+function popRatings()
+{
+
+        ratingswindow = popwin("SimCityX-IE3-Ratings.html", "Ratings", "width=400,height=300,resizable=1,scrollbars=0,status=0,toolbar=0", "CityWindow");
+
+}
+
+numpromos = 11;
+promotext = new Array(numpromos);
+promotext[0] = "Experience the future of SimCity with SimCity 3000...";
+promotext[1] = "Click on the icon below for more info...";
+promotext[2] = "You're playing your daddy's SimCity...";
+promotext[3] = "Build your own future with SimCity 3000. Click below.";
+promotext[4] = "You're experiencing the historic SimCity...";
+promotext[5] = "... now, experience the future of SimCity";
+promotext[6] = "... click on the icon below to tour SimCity 3000";
+promotext[7] = "More power than ever before to build your city your way...";
+promotext[8] = "Click on the icon below to tour SimCity 3000...";
+promotext[9] = "SimCity then...";
+promotext[10] = "SimCity now... click here to below SimCity 3000.";
+
+currentpromo = 0;
+var lastsimmessage;
+
+function updatePromo()
+{
+
+        simMessage = promotext[currentpromo];
+        currentpromo = currentpromo + 1;
+        if (currentpromo >= numpromos)
+                currentpromo = 0;
+        setTimeout("updatePromo()", 8000);
+
+}
+
+
+zoomlevel = 1;
+
+function zoomOut()
+{
+
+        if (zoomlevel < 3)
+        {
+                zoomlevel++;
+                SimCityX.ZoomLevel = zoomlevel;
+        }
+
+}
+
+function zoomIn()
+{
+
+        if (zoomlevel > 1)
+        {
+                zoomlevel--;
+                SimCityX.ZoomLevel = zoomlevel;
+        }
+
+
+}
+
+</script>
+
+<table border="0" width="740">
+    <tr>
+        <td valign="top" width="160">
+        <img src="scgfx/classiclogo2.gif" width="144" height="44">
+         <br>
+         <table width=100%>
+         <tr>
+         <td width=50% valign=top>
+        <a href="javascript:newCity()"><img src="scgfx/a23.gif"
+        border="0" width="26" height="24"></a> New <br>
+        <a href="javascript:loadCity()"><img src="scgfx/a16.gif"
+        border="0" width="26" height="24"></a> Load <br>
+        <a href="javascript:saveCityAs()"><img
+        src="scgfx/a17.gif" border="0" width="26" height="24"></a>
+        Save
+        </td><td valign=top>
+        <a  href=javascript:popBudget()><img src="scgfx/a19.gif"  border="0" width="26" height="24"></a>
+        Budget <br>
+        <a  href=javascript:popRatings()><img src="scgfx/a20.gif" border="0" width="26" height="24"></a>
+        Rating <br>
+        <a href=javascript:popHelp()><img src="scgfx/a18.gif"  border="0" width="26" height="24"></a>
+        Help
+        </td></tr></table>
+
+                <object id="theDate"
+        classid="clsid:978C9E23-D4B0-11CE-BF2D-00AA003F40D0"
+        align="baseline" border="0" width="154" height="20"><param
+        name="ForeColor" value="10040115"><param name="BackColor"
+        value="6737151"><param name="Size" value="8996;423"><param
+        name="FontEffects" value="1073741825"><param
+        name="FontCharSet" value="0"><param
+        name="FontPitchAndFamily" value="2"><param
+        name="FontWeight" value="700"></object><br>
+        <object id="funds"
+        classid="clsid:978C9E23-D4B0-11CE-BF2D-00AA003F40D0"
+        align="baseline" border="0" width="154" height="20"><param
+        name="ForeColor" value="10040115"><param name="BackColor"
+        value="6737151"><param name="Size" value="5962;423"><param
+        name="FontEffects" value="1073741825"><param
+        name="FontCharSet" value="0"><param
+        name="FontPitchAndFamily" value="2"><param
+        name="FontWeight" value="700"></object><br>
+        <object id="population"
+        classid="clsid:978C9E23-D4B0-11CE-BF2D-00AA003F40D0"
+        align="baseline" border="0" width="154" height="20"><param
+        name="ForeColor" value="10040115"><param name="BackColor"
+        value="6737151"><param name="Size" value="5962;423"><param
+        name="FontEffects" value="1073741825"><param
+        name="FontCharSet" value="0"><param
+        name="FontPitchAndFamily" value="2"><param
+        name="FontWeight" value="700"></object>
+        <br>
+        <br>
+</td>
+        <td align="right" valign="top" width="80"><a
+        href="javascript:setTool(0)"><img src="scgfx/a1.gif"
+        align="top" border="1" width="26" height="24" alt="Bulldoze - $1"></a> <a
+        href="javascript:setTool(1)"><img src="scgfx/a2.gif"
+        align="top" border="1" width="26" height="24" alt="Roads - $10"></a><a
+        href="javascript:setTool(2)"><img src="scgfx/a3.gif"
+        align="top" border="1" width="26" height="24" alt="Rail - $20"></a> <a
+        href="javascript:setTool(3)"><img src="scgfx/a4.gif"
+        align="top" border="1" width="26" height="24" alt="Power Lines - $5"></a> <a
+        href="javascript:setTool(10)"><img src="scgfx/a5.gif"
+        align="top" border="1" width="26" height="24" alt="Coal Power Plant - $3000"></a><a
+        href="javascript:setTool(14)"><img src="scgfx/a6.gif"
+        align="top" border="1" width="26" height="24" alt="Nuclear Power Plant - $5000"></a> <a
+        href="javascript:setTool(5)"><img src="scgfx/a7.gif"
+        align="top" border="1" width="26" height="24" alt="Residential Zone - $100"></a> <a
+        href="javascript:setTool(6)"><img src="scgfx/a8.gif"
+        align="top" border="1" width="26" height="24" alt="Commercial Zone - $100"></a><a
+        href="javascript:setTool(7)"><img src="scgfx/a9.gif"
+        align="top" border="1" width="26" height="24" alt="Industrial Zone - $100"></a> <a
+        href="javascript:setTool(13)"><img src="scgfx/a10.gif"
+        align="top" border="1" width="26" height="24" alt="Seaport - $5000"></a> <a
+        href="javascript:setTool(12)"><img src="scgfx/a11.gif"
+        align="top" border="1" width="26" height="24" alt="Airport - $10000"></a><a
+        href="javascript:setTool(4)"><img src="scgfx/a12.gif"
+        align="top" border="1" width="26" height="24" alt="Park - $10"></a> <a
+        href="javascript:setTool(9)"><img src="scgfx/a13.gif"
+        align="top" border="1" width="26" height="24" alt="Police Station - $500"></a> <a
+        href="javascript:setTool(8)"><img src="scgfx/a14.gif"
+        align="top" border="1" width="26" height="24" alt="Fire Station - $500"></a><a
+        href="javascript:setTool(11)"><img src="scgfx/a15.gif"
+        align="top" border="1" width="26" height="24" alt="Stadium - $3000"></a> </td>
+        <td valign="top" width="500"><table border="1"
+        cellpadding="0" cellspacing="0" width="100%"
+        bgcolor="#ffcc66" bordercolor="#353599">
+            <tr>
+                <td valign="top" width="100%"><object
+                id="simMessage"
+                classid="clsid:978C9E23-D4B0-11CE-BF2D-00AA003F40D0"
+                align="baseline" border="0" width="500"
+                height="16"><param name="ForeColor"
+                value="10040115"><param name="BackColor"
+                value="6737151"><param name="Size"
+                value="5962;423"><param name="FontEffects"
+                value="1073741825"><param name="FontCharSet"
+                value="0"><param name="FontPitchAndFamily"
+                value="2"><param name="FontWeight" value="700"></object></td>
+            </tr>
+            <tr>
+                <td valign="top" width="100%">
+                <object
+                id="SimCityX"
+                alt="Loading SimCity (107k)..."
+                classid="clsid:BF985246-09BF-11D2-BE62-006097DF57F6"
+                codebase="SimCityX.cab" align="baseline"
+                border="0" width="500" height="200"
+                codebase="SimCityX.cab#Version=1,0,0,18">
+                </object>
+                </td>
+            </tr>
+            <tr>
+                <td valign="top" width="100%">
+Zoom
+<a href=javascript:zoomOut()><img align=absbottom vspace=0 width=20 height=19 id=zoomout src="scgfx/a21.gif" alt="Zoom Out" border=0></a>
+<a href=javascript:zoomIn()><img align=absbottom vspace=0 width=20 height=19 id=zoomin src="scgfx/a22.gif" alt="Zoom In" border=0></a>
+                <a href="javascript:autoGotoReturn()">Return From
+                Auto GoTo</a> - Speed:
+                <a href="Javascript:setSimSpeed(3)">Start</a> /
+                <a href="Javascript:setSimSpeed(0)">Pause</a>
+<a href=Javascript:scrollX(-3)><img border=0 align=absbottom vspace=0  src=scgfx/arrowl.gif></a>
+<a href=Javascript:scrollY(-3)><img border=0 align=absbottom vspace=0  src=scgfx/arrowu.gif></a>
+<a href=Javascript:scrollY(3)><img border=0 align=absbottom vspace=0  src=scgfx/arrowd.gif></a>
+<a href=Javascript:scrollX(3)><img border=0 align=absbottom vspace=0  src=scgfx/arrowr.gif></a>
+                </td>
+            </tr>
+        </table>
+        </td>
+    </tr>
+</table>
+
+<applet
+	code="CheckLocation.class"
+        width="1"
+        height="1"
+        name="CheckValidLoc">
+</applet>
+</body>
+</html>

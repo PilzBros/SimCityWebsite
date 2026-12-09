@@ -1,0 +1,197 @@
+# Settings of the site "simcity3000unlimited" for the WaybackSiteKit build.
+# The kit README tells what each value does. Text that we write here
+# (banner, descriptions) must obey ASD-STE100 (see the kit STE-CHECKLIST.md).
+
+[site]
+id = "simcity3000unlimited"
+name = "SimCity 3000 Unlimited Archive"               # site name for search engines
+game = "SimCity 3000 Unlimited"                       # game name in the banner and the JSON-LD
+host = "simcity3000unlimited.pilzbros.com"                       # our host
+original_hosts = ["simcity3000unlimited.ea.com", "simcity3000unlimited.com", "simcity.ea.com", "simcity.com", "simcity3000.ea.com"]   # first one is the main one
+language = "en"
+hugo = true                           # false: copy static/ only, no Hugo
+case_insensitive = false              # true: the old server ignored the case of paths (IIS); use lowercase paths
+ignore_query = []                     # query parameters that do not change the page, for example ["sid"]
+# The site moved from simcity.com (2000) to simcity3000unlimited.com and
+# simcity.ea.com (2001), then to simcity3000unlimited.ea.com (2002 to 2004).
+# Each host had the same paths (/us/guide/...).
+moved_hosts = ["simcity3000unlimited.com", "simcity.ea.com", "simcity.com", "simcity3000.ea.com"]
+origin = "http://simcity3000unlimited.ea.com"   # for Wayback links
+
+[official]
+# The time when the site was official. Captures outside these dates are not
+# used as page versions (for example parked or spam pages after the domain lapsed).
+start = "2000-08-01"
+end = "2004-12-31"
+
+[paths]
+versions = "versions.json"
+captures = "captures"
+known_missing = "known_missing.txt"
+public = "public"
+
+[rights]
+holder = "Electronic Arts Inc."
+companies = ["Electronic Arts", "Maxis"]
+wayback = "https://web.archive.org/web/20030601000000*/simcity3000unlimited.ea.com/us/guide/*"
+
+[theme]
+# Colours, font and width of the banner and the PAGE HISTORY bar.
+# From /us/mainstyle.css of 2000 to 2002: white pages, black Arial 10pt text,
+# links in dark red #AB0200 and the blue #0700D4 of the SimExchange titles.
+# The content frame of the guide is 610 pixels wide.
+header_bg = "#AB0200"
+header_fg = "#FFFFFF"
+body_bg = "#FFFFFF"
+body_fg = "#000000"
+link = "#AB0200"
+accent = "#0700D4"                    # older-version state and year titles
+old_bg = "#EEEEFF"                    # background of the bar on an older version
+font = "Arial,Helvetica,sans-serif"
+font_size = "8pt"
+width = "610px"
+
+[banner]
+label = ""                            # default: UNOFFICIAL ARCHIVE — NOT AN <first company> WEBSITE
+era = "2000 to 2004"
+text = ""                             # full text in HTML; empty = the kit text
+
+[seo]
+site_name = ""                        # default: [site] name
+title_suffix = " | SimCity 3000 Unlimited Archive"
+image = ""                            # share image, for example "/images/share.png"
+home_description = "The SimCity 3000 Unlimited website from 2000 to 2004, rebuilt from the Internet Archive: the game guide, tips, SimCity Classic, chat help, the calendar and the downloads."
+default_description = "A page from the SimCity 3000 Unlimited website (simcity3000unlimited.ea.com and simcity.ea.com, 2000 to 2004), rebuilt from captures in the Internet Archive."
+noindex = ["404.html"]
+
+[seo.game]
+name = "SimCity 3000 Unlimited"
+platform = "Windows"
+date_published = "2000"
+developer = "Maxis"
+publisher = "Electronic Arts"
+
+[[seo.descriptions]]                  # first match gives the description
+prefix = "us/guide/tips/"
+text = "Tips page from the SimCity 3000 Unlimited game guide (2000 to 2004): strategy, cheats and help for SimCity 3000 and SimCity 3000 Unlimited."
+
+[[seo.descriptions]]
+prefix = "us/guide/about/"
+text = "Page about the game SimCity 3000 Unlimited from its official website (2000 to 2004)."
+
+[[seo.descriptions]]
+prefix = "us/guide/classic/"
+text = "SimCity Classic page from the SimCity 3000 Unlimited website (2000 to 2004)."
+
+[[seo.descriptions]]
+prefix = "us/guide/chat/"
+text = "Community page from the SimCity 3000 Unlimited website (2000 to 2004): chat, fan sites and featured buildings."
+
+[[seo.descriptions]]
+prefix = "us/guide/calendar/"
+text = "Calendar page from the SimCity 3000 Unlimited website (2000 to 2004)."
+
+[[seo.descriptions]]
+prefix = "us/guide/"
+text = "Page from the SimCity 3000 Unlimited game guide (2000 to 2004)."
+
+[[seo.descriptions]]
+prefix = "us/support/"
+text = "Support question from the SimCity 3000 Unlimited website (2001)."
+
+[[seo.descriptions]]
+prefix = "us/"
+text = "Page from the SimCity 3000 Unlimited website (2000 to 2004)."
+
+[[seo.descriptions]]
+prefix = "downloads/"
+text = "Download page from the SimCity 3000 Unlimited website (2000 to 2004)."
+
+# [[seo.languages]]                   # hreflang between language folders
+# prefix = ""
+# lang = "en"
+# default = true
+
+[versions]
+max_versions = 50
+volatile = []                         # regex of text that changes on each visit (session codes)
+# The shared EA server also sent pages of The Sims at some addresses of
+# this site (for example /us/ in March 2001). Such a page is not real here.
+not_real_titles = ["the sims", "maxis registration system"]   # the second one is the login wall of the downloads
+not_real_text = []                    # page text of captures that are not real pages
+min_text_chars = 200
+redirects_are_pages = true             # false: a page that only redirects at once (refresh of 0 seconds) is not a version
+exclude = []                          # path prefixes with no history (forums)
+index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
+
+[placeholders]
+# Many crawls kept the guide pages but not all of their images. Show a box
+# with the alt text for each image that was not archived, and not a
+# broken-image icon. onepixel.gif is the spacer image of the site.
+enabled = true
+spacers = ["onepixel.gif"]
+fill = ""                             # default: [theme] body_bg
+border = ""                           # default: [theme] accent
+text = ""                             # default: [theme] body_fg
+
+[flash]
+ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+
+[localize]
+wayback_hosts = []                    # links to files on these hosts go to their capture (see the requisites tool, --external)
+
+[crosslinks]
+enabled = true
+
+[contents]
+enabled = false                       # true: make a page with a link to each recovered page
+path = "/contents/"
+banner_link = true                    # buttons HOME and ALL PAGES in the archive notice
+sections = []                         # headings for folders, for example [["/gallery/", "Galleries"]]
+labels = {}                           # names for pages with an unclear old title
+
+[checks]
+max_files = 19000
+issue_ref_patterns = []
+
+[gaps]
+dynamic = ["/cgi-bin/", "/servlet/", "/servlets/"]   # path parts of server programs (forms, chat, search)
+
+[download]
+scope = [
+  "simcity3000unlimited.com",
+  "simcity3000unlimited.ea.com",
+  "simcity3000.ea.com",
+  "simcity.ea.com/us/",
+  "simcity.ea.com/downloads/",
+  "simcity.ea.com/index.phtml",
+  "simcity.com/us/",
+  "simcity.com/index.phtml",
+]
+match_type = "domain"
+# Phase 1 has the editorial pages, the guide and the downloads. The
+# SimExchange, the Online Building Exchange (obe, buildframes), Teleport,
+# MySimPage, the user data and the exchanges of other games on the host are
+# not in phase 1. Login, registration, avatar and chat pages are server
+# programs with no content.
+exclude = [
+  '^https?://[^/]+/(mysimpage|teleport|obe|userdata|exchange|bbs|chat|registration|register|login|edit_avatar|scape)(/|\.|$|\?)',
+  '^https?://[^/]+/[a-z0-9]+_exchange(/|$)',
+  # The official downloads were in /us/simexchange/downloads/. They are in
+  # phase 1. The other SimExchange pages are not.
+  '^https?://[^/]+/us/simexchange(?!/downloads(/|$))',
+  '^https?://[^/]+/us/(buildframes\.phtml|register/)',
+  # In 2000 and 2001 the shared EA server sent The Sims pages for these
+  # folders on each host (the CDX digests are the same as on thesims.com).
+  # They are in the site of The Sims, not in this site.
+  '^https?://[^/]+/us/(about|support|news|events|getcool|home|chat|exchange)(/|$)',
+  '^https?://[^/]+/us/navbars/[^/?]*\.html$',
+  # Crawler loops in the guide frame set, for example
+  # index.phtml?frame_src_content=tips/navbars/tips/navbars/eabar.phtml
+  'frame_src_content=[^&]*(navbars/|tips/tips/)',
+]
+# Each capture of /downloads/getfile_pri.php is a login page, not the file.
+# These captures go into the raw store as proof. They are not on the site.
+store_only = [
+  '/downloads/getfile_pri\.php',
+]

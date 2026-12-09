@@ -1,0 +1,154 @@
+<!DOCTYPE html public "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+	<TITLE>Creating Custom Props 3</TITLE><LINK rel="stylesheet" href="../../../mainstyle.css">
+	<SCRIPT SRC="../../../code/copyright.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/sharednav.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/banner.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">// change the image xsImageName to the xsImageSrc
+		function changeImages(xsImageName, xsImageSrc) {
+			if (document.images && (preloadFlag == true)) {
+				//alert("Image name = " + xsImageName + " ,Changed image = " + xsImageSrc);
+				document.images[xsImageName].src = xsImageSrc;
+			}
+		}
+
+		// declares a new image
+		function newImage(xsSrc) {
+			if (document.images) {
+				voTheImage = new Image();
+				voTheImage.src = xsSrc;
+				return voTheImage;
+			}
+		}
+
+		var preloadFlag = false;
+		function preloadRollImages() {
+			if (document.images) {
+				// these variables never get used - just used for preloading
+				tipsbtnimage = newImage("images/local/tipspicbtnroll.gif");
+				preloadFlag	 = true;
+			}
+		}
+	</SCRIPT>
+</HEAD>
+<BODY bgcolor="white" onLoad='setLeftNav("tips", 2);preloadRollImages();'>
+<!-- the master table (3 rows x 1 col) -->
+<TABLE width="610" border="0" cellspacing="0" cellpadding="0">
+	<!------------------------------ ROW 1 (Banner) -------------------------------------->
+	
+			<!-- Begin banner row-->
+		<tr>
+			<SCRIPT LANGUAGE="JavaScript">writeBannerHTML(2);</SCRIPT>
+		</tr>
+		<!-- End banner row -->
+
+		<!------------------------------ ROW 2 (Spacer) -------------------------------------->
+	<TR>
+		<TD>&nbsp;</TD>
+	</TR><!------------------------------ ROW 3 (Content) -------------------------------------->
+	<TR>
+		<TD><!----------------- content layout table, 2 rows x 3 cols ----------------->
+			<table border="0" cellpadding="0" cellspacing="0">
+					<tr>
+						<td colspan="3"><!-- header image --><img src="images/local/sc3ktipsheader.gif" width="566" height="24"></td>
+					</tr>
+					<tr>
+						<td valign="top"><!-- vertical line  --><img src="../../../images/global/longthickline.gif" width="2" height="255" border="0"></td>
+						<td valign="top"><!-- spacer --><img src="../../../images/global/onepixel.gif" width="25" height="1" border="0"></td>
+						<td valign="top">
+							<!------------ content sub table, 10 rows x 3 cols ------------>
+							<table border="0" cellpadding="0" cellspacing="0">
+								<tr><!-- spacer, row 1 -->
+									<td colspan="3"><img src="../../../images/global/onepixel.gif" width="1" height="20" border="0"></td>
+								</tr>
+								<tr><!-- content sub table, row 2 -->
+									<td valign="top"><!-- table - image - 2 rows x 1 col -->
+										<table border="0" cellpadding="0" cellspacing="0">
+											<tr>
+												<td valign="top"><img src="images/local/details.jpg" width="183" height=122 border="0"></td>
+											</tr>
+											
+										</table><!-- end image table -->
+									</td>
+									<td valign="top"><img src="../../../images/global/onepixel.gif" width="25" height="1" border="0"></td>
+									<td valign="top">
+<P><SPAN class="GlobalText"><B>Painting Props From Scratch</B></SPAN></P>
+<P>Maybe you are a pixel-pushing junkie, and want to paint your own custom props from scratch.  Very well - you must be a person who likes a challenge!</P>
+<p>To paint a prop, you will need an image editing program such as Microsoft Paint (installed with Windows), although most other programs will give you much more power and flexibility.  You will also need to use Notepad, a simple text editor that also comes with Windows, for writing a configuration file for your custom prop.</p>
+<p>You will probably want to use one of the many "prop template files" available for download on this site.  These are pre-configured image files guaranteed to work properly in BA Plus.  You will need to paste your rendered props into these template files to get the scale and alignments correct.</p>
+
+<SPAN class="GlobalText"><B>Painting Props</B></SPAN></P>
+<P>Painting props is not easy, and it may take a lot of trial and error to get good results.  I know some of our users are terrific artists, having hand-drawn many buildings for SimCity 2000, and I expect them to make some great props.  But also keep in mind that, unlike SCURK (SimCity 2000 Urban Renewal Kit), you will need to paint four sides!</P>
+<p>So, if you are up to the challenge, here are some things that might help you to get your props to look right in the BA and SC3K.</p>
+<P><SPAN class="GlobalText"><B>Size And Scale</B></SPAN></P>
+<P>If you are concerned about your props being the right size for your buildings and cities, you will be interested to know that a BA block is approximately 2 meters on a side and drawn 32 pixels wide.  This can vary a bit, but is a good rule of thumb.  It might help to imagine your props compared to BA blocks to give you a good idea of how large to paint it.  You might try painting in one of the template files to get the idea.</P>
+<P><B>Viewpoint Orientation</B></P>
+<p>Buildings and props in the BA and SC3K are orthogonally projected (i.e. no perspective!) and rotated 45 degrees.  The angle of view is from 30 degrees off of horizontal.  Notice how this creates a 1 by 2 pixel aspect for horizontal edges in the template files.  This is a useful rule to remember!</p>
+<P><b>Lighting And Shading</b></p>
+<P>Lighting and shading are difficult enough in any painting task.  The lighting in SimCity is very specific:  the faces in the light have a warmer tone (more red) and the shaded faces are cooler (more blue).  If you want your hand-painted props to match, perhaps you might try matching your work against a snapshot from the game.</P>
+<p>Also notice that the lighting switches directions with every rotation.  Your first rotation will be lit from the right, the second rotation lit from the left, the third from the right, and the fourth from the left.</p>
+<p><b>The BA Prop Format</b></p>
+<p>BA Plus needs to have props formatted in very specific ways in order for them to work properly when placed on a BA model and rotated.  Be sure to follow these specifications carefully to prepare your rendered images for BA Plus.</p>
+<p><b>Choosing Image File Templates</b></p>
+<table width="400" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td>
+<p>Imagine your prop being packaged inside a large box comprised entirely of BA blocks.  A bicycle, for instance, would probably fit inside one block (one block is approximately 2 meters cubed).  A car might require a box 2 blocks wide, 3 blocks long, and 2 blocks tall: 2x3x2.  A stairway might be 1 block wide, 2 blocks long, and 3 blocks tall: 1x2x3.  Understanding the size of your prop will help you to pick the right prop template file.</p>
+</td>
+<td  valign="top"><img src="images/global/prop2pic1.jpg" width="138" height="150"></td>
+</tr>
+<tr>
+<td colspan="2">
+<br>
+<p>[For technical reasons, the horizontal dimensions of these "boxes" must be odd numbers, so the 2x3x1 box for the car would have to go to a larger-sized box - 3x3x1.  The stair would need to use a box that is 1x3x3.]</p>
+<p>&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>So, now you can choose the template that fits your prop (from the files downloadable here).  Try opening one in an image editing program, say, the 1x3x3 template for the stair we've discussed.  You will see the outlines of a 1x3x3 box are already drawn in this file.  If you pasted an image of a stair in here, it would run from the top left to the bottom right.  But what if you rotated the image 90 degrees?  For long props like this, you will also have to use the symmetrical template file 3x1x3.</p>
+</td>
+<td  valign="top"><img src="images/global/prop2pic2.jpg" width="130" height="142"></td>
+</td></tr>
+</table>
+<SPAN class="GlobalText"><p><b>Aligning Your Prop Images</b></p>
+<SPAN class="GlobalText"><p>Now, you should use your image editing program to copy the rendered prop images into the template files.  It will help if you copy only the prop and not the background, so that when you paste the image you can see the box outlines of the template.</p>
+<p>After you've pasted the image in, move it around so that it fits cleanly within the box outline.  Any parts that fall outside the box will not be shown in the BA.  Be sure that it sits at the bottom of the box, as it would sit if it were in a real box - not too close to the front edges, but centered in the base of it.  (You might need some practice to properly visualize this!)</p>
+<p>Now, paint over the box outlines using the pink color - RGB 255,0,255.  If you are working in layers, then flatten the image and save it as a .bmp file.</p>
+<p>Repeat this for the three other images you rendered, saving each one with a different name (preferably numbered, such as "prop1.bmp, prop2.bmp, prop3.bmp, and prop4.bmp).  If your object is something symmetrical, like a column, you may only have to include two images (since they would be identical to the last two).
+<p><img src="images/global/prop2pic3.jpg" width="400" height="97"><br>
+<center>A long stair alternating between 3x1x3 and 1x3x3 templates.</center></p>
+<SPAN class="GlobalText"><p>Try very hard to imagine the object sitting in the same box, viewed from all four angles.  If you are doing something long and narrow, like stairs, you'll need to use the second, symmetrical template file for every other image.</p>
+<p>One final tip:  If you are placing an image such as the car in the 3x3x1 template (as mentioned above), but it doesn't really need all that room, you might try aligning it off-center to one side - leaving those unneeded sections of the block remain empty.  This will help if you want to place your props closer together.</p>
+<img src="images/global/prop2pic4.jpg" width="400" height="97">
+<center>Four rotations of a car within a 3x3x1 template.</center>
+<p>When you are finished creating and aligning your prop images, be sure to save them in the \SimCity 3000 Unlimited\Apps\BACustom\Props directory. </p>
+<p><b>Composing The .met File</b></p>
+<p>All props need a .met file (short for "metric file") to tell them how to be used by the BA.  Each prop can have its own .met file, or you can put all .met data into one .met file.  That's your choice.  You just need to be sure that the .met file is in the same directory as your prop image files.  Use a basic text editor such as Notepad to write your .met files.</p>
+<p>Each line in the .met file is the instruction to apply to each prop image file.  For example, let's say that prop1.bmp is a stair that used the 1x3x3 template and that you've also created prop2.bmp, prop3.bmp, and prop4.bmp for each of the rotations of that stair.  The first line of your .met file should say this:<br>
+1,3,3:"prop1.bmp","prop2.bmp","prop3.bmp","prop4.bmp"</p>
+<p>The first three numbers identify the template file used to create prop1.bmp - the first mentioned image file in the .met line.  The three other image files on the line refer to the rotations of the first image file, in order of counter-clockwise rotation. </p> 
+<p>The second line of your .met file would read like this:</p>
+<p>3,1,3:"prop2.bmp","prop3.bmp","prop4.bmp","prop1.bmp"</p>
+<p>All the same ideas apply here as in the first line.  The template file for prop2.bmp was 3x1x3 because the stairs were long and narrow and rotating 90 degrees would require the box to orient the other direction.  Also, the sequence of rotations has shifted on, prop3.bmp the next rotation counter-clockwise after prop2.bmp, and so on.  Starting to get it now?  The entire .met file for this stair should read:</p>
+<p>1,3,3:"prop1.bmp","prop2.bmp","prop3.bmp","prop4.bmp"</p>
+<p>3,1,3:"prop2.bmp","prop3.bmp","prop4.bmp","prop1.bmp"</p>
+<p>1,3,3:"prop3.bmp","prop4.bmp","prop1.bmp","prop2.bmp"</p>
+<p>3,1,3:"prop4.bmp","prop1.bmp","prop2.bmp","prop3.bmp"</p>
+
+<p>Save the .met file as any name you like, but with ".met" at the end.  Be sure that this file and all the image files you have used are in the \SimCity 3000 Unlimited\Apps\BACustom\Props directory (or in a subdirectory within it).  Restart the BA, go to Props mode and select "custom" in the pull down menu, and there you should see the fruits of your labor!</span></p>
+<p><A href="ccp1.phtml">Back</A></p>
+ 								</TD>
+							</TR>
+						</TABLE><!-- end content sub table -->
+					</TD>
+				</TR>
+			</TABLE><!-- end content layout table -->
+		</TD>
+	</TR>
+</TABLE><!-- end master table -->
+<SCRIPT language="Javascript">writeCopyright("basic", 2);
+</SCRIPT>
+</BODY>
+</HTML>

@@ -1,0 +1,183 @@
+<HTML>
+<HEAD>
+<TITLE>Email Form</TITLE>
+<link rel="stylesheet" href="../../../../mainstyle.css">
+	<SCRIPT SRC="../../../../code/copyright.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../../code/sharednav.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../../code/banner.js" LANGUAGE="JavaScript"></SCRIPT>
+<SCRIPT language="JavaScript"><!--
+function IsAlpha( str ) {
+	if (str+"" == "undefined" || str+"" == "null" || str+"" == "")	
+		return false;
+
+	var isValid = true;
+
+	str += "";
+  	for (i = 0; i < str.length; i++) {
+		if ( !( ((str.charAt(i) >= "a") && (str.charAt(i) <= "z")) ||
+      			((str.charAt(i) >= "A") && (str.charAt(i) <= "Z")) ) ) {
+         				isValid = false;
+         				break;
+      			}
+   }   
+	return isValid;
+}
+function IsNull( val ) {
+	var isValid = false;
+
+ 	if (val+"" == "null")
+ 		isValid = true;
+		
+	return isValid;
+}
+function IsUndef( val ) {
+	var isValid = false;
+
+ 	if (val+"" == "undefined")
+ 		isValid = true;
+		
+	return isValid;
+}
+function IsBlank( str ) {
+	var isValid = false;
+
+ 	if ( IsNull(str) || IsUndef(str) || (str == "") )
+ 		isValid = true;
+		
+	return isValid;
+}
+function IsValidEmail( str ) {
+	if (str+"" == "undefined" || str+"" == "null" || str+"" == "")	
+		return false;
+
+	var isValid = true;
+
+	str += "";
+
+	namestr = str.substring(0, str.indexOf("@"));
+	domainstr = str.substring(str.indexOf("@")+1, str.length);
+  	if (IsBlank(str) || (namestr.length == 0) || 
+			(domainstr.indexOf(".") <= 0) ||
+			(domainstr.indexOf("@") != -1) ||
+			!IsAlpha(str.charAt(str.length-1)))
+		isValid = false;
+   
+   	return isValid;
+}
+
+var errstring;
+var errselect;
+function AddError(errstr, errsel) {
+	if ( IsBlank(errstring) && !IsNull(errstr) )
+		errstring = errstr;
+	else
+		errstring += "\n\n" + errstr;
+	if ( IsBlank(errselect) && !IsNull(errsel) )
+		errselect = errsel;
+}
+
+function ValidateForm(form) {
+ 	if ( form.useremail && !IsValidEmail( form.useremail.value ))
+ 		AddError("A valid return email address is required to send email.", "useremail");
+		
+ 	if (!form.category.selectedIndex)
+ 		AddError("You must select a category for this email.", null);
+		
+ 	if (IsBlank(form.subject.value))
+ 		AddError("You must enter a subject for this email.", "subject");
+
+ 	if (IsBlank(form.message.value))
+ 		AddError("You must enter an email message.", "message");
+
+	if (!IsBlank(errstring)){
+		alert(errstring);
+		if ( !IsBlank(errselect) ) { 
+			eval( "form." + errselect + ".focus()" );
+			eval( "form." + errselect + ".select()" );
+		}
+		errstring="";
+		errselect="";
+		return false;
+ 	}
+	return true;
+}
+// -->
+</SCRIPT>
+</HEAD>
+<BODY bgcolor="#ffffff">
+<FORM name="email" action="form.phtml" method="post" onsubmit="return ValidateForm(this);">
+<table width="610" border="0" cellspacing="0" cellpadding="0">
+
+		<!------------------------------ ROW 1 (Banner) -------------------------------------->
+	
+		<!-- Begin banner row-->
+		<tr>
+			<SCRIPT LANGUAGE="JavaScript">writeBannerHTML(3);</SCRIPT>
+		</tr>
+		<!-- End banner row -->
+
+		<!------------------------------ ROW 2 (Spacer) -------------------------------------->
+
+		<tr>
+			<td colspan="3">&nbsp;</td>
+		</tr>
+
+		<!------------------------------ ROW 3 (Content) -------------------------------------->
+
+		<tr>
+			<td>
+	<TABLE border="0" cellspacing="5" cellpadding="5" width="100%">
+		<TR valign="top">
+		<SPAN class="MainRedheader">Email Form</SPAN><BR>
+			<TH align="right" width="150">
+			From:
+			</TD>
+			<TD>&lt;<INPUT name="useremail" maxlength="32" value="" onFocus="this.select()">&gt;<br><SPAN class="star"><font size="-2">Enter your email address above (i.e. binky@somedomain.com)</font></SPAN><INPUT name="username" type="hidden" value="Internet User">
+			</TD>
+		</TR>
+		<TR>
+			<TH align="right" width="150">To:
+			</TD>
+			<TD>The SimCity Website Team
+			</TD>
+		</TR>
+		<TR>
+			<TH align="right" width="150">Category:
+			</TH>
+			<TD>
+				<SELECT name="category" size="1">
+					<OPTION value="">&lt;Choose Category&gt;
+					<OPTION value="TS-PR">Press/Public Relations/Marketing<OPTION value="SC-LINKS">Fan Site Links<OPTION value="SC-TIPS">Customizing SimCity 3000 Unlimited<OPTION value="SC-WEB">Web Site Suggestions<OPTION value="SC-IDEA">Game Suggestions<OPTION value="SC-SUPP">Technical Support Email				</SELECT>
+			</TD>
+		</TR>
+		<TR>
+			<TH align="right" width="150">Subject:
+			</TH>
+			<TD>
+				<input name="subject" size="30" maxlength="30" onFocus="this.select()">
+			</TD>
+		</TR>
+		<TR>
+			<TH valign="top" align="right" width="150">Message:
+			</TH>
+			<TD>
+				<textarea cols=50 rows=10 name="message" wrap="virtual"></textarea>
+			</TD>
+		</TR>
+		<TR>
+			<TD colspan="2" align="center" valign="top">
+				<BR><SPAN class="star">(ALL FIELDS ARE REQUIRED)</SPAN><BR>
+				<input type="submit" value="Send Email">&nbsp;<input type="Reset">
+			</TD>
+		</TR>		
+	</TABLE>
+	</td>
+	</tr>
+	</table>
+</FORM>
+<SCRIPT language="Javascript">
+		writeCopyright("privacy", 3);
+	</SCRIPT>
+
+</BODY>
+</HTML>

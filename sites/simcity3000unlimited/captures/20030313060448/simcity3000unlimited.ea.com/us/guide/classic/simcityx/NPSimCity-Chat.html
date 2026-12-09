@@ -1,0 +1,533 @@
+<!--
+SimCity Classic
+Copyright 1998, Electronic Arts, Inc.
+
+SimCity Designed by Will Wright
+Web Version Designed and Programmed by Michael Perry
+Art and Layout by Bonnie Boruki
+-->
+
+<html>
+
+<title>SimCity Classic Chat</title>
+
+<head>
+<LINK REL=StyleSheet HREF="SimCityX.css" TYPE="text/css">
+
+<script LANGUAGE="JavaScript1.2">
+<!--
+
+var		trace = java.lang.System.out.println;
+
+var		SimCityDate = "Date";
+var		SimCityFunds = "Funds";
+var		SimCityPopulation = "Population";
+var		SimCityMessage = "Game Message";
+
+var		AdvisorSet = false;
+
+var             UpdateInterval = 0;
+var             SellInterval = 0;
+
+var		lastsimmessage = new java.lang.String("None");
+
+function setTool(toolSelected)
+{
+
+	 document.layers["CityBox"].document.plugins["NPSimCity"].SetTool(toolSelected);
+
+}
+
+function setSimSpeed(speed)
+{
+	document.layers["CityBox"].document.plugins["NPSimCity"].SetSimSpeed(speed);
+
+        if (speed == 0)
+        {
+                document.layers["MessageBox"].document.write("<font size='2' face='Arial, Helvetica, sans-serif'>*** PAUSED ***</font>");
+                document.layers["MessageBox"].document.close();
+                clearInterval(UpdateInterval);
+                clearInterval(SellInterval);
+                UpdateInterval = 0;
+                SellInterval = 0;
+        }
+        else
+        {
+                document.layers["MessageBox"].document.write(" ");
+                document.layers["MessageBox"].document.close();
+                if (UpdateInterval == 0)
+	        	UpdateInterval = setInterval(OnUpdateCityInfo, 3000);
+                if (SellInterval == 0)
+		        SellInterval = setInterval("updatePromo()", 8000);
+        }
+
+}
+
+function newCity()
+{
+        var newCity;
+        var oldSpeed;
+        newCity = window.confirm("Are you sure you want to start a new city?");
+        if (newCity)
+        {
+	        document.layers["CityBox"].document.plugins["NPSimCity"].StartNewCity();
+	        document.layers["CityBox"].document.plugins["NPSimCity"].SetCityName(parent.LoginInfo.document.LoginInfo.UserName.value);
+		setSimSpeed(0);
+        }
+
+}
+
+function loadCity()
+{
+
+	document.layers["CityBox"].document.plugins["NPSimCity"].LoadSavedCity();
+
+}
+
+function saveCityAs()
+{
+//        if (document.layers["CityBox"].document.plugins["NPSimCity"].GetCityName() == "New City")
+	        document.layers["CityBox"].document.plugins["NPSimCity"].SetCityName(parent.LoginInfo.document.LoginInfo.UserName.value);
+
+        document.layers["CityBox"].document.plugins["NPSimCity"].SaveCityAs();
+
+}
+
+function scrollX(x)
+{
+        document.layers["CityBox"].document.plugins["NPSimCity"].ScrollEditX(x);
+}
+
+function scrollY(y)
+{
+        document.layers["CityBox"].document.plugins["NPSimCity"].ScrollEditY(y);
+}
+
+
+function updateValues()
+{
+
+	document.layers["DateBox"].document.write(SimCityDate);
+	document.layers["DateBox"].document.close();
+
+	document.layers["FundsBox"].document.write(SimCityFunds);
+	document.layers["FundsBox"].document.close();
+
+	document.layers["PopBox"].document.write(SimCityPopulation);
+	document.layers["PopBox"].document.close();
+
+        document.layers["MessageBox"].document.write(SimCityMessage);
+	document.layers["MessageBox"].document.close();
+
+}
+
+
+function autoGotoReturn()
+{
+
+	document.layers["CityBox"].document.plugins["NPSimCity"].ReturnFromAutoGoto();
+	document.AutoGotoReturnBoxB.visibility = "show";
+	document.AutoGotoReturnBoxA.visibility = "hide";
+
+}
+
+////////
+// "Event" Handlers from NPSimCity and SimCityListener
+
+function OnUpdateCityInfo()
+{
+
+//	trace("Got OnUpdateCityInfo");
+
+	SimCityDate = document.layers["CityBox"].document.plugins["NPSimCity"].GetDate();
+	SimCityFunds = document.layers["CityBox"].document.plugins["NPSimCity"].GetFunds();
+	SimCityPopulation = document.layers["CityBox"].document.plugins["NPSimCity"].GetPopulation();
+//	SimCityMessage = document.layers["CityBox"].document.plugins["NPSimCity"].GetSimMessage();
+        message = document.layers["CityBox"].document.plugins["NPSimCity"].GetSimMessage();
+
+        if (message.compareTo(lastsimmessage) != 0)
+        {
+
+                lastsimmessage = message;
+	        SimCityMessage = message;
+                
+        }
+
+        //updateValues();
+        setTimeout(updateValues, 100);
+
+}
+
+function OnTaxTime()
+{
+
+}
+
+function OnAutoGoto()
+{
+
+	document.AutoGotoReturnBoxA.visibility = "show";
+	document.AutoGotoReturnBoxB.visibility = "hide";
+
+}
+
+function OnSimSpeedChanged()
+{
+
+}
+
+// done: Event handlers
+////////
+
+function CheckValidLocation()
+{
+	if (AdvisorSet == false)
+	{
+		SetAdvisor();
+		AdvisorSet = true;
+	}
+
+	if (typeof(document.CheckValidLoc) == "undefined")
+	{
+		setTimeout(CheckValidLocation, 100);
+	}
+	else
+	{
+	        //if (parent.LoginInfo.document.LoginInfo.BrowserType.value == "Unknown")
+	        if (parent.LoginInfo.document.LoginInfo.BrowserType.value != "nav4up")
+	        {
+	                window.location = "DetectBrowser.html";
+	        }
+
+		document.layers["CityBox"].document.plugins["NPSimCity"].SetValidLocation(document.CheckValidLoc.ValidateLocation());
+                // either the plugin can call OnUpdateCityInfo, or we can poll it ourselves.
+                // polling seems to be less CPU intensive
+      		//document.layers["CityBox"].document.plugins["NPSimCity"].SetUpdateRate(2000);
+
+                document.layers["MessageBox"].document.write("<font size='2' face='Arial, Helvetica, sans-serif'>*** PAUSED ***  (Right-click to scroll around the map)</font>");
+                document.layers["MessageBox"].document.close();
+
+                ResizeEverything();
+	        //setInterval("updatePromo()", 8000);
+	}
+
+}
+
+function SetAdvisor()
+{
+	if (typeof(document.listener) == "undefined")
+	{
+		setTimeout(SetAdvisor, 100);
+	}
+	else
+	{
+		document.layers["CityBox"].document.plugins["NPSimCity"].advise(document.listener);
+		trace("Set Advisor to listener");
+	}
+
+}
+
+firstload = true;
+
+function ResizeEverything()
+{
+
+        document.TopLayer.left = 0;
+        document.TopLayer.top = 0;
+        document.TopLayer.resizeTo(window.innerWidth, 22);
+        document.TopLayer2.left = 0;
+        document.TopLayer2.top = 0;
+        document.TopLayer2.resizeTo(window.innerWidth, 21);
+        document.TopLayer.visibility ="show";
+        document.TopLayer2.visibility ="show";
+
+        document.BetaText.resizeTo(418, 13);
+        document.BetaText.visibility ="show";
+
+        document.LoadingText.visibility ="hide";
+
+        document.NewBox.visibility ="show";
+        document.LoadBox.visibility ="show";
+        document.SaveBox.visibility ="show";
+        document.HelpBox.visibility ="show";
+        document.DateBox.visibility ="show";
+	document.DateBox.resizeTo(128,18);
+	document.DateBox.bgColor = "#ffffff";
+        document.FundsBox.visibility ="show";
+        document.FundsBox.resizeTo(128,18);
+	document.FundsBox.bgColor = "#ffffff";
+        document.PopBox.visibility ="show";
+        document.PopBox.resizeTo(128,18);
+	document.PopBox.bgColor = "#ffffff";
+        document.BudgetBox.visibility ="show";
+        document.RatingBox.visibility ="show";
+        document.CityTools.visibility ="show";
+        document.bigbluebackgroundborder.visibility ="show";
+        document.MessageBox.visibility ="show";
+        document.MessageBox.resizeTo(502,19);
+        document.MessageBox.bgColor = "#ffcc66";
+        document.CityBox.visibility ="show";
+        document.SimSpeedBox.visibility ="show";
+
+        if (firstload == true)
+        {
+	        document.AutoGotoReturnBoxB.visibility ="show";
+                firstload = false;
+        }
+
+
+
+}
+
+
+
+LoggedIn = false;
+
+window.onresize = ResizeEverything;
+
+var helpwindow;
+var budgetwindow;
+var ratingswindow;
+
+function popwin(URL, Name, Props, thisWin)
+{
+	var newwin = open(URL, Name, Props);
+        if (newwin.opener == null)
+        	newwin.opener = window;
+        newwin.opener.name = thisWin;
+        return newwin;
+}
+
+function popHelp()
+{
+
+	helpwindow = window.open("help/index.html", "Help", "width=450,height=400,resizable=1,scrollbars=1,status=0,toolbar=0");
+
+}
+function popBudget()
+{
+
+	budgetwindow = popwin("NPSimCity-Budget.html", "Budget", "width=400,height=300,resizable=1,scrollbars=0,status=0,toolbar=0", "CityWindow");
+
+}
+function popRatings()
+{
+
+	ratingswindow = popwin("NPSimCity-Ratings.html", "Ratings", "width=400,height=300,resizable=1,scrollbars=0,status=0,toolbar=0", "CityWindow");
+
+}
+
+numpromos = 11;
+promotext = new Array(numpromos);
+promotext[0] = "Experience the future of SimCity with SimCity 3000...";
+promotext[1] = "Click on the icon below for more info...";
+promotext[2] = "You're playing your daddy's SimCity...";
+promotext[3] = "Build your own future with SimCity 3000. Click below.";
+promotext[4] = "You're experiencing the historic SimCity...";
+promotext[5] = "... now, experience the future of SimCity";
+promotext[6] = "... click on the icon below to tour SimCity 3000";
+promotext[7] = "More power than ever before to build your city your way...";
+promotext[8] = "Click on the icon below to tour SimCity 3000...";
+promotext[9] = "SimCity then...";
+promotext[10] = "SimCity now... click below to tour SimCity 3000.";
+
+currentpromo = 0;
+
+function updatePromo()
+{
+
+        SimCityMessage = promotext[currentpromo];
+//	document.layers["MessageBox"].document.write(SimCityMessage);
+        setTimeout(updateValues, 100);
+        currentpromo = currentpromo + 1;
+        if (currentpromo >= numpromos)
+                currentpromo = 0;
+}
+
+zoomlevel = 1;
+
+function zoomOut()
+{
+
+        if (zoomlevel < 3)
+        {
+                zoomlevel++;
+                document.layers["CityBox"].document.plugins["NPSimCity"].SetZoomLevel(zoomlevel);
+        }
+
+}
+
+function zoomIn()
+{
+
+        if (zoomlevel > 1)
+        {
+                zoomlevel--;
+                document.layers["CityBox"].document.plugins["NPSimCity"].SetZoomLevel(zoomlevel);
+        }
+
+
+}
+
+
+//-->
+
+</script>
+</head>
+
+<!--
+
+BULLDOZER 0
+ROAD      1
+LTRAIL    2   /* Light Rail */
+UTIL      3
+GREEN     4
+RES       5
+COM       6
+INDST     7
+FIRED     8
+POLICED   9
+
+POWER    10
+STADIUM  11
+Airport    12
+Seaport    13
+NukePower	14
+
+-->
+
+
+<BODY onload="setTimeout(CheckValidLocation, 500)">
+
+<layer id="TopLayer" bgcolor="#ffffff" visibility="hide">
+</layer>
+<layer id="TopLayer2" bgcolor="#ffffff" visibility="hide">
+</layer>
+
+<layer top=0 left=10>
+<img src=scgfx/classiclogo2.gif>
+</layer>
+
+<layer id="BetaText" class=TitleText top=5 left=309 visibility="hide">
+<img src=scgfx/tagline.gif>
+</layer>
+
+
+<layer id="LoadingText" top = 72 left=10>Starting SimCity...</layer>
+
+<layer id=NewBox left = 10 top = 50 width = 64 height = 22 visibility="hide">
+<a href=javascript:newCity() >
+<img width=26 height=24 id=save src=scgfx/a23.gif border=0></a> New
+</layer>
+
+<!--        x = 56 + 24 + 4 -->
+<layer id=SaveBox left = 10 top = 76 width = 64 height = 22 visibility="hide">
+<a href=javascript:saveCityAs() >
+<img width=26 height=24 id=save src=scgfx/a16.gif border=0></a> Save
+</layer>
+
+<!--        x = 56 + 24 + 24 + 4 + 4 -->
+<layer id=LoadBox left = 10 top = 102 width = 64 height = 22 visibility="hide">
+<a href=javascript:loadCity()>
+<img width=26 height=24 id=load src=scgfx/a17.gif border=0></a> Load
+</layer>
+
+
+<layer id=DateBox left=10 top=136 visibility="hide">
+Date
+</layer>
+
+<!--        x = 144 + 24 + 2; -->
+<layer id=FundsBox left=10 top= 156 visibility="hide">
+Funds
+</layer>
+
+<!--        x = 144 + 24 + 24 + 2 + 2; -->
+<layer id=PopBox left=10 top= 176 visibility="hide">
+Population
+</layer>
+
+<!--        x = 228; -->
+<layer id=BudgetBox left=74 top= 50 width=64 height=22 visibility="hide">
+<a href=javascript:popBudget()><img width=26 height=24 id=budget src=scgfx/a19.gif border=0></a> Budget
+</layer>
+
+<!--        x = 228 + 24 + 4; -->
+<layer id=RatingBox left=74 top= 76 width=64 height=22 visibility="hide">
+<a href=javascript:popRatings()><img width=26 height=24 id=rating src=scgfx/a20.gif border=0></a> Rating
+</layer>
+
+<layer id=HelpBox left = 74 top = 102 width = 64 height = 22 visibility="hide">
+<a href=javascript:popHelp()><img width=26 height=24 id=help src=scgfx/a18.gif border=0></a> Help
+</layer>
+
+
+<layer id=CityTools top=27 left=162 width=58 height=208 visibility="hide">
+<a href=javascript:setTool(0)><img width=26 height=24 id=doze src="scgfx/a1.gif" hspace=0 vspace=0 border=0 alt="Bulldoze - $1"></a>
+<a href=javascript:setTool(1)><img width=26 height=24 id=road src="scgfx/a2.gif" hspace=0 vspace=0 border=0 alt="Roads - $10"></a>
+<a href=javascript:setTool(2)><img width=26 height=24 id=rail src="scgfx/a3.gif" hspace=0 vspace=0 border=0 alt="Rail - $20"></a>
+<a href=javascript:setTool(3)><img width=26 height=24 id=power src="scgfx/a4.gif" hspace=0 vspace=0 border=0 alt="Power Lines - $5"></a>
+<a href=javascript:setTool(10)><img width=26 height=24 id=coal src="scgfx/a5.gif" hspace=0 vspace=0 border=0 alt="Coal Power Plant - $3000"></a>
+<a href=javascript:setTool(14)><img width=26 height=24 id=nuke src="scgfx/a6.gif" hspace=0 vspace=0 border=0 alt="Nuclear Power Plant - $5000"></a>
+<a href=javascript:setTool(5)><img width=26 height=24 id=res src="scgfx/a7.gif" hspace=0 vspace=0 border=0 alt="Residential Zone - $100"></a>
+<a href=javascript:setTool(6)><img width=26 height=24 id=com src="scgfx/a8.gif" hspace=0 vspace=0 border=0 alt="Commercial Zone - $100"></a>
+<a href=javascript:setTool(7)><img width=26 height=24 id=ind src="scgfx/a9.gif" hspace=0 vspace=0 border=0 alt="Industrial Zone - $100"></a>
+<a href=javascript:setTool(13)><img width=26 height=24 id=sea src="scgfx/a10.gif" hspace=0 vspace=0 border=0 alt="Seaport - $5000"></a>
+<a href=javascript:setTool(12)><img width=26 height=24 id=air src="scgfx/a11.gif" hspace=0 vspace=0 border=0 alt="Airport - $10000"></a>
+<a href=javascript:setTool(4)><img width=26 height=24 id=park src="scgfx/a12.gif" hspace=0 vspace=0 border=0 alt="Park - $10"></a>
+<a href=javascript:setTool(9)><img width=26 height=24 id=cop src="scgfx/a13.gif" hspace=0 vspace=0 border=0 alt="Police Station - $500"></a>
+<a href=javascript:setTool(8)><img width=26 height=24 id=fire src="scgfx/a14.gif" hspace=0 vspace=0 border=0 alt="Fire Station - $500"></a>
+<a href=javascript:setTool(11)><img width=26 height=24 id=stadium src="scgfx/a15.gif" hspace=0 vspace=0 border=0 alt="Stadium - $3000"></a>
+</layer>
+
+<layer id=bigbluebackgroundborder zIndex = 0 top=27 left=224 width=504 height=217 bgcolor=#000099 visibility="hide">
+</layer>
+
+<layer id=MessageBox top=28 left=225 width=502 height=19 visibility="hide">
+Messages
+</layer>
+
+<layer id=CityBox top=48 left=225 width=502 height=175 visibility="hide">
+<embed type = application/x-simcityclassic name="NPSimCity"
+	WIDTH = 502
+	HEIGHT = 175>
+</embed>
+</layer>
+
+<layer id=AutoGotoReturnBoxA top=224 left=225 width=250 height=19 bgcolor=#ffcc66 visibility="hide">
+Zoom
+<a href=javascript:zoomOut()><img align=absbottom vspace=0 width=20 height=19 id=zoomout src="scgfx/a21.gif" alt="Zoom Out" border=0></a>
+<a href=javascript:zoomIn()><img align=absbottom vspace=0 width=20 height=19 id=zoomin src="scgfx/a22.gif" alt="Zoom In" border=0></a>
+<a href=javascript:autoGotoReturn()>Return</a>
+</layer>
+<layer id=AutoGotoReturnBoxB top=224 left=225 width=250 height=19 bgcolor=#ffcc66 visibility="hide">
+Zoom
+<a href=javascript:zoomOut()><img align=absbottom vspace=0 width=20 height=19 id=zoomout src="scgfx/a21.gif" alt="Zoom Out" border=0></a>
+<a href=javascript:zoomIn()><img align=absbottom vspace=0 width=20 height=19 id=zoomin src="scgfx/a22.gif" alt="Zoom In" border=0></a>
+</layer>
+
+<layer id=SimSpeedBox top=224 left=476 width=251 height=19 bgcolor=#ffcc66 visibility="hide">
+Speed:
+<a href=Javascript:setSimSpeed(3)>Start</a> /
+<a href=Javascript:setSimSpeed(0)>Pause</a>
+
+<a href=Javascript:scrollX(-3)><img border=0  hspace=0 vspace=0 height=19 align=absbottom src=scgfx/arrowl.gif></a>
+<a href=Javascript:scrollY(-3)><img border=0  hspace=0 vspace=0 height=19 align=absbottom src=scgfx/arrowu.gif></a>
+<a href=Javascript:scrollY(3)><img border=0  hspace=0 vspace=0 height=19 align=absbottom src=scgfx/arrowd.gif></a>
+<a href=Javascript:scrollX(3)><img border=0  hspace=0 vspace=0 height=19 align=absbottom src=scgfx/arrowr.gif></a>
+
+</layer>
+
+
+<applet
+	name=CheckValidLoc
+	code=CheckLocation.class
+	width = 1
+	height = 1>
+</applet>
+
+
+
+
+</BODY>
+</html>
