@@ -41,6 +41,9 @@ change. It runs after versions and before sitemap. For each page:
      cdx/external.cdx (the "id_" address, which gives the file): the latest
      capture at or before the time of the page, else the first one after it.
      When the file has no capture, the link does not change.
+ 12. A link to a file that is too large to deploy (manifest.json "media",
+     see the place tool) goes to the capture of that file (the "id_"
+     address).
 
 Usage:
     bash kit/wsk localize <site> [--check]
@@ -102,6 +105,8 @@ class Localizer:
         man = json.load(open(mpath, encoding="utf-8")) if os.path.isfile(mpath) else {}
         self.queries = man.get("queries", {})
         self.hist = man.get("history_files", {})
+        # Files too large to deploy (place puts them in media/): link to the capture.
+        self.media = {p: e["wayback"] for p, e in man.get("media", {}).items()}
         self.page_ts = {}
         self.main_rel = {}        # site path of each address of a page -> file of the page
         vpath = site.path("versions")
@@ -177,6 +182,9 @@ class Localizer:
         query = self.sp.norm_query(p.query)
         new = None
         keep_query = ""
+        if not query and path in self.media and not self.exists(path):
+            self.stats["wayback file"] += 1
+            return self.media[path]
         if query and path in self.queries and query in self.queries[path]:
             new = self.queries[path][query]["file"]
             # Keep the query string: scripts on old pages read location.search
