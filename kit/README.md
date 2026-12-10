@@ -241,6 +241,32 @@ A large site can have too many versions for the 20,000-file limit of Cloudflare 
   The output is `sites/<site>/archive/<site>-older-versions.7z.001`, `.002` and so on. Each part is smaller than 95 MB, because GitHub refuses files larger than 100 MB. The archive has the older captures, unchanged, at `captures/<timestamp>/<host>/<path>`, with `versions.json`, `SHA256SUMS` and `README.txt`. The tool tests the archive and checks each file against `SHA256SUMS`. The build does not deploy the `archive/` folder.
 - To get all versions back into `captures/`, unpack the first part into the site folder: `7z x sites/<site>/archive/<site>-older-versions.7z.001 -osites/<site>`.
 
+### Forums
+
+On a forum, many addresses show the same page. For example, page 2 of a thread can be at `/forums/2/7/ShowThread.aspx`, at `/forums/2/9/ShowThread.aspx` (with the ID of a post, not of the thread), and at the address of each post on that page (`/forums/permalink/7/9/ShowThread.aspx`). Often the address does not tell which page it shows, but the page itself does. A redirect page for each of these addresses can use too many files. Use these settings:
+
+- `[[versions.content_keys]]` gives the page of a capture from its content. For a capture at a path that matches `url`, the tool searches each regex in `find` in the capture. The named groups of the matches fill the `to` template. When a group has no match, the value comes from `defaults`. When a value is missing, the capture stays at its own path.
+
+  ```toml
+  [[versions.content_keys]]
+  url = '^/forums/(thread/\d+\.aspx|\d+/\d+/showthread\.aspx|permalink/\d+/\d+/showthread\.aspx)$'
+  find = ['rss\.aspx\?ForumID=\d+&(?:amp;)?PostID=(?P<thread>\d+)', 'Page (?P<page>\d+) of \d+']
+  defaults = { page = "1" }
+  to = "/forums/{page}/{thread}/showthread.aspx"
+  ```
+
+- `[versions] alias_patterns` sends paths that match a regex to a page, also the result of a content key. The first pattern that matches is used. Use simple regexes that also work in JavaScript (no `(?i)`), because the 404 page uses them too. For example, page 1 of a thread is the thread page:
+
+  ```toml
+  alias_patterns = [['^/forums/1/(\d+)/showthread\.aspx$', '/forums/thread/\1.aspx']]
+  ```
+
+- An address belongs to the page of its latest capture that has a key. Each page shows its latest real capture from all its addresses.
+- `[versions] alias_files = false`: the other addresses of a page get no redirect page. The build writes them in one file, `/alias-map.json`, with the `alias_patterns`. The build changes each link to such an address into a link to the page. The 404 page reads the map and opens the page, for example for a link from another site.
+- `[localize] same_page_anchors` lists regexes of paths, for example `['^/forums/permalink/']`. A link to such a path with an anchor (`/forums/permalink/7/12/ShowThread.aspx#12`) becomes `#12` when the page has the anchor `12`. Thus the link to each post goes to the post on the same page.
+- A `<link rel="alternate">` (for example an RSS feed) to an address outside the site goes to the Wayback Machine, as a link does.
+- `bash kit/wsk.sh crosslinks <site> --export-paths` also writes the other addresses, as `<address><TAB><page>` lines.
+
 ### Frame sets
 
 Many old sites use frame sets with small frames of a fixed size and no scroll bars. A full archive notice and a PAGE HISTORY bar in each frame cover the old content. Thus the `frames` step does these things:
@@ -284,6 +310,17 @@ Settings for old servers, in `[site]` and `[versions]`:
 - `index_to_dir = "always"`: `dir/default.asp`, `dir/index.html` and the like are the page `dir/`, also when `dir/` has no capture. The other addresses get redirect pages.
 - `[download] scope` and `exclude` also set which pages belong to the site. On a shared host, put only the folder of the site in `scope`.
 - `[download] store_only`: patterns of addresses that go into the raw store but not on the site. The download tool gets them, and the other tools skip them. Use it for a second address form of the same pages, for example the template addresses of a content system (`/Templates/Page.aspx?ID=...`) when the site also has the normal addresses.
+- `url_map`: rules that give addresses a new path on our site. Each rule is `[regex, path]`. The regex must match all of the unquoted original path and query. The path can use the groups of the regex. The first rule that matches wins. Use it for addresses of server programs that have a session code: then all captures of one page get one path, and they are versions of that page. The links to these addresses go to the new path. When we do not have the page, the link goes to the Wayback Machine. With `[versions] query_pages_missing = "own"`, the link goes to the new path also when we do not have the page. Then the gap lists have it, and `[unlink]` can remove the link. A rule applies only to addresses in `[download] scope` that no `exclude` pattern matches. For example, a forum from 1996:
+
+  ```toml
+  [site]
+  url_map = [
+    ['/cgi-bin/WebX(\?14@\^\d+@/)?', "/forums/board/"],
+    ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4f0', "/forums/board/simcity-2000/"],
+    ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4f0/(\d+)', '/forums/board/simcity-2000/\1/'],
+  ]
+  ```
+- `[versions] show`: the capture that a page shows, when the latest real capture is not the best one, for example `{ "/forums/sc2000bbs/" = "19990428144410" }`. The other captures stay in the PAGE HISTORY bar.
 
 ### More than one original site on one host
 
@@ -458,6 +495,9 @@ Old download pages often link to files on a different host, for example `downloa
 - A link goes to the same path on our host. When we do not have that page, the link goes to the home page of our host.
 - `to_prefix` puts the path in a folder of our host, for an original site that is in a folder (see [More than one original site on one host](#more-than-one-original-site-on-one-host)).
 - To tell the kit which pages another site has, put its path list in `linkmap.d/<host>.paths`. Make the list with `bash kit/wsk.sh crosslinks <site> --export-paths`.
+- A line `<address><TAB><page>` in a `.paths` file is another address of a page. A link to that address goes to the page.
+- `case_insensitive = true` in a link entry compares the path in lowercase, for a target site from an IIS server.
+- `missing = "wayback"` in a link entry sends a link to a path that the `.paths` file does not have to its Wayback Machine copy, not to the home page of our host.
 
 ## Settings
 
@@ -472,11 +512,11 @@ Each site has its settings in `sites/<site>/site.toml`. The template from `new_s
 | `[theme]` | Colours, font and width of the banner and the PAGE HISTORY bar. |
 | `[banner]` | Label and era of the archive notice. |
 | `[seo]` | Site name, title suffix, share image, descriptions, game data, languages. |
-| `[versions]` | Version limit, history on or off, session-code patterns, markers of captures that are not real. |
+| `[versions]` | Version limit, history on or off, session-code patterns, markers of captures that are not real, aliases and content keys (forums). |
 | `[placeholders]` | On or off, and the colours of the boxes for images that were not archived. `[placeholders.menus]`: menus of links for lost Flash menus. |
 | `[flash]` | Address of the Ruffle script, and the Ruffle `autoplay` and `unmute_overlay` settings. Set `autoplay = "on"` and `unmute_overlay = "hidden"` when the menus of a site are Flash movies with sound. Without these settings, such a menu shows only a play button. |
 | `[unlink]` | `prefixes`: folders whose pages get no links to lost pages, for example `["/forums/"]`. |
-| `[localize]` | `wayback_hosts` for files on other hosts; `popups = "same-window"` to open pop-up windows in the full window. |
+| `[localize]` | `wayback_hosts` for files on other hosts; `popups = "same-window"` to open pop-up windows in the full window; `same_page_anchors` for forum post links. |
 | `[frames]` | `enabled` and `height` of the notice row of frame sets; `fill` and `[[frames.fixed]]` for frame sets of a fixed size. |
 | `[[compat]]` | Style sheets and scripts for pages whose old scripts (for Internet Explorer 4 or Netscape 4) do not run in modern browsers, for example to show hidden text. See `wsk/compat.py`. |
 | `[charset]` | The charset of pages that declare none: `default` (Windows-1252), and `prefixes` for folders, for example `{ "/korea/" = "cp949" }`. A page that declares a charset is read with it. |
@@ -525,4 +565,4 @@ Text that we write must obey ASD-STE100. This includes READMEs, `MISSING.md`, th
 bash tests/run_tests.sh
 ```
 
-The tests do not use the network. They test the version rule, the store paths, the site paths, the cross-links, the issue-reference check, the commit hook, the build of an empty site, the versions build from captures, the `place` and `localize` steps on a site in a folder of a shared IIS host, the files from a sister site, and the message board of a second host in a folder.
+The tests do not use the network. They test the version rule, the store paths, the site paths, the cross-links, the issue-reference check, the commit hook, the build of an empty site, the versions build from captures, the `place` and `localize` steps on a site in a folder of a shared IIS host, the files from a sister site, the message board of a second host in a folder, and a forum with content keys and an alias map.

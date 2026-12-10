@@ -93,13 +93,100 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 
 | Reason | Pages | Images | Flash | Other files | Links |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| The Internet Archive did not capture this address. | 5 | 11 | 0 | 32 | 63 |
+| Server program (form, chat, search or login). A static copy cannot do its work. | 1 | 0 | 0 | 0 | 3169 |
+| The Internet Archive did not capture this address. | 88 | 11 | 0 | 32 | 674 |
 | The Internet Archive has only redirect captures of this address. | 0 | 4 | 0 | 0 | 4 |
 | The Internet Archive has only error captures (for example "not found") of this address. | 1 | 0 | 0 | 1 | 8 |
-| The capture of the page does not have this anchor. | | | | | 2 |
+
+### Server program (form, chat, search or login). A static copy cannot do its work.
+
+- `/cgi-bin/` (1): `WebX` (3169 links)
 
 ### The Internet Archive did not capture this address.
 
+- `/forums/maxis-forum/chat-room/0/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/735/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/736/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/737/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/738/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/739/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/740/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/741/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/742/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/743/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/chat-room/745/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simant/10/` (1): `index.html`
+- `/forums/maxis-forum/simant/4/` (1): `index.html`
+- `/forums/maxis-forum/simant/5/` (1): `index.html`
+- `/forums/maxis-forum/simcity-2000-network-edition/10/` (1): `index.html`
+- `/forums/maxis-forum/simcity-2000-network-edition/3/` (1): `index.html`
+- `/forums/maxis-forum/simcity-2000-network-edition/4/` (1): `index.html`
+- `/forums/maxis-forum/simcity-2000-network-edition/5/` (1): `index.html`
+- `/forums/maxis-forum/simcity-2000-network-edition/6/` (1): `index.html`
+- `/forums/maxis-forum/simcity-2000-network-edition/7/` (1): `index.html`
+- `/forums/maxis-forum/simcity-2000-network-edition/8/` (1): `index.html`
+- `/forums/maxis-forum/simcity-2000-network-edition/9/` (1): `index.html`
+- `/forums/maxis-forum/simcity-2000/0/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/477/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/478/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/479/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/480/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/481/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/482/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/483/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/484/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/485/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-2000/486/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcity-classic/1/` (1): `index.html`
+- `/forums/maxis-forum/simcity-classic/10/` (1): `index.html`
+- `/forums/maxis-forum/simcity-classic/2/` (1): `index.html`
+- `/forums/maxis-forum/simcity-classic/5/` (1): `index.html`
+- `/forums/maxis-forum/simcity-classic/7/` (1): `index.html`
+- `/forums/maxis-forum/simcity-classic/8/` (1): `index.html`
+- `/forums/maxis-forum/simcity-classic/9/` (1): `index.html`
+- `/forums/maxis-forum/simcopter/0/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/103/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/104/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/106/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/107/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/108/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/109/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/110/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/111/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/112/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simcopter/99/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simearth/1/` (1): `index.html`
+- `/forums/maxis-forum/simearth/10/` (1): `index.html`
+- `/forums/maxis-forum/simearth/3/` (1): `index.html`
+- `/forums/maxis-forum/simearth/5/` (1): `index.html`
+- `/forums/maxis-forum/simearth/6/` (1): `index.html`
+- `/forums/maxis-forum/simfarm/0/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/80/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/81/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/82/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/83/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/84/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/85/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/86/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/87/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/88/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simfarm/89/` (1): `index.html` (13 links)
+- `/forums/maxis-forum/simisle/10/` (1): `index.html`
+- `/forums/maxis-forum/simisle/35/` (1): `index.html`
+- `/forums/maxis-forum/simisle/38/` (1): `index.html`
+- `/forums/maxis-forum/simisle/41/` (1): `index.html`
+- `/forums/maxis-forum/simisle/7/` (1): `index.html`
+- `/forums/maxis-forum/simisle/9/` (1): `index.html`
+- `/forums/maxis-forum/simtower/1/` (1): `index.html`
+- `/forums/maxis-forum/simtower/10/` (1): `index.html`
+- `/forums/maxis-forum/simtower/2/` (1): `index.html`
+- `/forums/maxis-forum/simtower/3/` (1): `index.html`
+- `/forums/maxis-forum/simtower/4/` (1): `index.html`
+- `/forums/maxis-forum/simtower/5/` (1): `index.html`
+- `/forums/maxis-forum/simtower/6/` (1): `index.html`
+- `/forums/maxis-forum/simtower/7/` (1): `index.html`
+- `/forums/maxis-forum/simtower/8/` (1): `index.html`
+- `/forums/maxis-forum/teachers-forum/10/` (1): `index.html`
 - `/games/scurk/` (5): `screen1.gif`, `screen2.gif`, `screen3.gif`, `screen4.gif`, `screen5.gif`
 - `/games/simcity2000/` (34): `BgBdBubba@aol.com`, `J71384@aol.com`, `ModemMan@Prodigy.net`, `Ocanto@ibm.net`, `TTurnquist@AOL.com`, `adrian_horodeckyj@magic.ca`, `arthur130@hotmail.com` (5 links), `barneyb@prefferred.com`, `barry.leigh@ukonline.co.uk`, `benedictmail@juno.com` (3 links), `catullus@bestweb.net` (3 links), `creations-ip.html` (2 links), `creations-qz.html` (2 links), `creations-sc2k-r_s.html`, `daniel@plugnet.plugnet.com.br`, `davidjstevens@juno.com` (3 links), `eric_shepperd@hotmail.com`, `lerichsen@geocities.com`, `mpetryni@pacificrim.net`, `mtet@directcon.net`, `mustaffam@juno.com`, `nickpeihl@juno.com`, `nshaf@intur.net`, `ocanto@ibm.net`, `paulson@sunrisenet.com` (3 links), `paws@rust.net`, `peekaboo@inx.net`, `platypus@frugal.com`, `presto@ftc-i.net`, `rgraessle@dot-net.net`, `simonl@iponline.com`, `stimmel@preferred.com`, `toasted@tiac.net` (2 links), `westleyc@hotmail.com`
 - `/games/simcity2000_network_/` (3): `screen1.gif`, `screen2.gif`, `screen4.gif`
@@ -115,10 +202,5 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 
 - `/games/simcity/` (1): `flash@televar.com` (6 links)
 - `/games/simcity2000/` (1): `links.html` (2 links)
-
-### The capture of the page does not have this anchor.
-
-- `/games/simcity2000/index.html#top`
-- `/history/games-simcity2000/19981202185649.html#top`
 
 <!-- gaps:end -->

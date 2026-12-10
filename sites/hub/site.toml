@@ -13,6 +13,37 @@ hugo = true                           # false: copy static/ only, no Hugo
 case_insensitive = false              # true: the old server ignored the case of paths (IIS); use lowercase paths
 ignore_query = []                     # query parameters that do not change the page, for example ["sid"]
 origin = "http://www.maxis.com"
+# The Maxis forums go in /forums/. The WebX forum of 1996 has a session code
+# in each address (^2042); these rules remove it, so that the captures of one
+# discussion are the versions of one page. "/N" shows the messages after
+# message N.
+url_map = [
+  ['/cgi-bin/WebX(\?14@\^\d+@/)?', "/forums/maxis-forum/"],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6bf5b', "/forums/maxis-forum/teachers-forum/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6bf5b/(\d+)', '/forums/maxis-forum/teachers-forum/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4e0', "/forums/maxis-forum/simisle/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4e0/(\d+)', '/forums/maxis-forum/simisle/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4e2', "/forums/maxis-forum/simtower/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4e2/(\d+)', '/forums/maxis-forum/simtower/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4e5', "/forums/maxis-forum/simcity-2000-network-edition/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4e5/(\d+)', '/forums/maxis-forum/simcity-2000-network-edition/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4e8', "/forums/maxis-forum/simearth/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4e8/(\d+)', '/forums/maxis-forum/simearth/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4ea', "/forums/maxis-forum/simant/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4ea/(\d+)', '/forums/maxis-forum/simant/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4ec', "/forums/maxis-forum/simcity-classic/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4ec/(\d+)', '/forums/maxis-forum/simcity-classic/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4ee', "/forums/maxis-forum/simcopter/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4ee/(\d+)', '/forums/maxis-forum/simcopter/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4f0', "/forums/maxis-forum/simcity-2000/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4f0/(\d+)', '/forums/maxis-forum/simcity-2000/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c4f5', "/forums/maxis-forum/simfarm/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c4f5/(\d+)', '/forums/maxis-forum/simfarm/\1/'],
+  ['/cgi-bin/WebX\?1[34]@\^\d+@\.ee6c90a', "/forums/maxis-forum/chat-room/"],
+  ['/cgi-bin/WebX\?14@\^\d+@\.ee6c90a/(\d+)', '/forums/maxis-forum/chat-room/\1/'],
+  ['/cgi-bin/(\w+bbs)/board\.pl', '/forums/\1/'],
+  ['/bbsrules\.html', "/forums/bbsrules.html"],
+]
 
 [official]
 # The time when the site was official. Captures outside these dates are not
@@ -69,6 +100,22 @@ platform = "DOS, Windows, Mac OS, OS/2"
 date_published = "1993"
 developer = "Maxis"
 publisher = "Maxis"
+
+[[seo.descriptions]]
+prefix = "forums/index.html"
+text = "The Maxis Forum of 1996 and the Maxis bulletin boards of 1998 to 2000, recovered from the Internet Archive."
+
+[[seo.descriptions]]
+prefix = "forums/maxis-forum"
+text = "A page of the Maxis Forum (maxis.com, November 1996) with messages about the Maxis games, rebuilt from the Internet Archive."
+
+[[seo.descriptions]]
+prefix = "forums/bbsrules"
+text = "The rules of the Maxis bulletin boards (maxis.com, 1999 to 2000), rebuilt from the Internet Archive."
+
+[[seo.descriptions]]
+prefix = "forums/"
+text = "The message index of a Maxis bulletin board (maxis.com, 1998 to 2000), rebuilt from the Internet Archive."
 
 [[seo.descriptions]]
 prefix = "games/simcity2000_network_"
@@ -133,6 +180,15 @@ min_text_chars = 200
 redirects_are_pages = true             # false: a page that only redirects at once (refresh of 0 seconds) is not a version
 exclude = []                          # path prefixes with no history (forums)
 index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
+# The later captures of this board index show "0 of 80 Messages Displayed".
+show = { "/forums/sc2000bbs/" = "19990428144410" }
+# A lost forum page keeps its own address, so that the gap lists have it.
+query_pages_missing = "own"
+
+[unlink]
+# On the forum pages, a link to a page that the archive did not keep is not a
+# link. The text stays.
+prefixes = ["/forums/"]
 
 [placeholders]
 # The 1997 to 2000 crawls kept few images. Show a box with the alt text for
@@ -227,8 +283,24 @@ scope = [
   "ftp.maxis.com/tips_and_hints/askmaxis/seaports",
   "ftp.maxis.com/tips_and_hints/askmaxis/netplayers",
   "ftp.maxis.com/the_store/creations-simcity",
-  "ftp.maxis.com/the_store/creations-scurk"
+  "ftp.maxis.com/the_store/creations-scurk",
+  # The Maxis forums (WebX, 1996) and the Maxis bulletin boards (1998 to 2000).
+  # The SimCity 3000 boards belong to the simcity3000 site.
+  "maxis.com/cgi-bin/WebX",
+  "maxis.com/cgi-bin/sc2000bbs/",
+  "maxis.com/cgi-bin/scclassicbbs/",
+  "maxis.com/cgi-bin/simantbbs/",
+  "maxis.com/cgi-bin/copterbbs/",
+  "maxis.com/cgi-bin/golfbbs/",
+  "maxis.com/cgi-bin/towerbbs/",
+  "maxis.com/cgi-bin/streetsbbs/",
+  "maxis.com/cgi-bin/farmbbs/",
+  "maxis.com/bbsrules.html"
 ]
 match_type = "domain"
+more_stores = ["simcity-forums"]      # the forum captures are in their own raw store folder
 # The SimCity 3000 pages of maxis.com belong to the simcity3000 site.
-exclude = ['^https?://[^/]*maxis\.com(:80)?/games/simcity_?3000', '^https?://[^/]*maxis\.com(:80)?/products/simcity_?3000']
+exclude = ['^https?://[^/]*maxis\.com(:80)?/games/simcity_?3000', '^https?://[^/]*maxis\.com(:80)?/products/simcity_?3000',
+  # Forum search forms, settings forms, post forms and the message pages of
+  # the bulletin boards (the archive has only "No Message!" for these).
+  'WebX\?126@', 'board\.pl\?(read=|reconfigure|post)']

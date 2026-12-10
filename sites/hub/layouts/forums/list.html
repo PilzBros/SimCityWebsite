@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Maxis Forums, 1996 to 2000</title>
+<meta name="description" content="{{ .Description }}">
+<!-- This page is not an original Maxis page. It is the index of the recovered
+     Maxis forum pages. Its text obeys ASD-STE100. Its style copies the hub page. -->
+</head>
+<body bgcolor="#000000" text="#0066CC" link="#3399FF" vlink="#6699CC" alink="#CC0033">
+
+<table width="95%" cellspacing="7" cellpadding="7" align="center">
+<tr>
+<td align="right">
+<font face="Arial, Helvetica, sans-serif" size="7" color="#0066CC"><b>S I M C I T Y</b></font><br>
+<font face="Arial, Helvetica, sans-serif" size="3" color="#CC0033"><b>THE MAXIS FORUMS, 1996 TO 2000</b></font>
+</td>
+</tr>
+
+<tr>
+<td>
+<font face="Arial, Helvetica, sans-serif" size="2">
+<p>This page is original to this recreation. It links to the forum pages of the Maxis website that the Internet Archive kept. <a href="/">Back to the SimCity archive</a>.</p>
+</font>
+</td>
+</tr>
+
+<tr>
+<td>
+<font face="Arial, Helvetica, sans-serif" size="4" color="#CC0033"><b>THE MAXIS FORUM, 1996</b></font>
+<font face="Arial, Helvetica, sans-serif" size="2">
+<p>The <a href="/forums/maxis-forum/">Maxis Forum</a> had one discussion for each Maxis game. The Internet Archive captured the forum on 9 November 1996. It kept the latest messages of each discussion. For some discussions, it also kept the first messages. It did not keep the other messages. Each discussion page has a PAGE HISTORY bar with all the captures of that day.</p>
+</font>
+<table width="100%" border="1" bordercolor="#0066CC" cellspacing="0" cellpadding="6">
+<tr bgcolor="#0066CC">
+<th align="left"><font face="Arial, Helvetica, sans-serif" size="2" color="#FFFFFF">Discussion</font></th>
+<th align="left"><font face="Arial, Helvetica, sans-serif" size="2" color="#FFFFFF">Messages on the forum</font></th>
+<th align="left"><font face="Arial, Helvetica, sans-serif" size="2" color="#FFFFFF">Messages in the archive</font></th>
+<th align="left"><font face="Arial, Helvetica, sans-serif" size="2" color="#FFFFFF">Pages</font></th>
+</tr>
+{{- range .Site.Data.forums.discussions }}
+<tr>
+<td><font face="Arial, Helvetica, sans-serif" size="2"><b>{{ .name }}</b></font></td>
+<td><font face="Arial, Helvetica, sans-serif" size="2">{{ .total }}</font></td>
+<td><font face="Arial, Helvetica, sans-serif" size="2">{{ .kept }}</font></td>
+<td><font face="Arial, Helvetica, sans-serif" size="2"><a href="/forums/maxis-forum/{{ .slug }}/">Latest messages</a>{{ if .first }} | <a href="/forums/maxis-forum/{{ .slug }}/0/">First message</a>{{ end }}</font></td>
+</tr>
+{{- end }}
+</table>
+</td>
+</tr>
+
+<tr>
+<td>
+<font face="Arial, Helvetica, sans-serif" size="4" color="#CC0033"><b>THE MAXIS BULLETIN BOARDS, 1998 TO 2000</b></font>
+<font face="Arial, Helvetica, sans-serif" size="2">
+<p>Later, Maxis had a bulletin board for each game. The Internet Archive kept the message index of each board, but not the messages. The index shows the subject, the name and the date of each message. Maxis also had <a href="/forums/bbsrules.html">rules for the bulletin boards</a>.</p>
+<ul>
+{{- range .Site.Data.forums.boards }}
+<li><a href="{{ .url }}">{{ .name }}</a> ({{ .dates }})</li>
+{{- end }}
+</ul>
+</font>
+</td>
+</tr>
+</table>
+
+</body>
+</html>

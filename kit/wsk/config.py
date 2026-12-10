@@ -32,6 +32,7 @@ DEFAULTS = {
         "host_prefix": {},
         "host_origin": {},
         "path_alias": [],
+        "url_map": [],
         "moved_hosts": [],
         "origin": "",
     },

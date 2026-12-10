@@ -15,7 +15,7 @@ Each site is in its own folder in `sites/`. Each site has its own Cloudflare Pag
 | SimCity 4 and SimCity 4 Rush Hour | `sites/simcity4/` | `simcity4.pilzbros.com` | `simcity.ea.com` | May 2002 to June 2007 |
 | SimCity hub, SimCity Classic and SimCity 2000 | `sites/hub/` | `simcity.pilzbros.com` | `maxis.com/games/simcity/`, `maxis.com/games/simcity2000/` | 1997 to 2000 |
 
-The hub site at `simcity.pilzbros.com` links to all SimCity sites in this table. It also has the SimCity Classic, SimCity 2000 and SCURK pages of the Maxis website. We wrote the hub page for this archive. It is not an original page.
+The hub site at `simcity.pilzbros.com` links to all SimCity sites in this table. It also has the SimCity Classic, SimCity 2000 and SCURK pages of the Maxis website. In `/forums/`, it has the Maxis Forum of 1996 and the message indexes of the Maxis bulletin boards of 1998 to 2000. We wrote the hub page for this archive. It is not an original page.
 
 ## Repo layout
 

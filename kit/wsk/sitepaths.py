@@ -37,6 +37,14 @@ Rules:
   - [site] ignore_query lists query parameters that do not change the page
     (tracking and session codes). They are removed first. An address that
     then has no query string is the page itself.
+  - [site] url_map gives addresses a new path on our site. Each rule is
+    [regex, path]. The regex must match all of the unquoted original path
+    and query ("/cgi-bin/WebX?13@^2042@.ee6c4e2"). The path can use the
+    groups of the regex ("/forums/\\1/"). The first rule that matches wins.
+    Use it for script addresses that have a session code: all captures of
+    one page then get one path, and are versions of that page. A rule
+    applies only to addresses in [download] scope that no exclude pattern
+    matches.
 """
 import hashlib
 import re
@@ -68,6 +76,7 @@ class SitePaths:
             h, _, p = frm.partition("/")
             self.alias.append((norm_host(h), "/" + p.strip("/"), "/" + to.strip("/")))
         self.ci = bool(s.get("case_insensitive", False))
+        self.url_map = [(re.compile(frm), to) for frm, to in s.get("url_map", [])]
         self.ignore = {x.lower() for x in s.get("ignore_query", [])}
         d = site["download"]
         self.scopes = []
@@ -130,6 +139,21 @@ class SitePaths:
             path = path.lower()
         return path
 
+    def map_url(self, host, path, query):
+        """Our path for an address that a [site] url_map rule matches, else
+        None. The caller checks the scope first."""
+        if not self.url_map or not self.own_host(host):
+            return None
+        key = urllib.parse.unquote(path or "/")
+        if query:
+            key += "?" + urllib.parse.unquote(query)
+        for rx, to in self.url_map:
+            m = rx.fullmatch(key)
+            if m:
+                new = m.expand(to)
+                return new.lower() if self.ci else new
+        return None
+
     def origin_for_host(self, host):
         """The start of the Wayback links for an original host."""
         host = norm_host(host)
@@ -176,6 +200,9 @@ class SitePaths:
         # Some CDX rows have "host:80"; urlsplit handles that.
         if not self.in_scope(p.hostname or "", p.path or "/", original):
             return None
+        mapped = self.map_url(p.hostname or "", p.path or "/", p.query)
+        if mapped is not None:
+            return mapped, ""
         return self.norm_path(p.hostname or "", p.path or "/"), self.norm_query(p.query)
 
 
