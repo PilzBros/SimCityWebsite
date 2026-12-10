@@ -13,38 +13,41 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 
 | Reason | Pages | Images | Flash | Other files | Links |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| The Internet Archive did not capture this address. | 0 | 3475 | 1 | 1378 | 27631 |
-| The Internet Archive has only redirect captures of this address. | 0 | 119 | 0 | 0 | 3921 |
+| The Internet Archive did not capture this address. | 0 | 3544 | 1 | 1411 | 43564 |
+| The Internet Archive has only redirect captures of this address. | 0 | 120 | 0 | 0 | 4331 |
 | The Internet Archive has only error captures (for example "not found") of this address. | 0 | 0 | 0 | 4 | 4 |
-| The captures are not real pages (maintenance, error or empty pages). | 2 | 0 | 0 | 0 | 769 |
+| The captures are not real pages (maintenance, error or empty pages). | 2 | 0 | 0 | 0 | 1637 |
 | The capture of the page does not have this anchor. | | | | | 311 |
 
 ### The Internet Archive did not capture this address.
 
-- `/campaign/` (1): `royalestates.swf` (61 links)
+- `/campaign/` (1): `royalestates.swf` (177 links)
 - `/community/forum/images/` (1): `icon_attachment_paperclip_large.gif` (22 links)
-- `/community/forum/images/scsocieties/` (41): `icon_arrow_down.gif` (45 links), `icon_arrow_up.gif` (45 links), `icon_emot_chuckle.gif` (23 links), `icon_emot_cold.gif`, `icon_emot_crying.gif` (13 links), `icon_emot_depressed.gif` (28 links), `icon_emot_embarrassed.gif` (10 links), `icon_emot_evil.gif` (5 links), `icon_emot_evillaugh.gif` (5 links), `icon_emot_glasses.gif` (15 links), `icon_emot_happy.gif` (114 links), `icon_emot_heart.gif` (15 links), `icon_emot_hmm.gif` (16 links), `icon_emot_hot.gif` (6 links), `icon_emot_innocent.gif`, `icon_emot_kiss.gif`, `icon_emot_mad.gif` (58 links), `icon_emot_reallysurprised.gif` (2 links), `icon_emot_relieved.gif` (7 links), `icon_emot_sad.gif` (30 links), `icon_emot_shades.gif` (7 links), `icon_emot_sick.gif` (4 links), `icon_emot_soso.gif` (7 links), `icon_emot_surprised.gif` (4 links), `icon_emot_tongue.gif` (19 links), `icon_emot_veryhappy.gif` (30 links), `icon_emot_whatever.gif` (14 links), `icon_emot_wink.gif` (18 links), `icon_emot_yawn.gif` (4 links), `icon_error.gif`, `icon_folder_open.gif` (150 links), `icon_folder_thread_closed.gif` (1302 links), `icon_folder_thread_open.gif` (24 links), `icon_message.gif` (3910 links), `icon_thread.gif` (692 links), `icon_thread_admin.gif` (9 links), `icon_thread_post.gif` (24 links), `icon_thread_priority.gif` (72 links), `icon_tree_continue.gif` (1111 links), `icon_tree_node_collapsed.gif` (1302 links), `icon_tree_node_expanded.gif` (910 links)
-- `/help/readme/` (8): `readme_"en".pdf` (39 links), `readme_"es".pdf` (2 links), `readme_"fr".pdf`, `readme_cs.pdf` (24 links), `readme_ja.pdf` (24 links), `readme_ru.pdf` (25 links), `readme_th.pdf`, `readme_uk.pdf` (24 links)
-- `/images/` (9): `esrb_rp.gif`, `pod_bottom_big.gif` (3 links), `pod_divider_big.gif` (3 links), `pod_top_big.gif` (3 links), `promo_authoritarian.png` (66 links), `promo_cyberpunk.png`, `promo_european.png`, `promo_industrial.png`, `promo_smalltown.png`
-- `/images/cs/` (1): `logo.png` (9 links)
-- `/images/da/` (1): `logo.png` (6 links)
-- `/images/de/` (1): `logo.png` (7 links)
-- `/images/destinations/screenshots/` (5): `screenshot_1_big.jpg` (742 links), `screenshot_2_big.jpg` (371 links), `screenshot_3_big.jpg` (371 links), `screenshot_4_big.jpg` (371 links), `screenshot_5_big.jpg` (371 links)
-- `/images/fi/` (1): `logo.png` (6 links)
-- `/images/hu/` (1): `logo.png` (8 links)
-- `/images/icons/` (6): `characters.gif`, `characters_sm.gif` (4 links), `free_download.png` (4 links), `interface_sm.gif` (3 links), `other.gif` (9 links), `text_sm.gif`
-- `/images/it/` (1): `logo.png` (8 links)
-- `/images/ja/` (1): `logo.png` (7 links)
-- `/images/landing/` (1): `logo_dest_med_de.png` (3 links)
-- `/images/mobile/` (12): `mobile_cs.png` (3 links), `mobile_da.png` (3 links), `mobile_es.png` (3 links), `mobile_fi.png` (3 links), `mobile_fr.png` (3 links), `mobile_hu.png` (3 links), `mobile_it.png` (3 links), `mobile_nl.png` (3 links), `mobile_pl.png` (3 links), `mobile_pt.png` (3 links), `mobile_sv.png` (3 links), `mobile_uk.png` (3 links)
-- `/images/no/` (1): `logo.png` (18 links)
-- `/images/pl/` (1): `logo.png` (9 links)
-- `/images/pt/` (1): `logo.png` (7 links)
-- `/images/scbox/screenshots/` (12): `screenshot_10_big.jpg` (770 links), `screenshot_11_big.jpg` (770 links), `screenshot_12_big.jpg` (770 links), `screenshot_13_big.jpg` (770 links), `screenshot_2_big.jpg` (770 links), `screenshot_3_big.jpg` (770 links), `screenshot_4_big.jpg` (770 links), `screenshot_5_big.jpg` (770 links), `screenshot_6_big.jpg` (770 links), `screenshot_7_big.jpg` (770 links), `screenshot_8_big.jpg` (770 links), `screenshot_9_big.jpg` (770 links)
-- `/images/sv/` (1): `logo.png` (16 links)
+- `/community/forum/images/scsocieties/` (41): `icon_arrow_down.gif` (45 links), `icon_arrow_up.gif` (45 links), `icon_emot_chuckle.gif` (23 links), `icon_emot_cold.gif`, `icon_emot_crying.gif` (13 links), `icon_emot_depressed.gif` (28 links), `icon_emot_embarrassed.gif` (10 links), `icon_emot_evil.gif` (5 links), `icon_emot_evillaugh.gif` (5 links), `icon_emot_glasses.gif` (15 links), `icon_emot_happy.gif` (114 links), `icon_emot_heart.gif` (15 links), `icon_emot_hmm.gif` (16 links), `icon_emot_hot.gif` (6 links), `icon_emot_innocent.gif`, `icon_emot_kiss.gif`, `icon_emot_mad.gif` (58 links), `icon_emot_reallysurprised.gif` (2 links), `icon_emot_relieved.gif` (7 links), `icon_emot_sad.gif` (30 links), `icon_emot_shades.gif` (7 links), `icon_emot_sick.gif` (4 links), `icon_emot_soso.gif` (7 links), `icon_emot_surprised.gif` (4 links), `icon_emot_tongue.gif` (19 links), `icon_emot_veryhappy.gif` (30 links), `icon_emot_whatever.gif` (14 links), `icon_emot_wink.gif` (18 links), `icon_emot_yawn.gif` (4 links), `icon_error.gif`, `icon_folder_open.gif` (336 links), `icon_folder_thread_closed.gif` (2922 links), `icon_folder_thread_open.gif` (24 links), `icon_message.gif` (3910 links), `icon_thread.gif` (692 links), `icon_thread_admin.gif` (9 links), `icon_thread_post.gif` (24 links), `icon_thread_priority.gif` (72 links), `icon_tree_continue.gif` (1111 links), `icon_tree_node_collapsed.gif` (2922 links), `icon_tree_node_expanded.gif` (910 links)
+- `/help/readme/` (8): `readme_"en".pdf` (53 links), `readme_"es".pdf` (3 links), `readme_"fr".pdf` (2 links), `readme_cs.pdf` (117 links), `readme_ja.pdf` (119 links), `readme_ru.pdf` (120 links), `readme_th.pdf`, `readme_uk.pdf` (118 links)
+- `/images/` (10): `esrb_rp.gif` (8 links), `pod_bottom_big.gif` (5 links), `pod_divider_big.gif` (5 links), `pod_top_big.gif` (5 links), `promo_authoritarian.png` (154 links), `promo_cyberpunk.png`, `promo_european.png`, `promo_industrial.png`, `promo_smalltown.png`, `text_recent_news.png`
+- `/images/creator/` (1): `logo.png` (23 links)
+- `/images/creator/screenshots/` (1): `screenshot_18_sm.jpg` (23 links)
+- `/images/cs/` (1): `logo.png` (74 links)
+- `/images/da/` (1): `logo.png` (73 links)
+- `/images/de/` (1): `logo.png` (72 links)
+- `/images/destinations/screenshots/` (5): `screenshot_1_big.jpg` (1046 links), `screenshot_2_big.jpg` (523 links), `screenshot_3_big.jpg` (523 links), `screenshot_4_big.jpg` (523 links), `screenshot_5_big.jpg` (523 links)
+- `/images/el/` (1): `logo.png` (4 links)
+- `/images/fi/` (1): `logo.png` (72 links)
+- `/images/hu/` (1): `logo.png` (73 links)
+- `/images/icons/` (7): `characters.gif`, `characters_sm.gif` (6 links), `free_download.png` (7 links), `holiday_mod.png` (3 links), `interface_sm.gif` (3 links), `other.gif` (9 links), `text_sm.gif`
+- `/images/it/` (1): `logo.png` (80 links)
+- `/images/ja/` (1): `logo.png` (70 links)
+- `/images/landing/` (1): `logo_dest_med_de.png` (24 links)
+- `/images/mobile/` (12): `mobile_cs.png` (3 links), `mobile_da.png` (3 links), `mobile_es.png` (5 links), `mobile_fi.png` (4 links), `mobile_fr.png` (3 links), `mobile_hu.png` (3 links), `mobile_it.png` (4 links), `mobile_nl.png` (4 links), `mobile_pl.png` (3 links), `mobile_pt.png` (3 links), `mobile_sv.png` (4 links), `mobile_uk.png` (4 links)
+- `/images/no/` (1): `logo.png` (76 links)
+- `/images/pl/` (1): `logo.png` (75 links)
+- `/images/pt/` (1): `logo.png` (72 links)
+- `/images/scbox/screenshots/` (12): `screenshot_10_big.jpg` (1463 links), `screenshot_11_big.jpg` (1463 links), `screenshot_12_big.jpg` (1463 links), `screenshot_13_big.jpg` (1463 links), `screenshot_2_big.jpg` (1463 links), `screenshot_3_big.jpg` (1463 links), `screenshot_4_big.jpg` (1463 links), `screenshot_5_big.jpg` (1463 links), `screenshot_6_big.jpg` (1463 links), `screenshot_7_big.jpg` (1463 links), `screenshot_8_big.jpg` (1463 links), `screenshot_9_big.jpg` (1463 links)
+- `/images/sv/` (1): `logo.png` (90 links)
 - `/images/th/` (1): `logo.png` (2 links)
-- `/images/tw/` (1): `logo.png` (8 links)
-- `/images/uk/` (1): `logo.png` (9 links)
+- `/images/tw/` (1): `logo.png` (68 links)
+- `/images/uk/` (1): `logo.png` (73 links)
 - `/scs_exchange/bbs/20/ba/20bae768c7c07e2d6ba2379e7c9ed7af/` (1): `orion_1.jpg`
 - `/scs_exchange/bbs/36/06/3606a3725c84db4969af7a8cb71b2602/` (1): `stone-hill_13.jpg`
 - `/scs_exchange/bbs/38/2e/382e9c11c5a811e17fe5bb1427c3e0aa/` (1): `nightshade-heights_57.jpg`
@@ -141,8 +144,8 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/mods/001/96/02/` (45): `005e7fb8a204e8916897a7402f5d13a6.xml`, `03a1de67b6d1758de78d916f2bce5659.png`, `0510d4d091811b6cac88867b28a3685e.xac`, `0b1239349791c7d04ade21e817382450.png`, `1390533bbb5876275897af7e356ec0a8.png`, `17b5e58d886c57f6162c408d92295da5.xml`, `2aefa9ca38dda7f7d1d3869bfd60edff.png`, `2d6ad36502f359a910ad07012796f17f.xml`, `39df7194c4bd53e376f1c2f373848875.png`, `3ebf0804cff571f32477bd99ba32ce76.png`, `4900fcbbe4eb57d8a30dc76ed6041ae5.xml`, `4a7f1da802208bc2b64388abcd9886bb.png`, `4b5a63595a39f955b9b640fca6ce54a8.xac`, `52c702c2fb30d242ef8b208494c5ce17.png`, `5704235bdcda31da4b43f69ddcde6335.xml`, `5a1f3d471057b8b84568131c10bec507.png`, `5fe1cbd1822ed301742fcb47042ea07a.xml`, `6012d6773dcada611e36f74b5d23d177.png`, `60b1c38bca3e99539f5d498a51f9397a.png`, `6225fcd82d75be88e246a6ab5e7d1723.png`, `6332a3c6469b380ab940641d776c4372.xml`, `68b2cc41ebb137391a87aadced7cafb5.png`, `6fa1217a5139f3c116052d4264f5beda.png`, `9633561201d3383d1e7c3f6148109ca8.xml`, `9b34504648e23a1fd04cf4b250436938.xac`, `9cce5a49822419731b699617fed683b0.xml`, `9e2be34d491f1b2988a8df8fc621ec70.png`, `9f48d07298938f3ee8e0bc25ceda2531.png`, `9f940de1b21938a0af231c516d11de3a.png`, `a169fcd7877e7f751b300efe2c2773a0.png`, `ab93600de38cd866d58cad17d28e82fb.xml`, `abd1b3f215c317a55b14df19fbe814fe.png`, `af720d450212b6ba01340dcaaf2deb46.png`, `b058ca7ada6162eef2a36f82c66716bb.xml`, `b7568d446a8335f5cdec3ba609f57b17.xml`, `b8fbc6e9db4383adf32c53d8e8f84c6d.xml`, `bd8ba7fce9f2c889b575f1e9c7757717.xml`, `beb61642259a7be270857743cc405e21.png`, `c2c4f0fd0964d4a8bac2c4dffab61e7b.xml`, `d83915d6ccf101832433cc86fc3b780b.png`, `e15cc9dbb16b1f40d84578e68d212bfb.png`, `e7f6c8fdd6f41490e8f87696915ff818.png`, `eacb101518abc39b123f95c794d8bb58.png`, `f1feb028b57df373c58ac96fffe99459.xml`, `fc62658199dce8f8e182b5bc0f155585.png`
 - `/scs_exchange/mods/001/97/02/` (48): `01082033cb7a381912591fb2c3bfdfcb.xml`, `0361a67d85387a35e03ebdd9bf37c585.xml`, `04ec399cc36196de2fdc660983e45bd7.xml`, `06bb95425d102fd99652e8a22c145416.xml`, `07f74bed121f9b4e96443d430ac7a742.xml`, `0a8a46ae14104fe230d616a9a63eff49.xml`, `0e235dce9aad285cad4590c8ddb9cf55.xml`, `0fbf683112b4a8906e0821d7d8a6dd29.xml`, `100943c89f03c842d86e0600a5817c9c.xml`, `15b6ffe5c1caf3349515b79efd2f255f.xml`, `1c1557d16255ed5971665658c1a354aa.xml`, `20723e782274aa3182ca7475f2e3b45d.xml`, `3060b3ed63992b090e610a26d7b17678.xml`, `3453dd1ffe6c7f2212b26f26ccb6e3a6.xml`, `34de62a43e45fa71b46b30f91ca9bf39.xml`, `4517834356e7293124bad04f6b5c5289.xml`, `5cb55f75cecf267b1b86bb6c42ed5217.xml`, `5d75522391e8b06ffd8ce8846208d7ce.xml`, `6037c0c5ee3f62657b1784fa39c59f3a.xml`, `610f4464b6323c53880bd10b91ae6b5a.xml`, `6ac90f1669f269ec2a13550a756841ba.xml`, `7796425c2b9dd94c9d5270561c1a05f6.xml`, `77ac8bbc947a63f2f5c5242b2c40ec72.xml`, `7f4e6d2af7b297794fdab34d9ad5bdea.xml`, `805197f615c11936cde56dc413f532e7.xml`, `847b55c794e685d7728baab21cd11b3c.xml`, `85ab30abec007511c4cd1a603f5dc392.xml`, `85b50bcfa6e0e062e1565c1d812b02c6.xml`, `8b45f3bf6358d002cb420707d08eb8df.xml`, `8cf4feb17394717b63e4a94b55b63550.xml`, `946c35dea68ac7dba4192bc452aa4314.xml`, `9760baed2a2f03fbb588d088660f23d0.xml`, `976f28580c6c64f36b37b3ba0b6fe261.xml`, `abd14d066e592d6b609acb81f7c361ff.xml`, `b9c6f311f12bf0e0f189812b864ef8dd.xml`, `c6366862f82f7f88277635f32799cf7c.xml`, `cc994cd93b2d1b1bd82912c8ac683d7a.xml`, `d7921bdba5a48a9861e21faf3023cc55.xml`, `dfc168e341a7d4f1ef7b05c4992b6449.xml`, `dfc84b28e548995b42b5c20ef5c3b787.xml`, `e806a70d258686c86e0d009ac9ca25d5.xml`, `eb5299af046814d366c7e7beb3066109.xml`, `ed0e962701091f4254cf9f12f5007709.xml`, `f1123faf3b047370b1fea5db4b46a44a.xml`, `f3b6a4683796707eff9a3a4902b67b39.xml`, `f947b939d114a8c1c68fa338fb842ae9.xml`, `f9d8fbe1476330007ed0a8de21b82522.xml`, `ff1beabc170b4fe2cda745b61119c55c.xml`
 - `/scs_exchange/stories/001/00/02/` (1): `1094-thumbnail.jpg`
-- `/scs_exchange/stories/001/00/04/` (1): `2353-thumbnail.jpg`
-- `/scs_exchange/stories/001/00/05/` (2): `2780-fullsize.jpg`, `2780-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/00/04/` (1): `2353-thumbnail.jpg` (19 links)
+- `/scs_exchange/stories/001/00/05/` (2): `2780-fullsize.jpg`, `2780-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/01/02/` (11): `1109-fullsize.jpg`, `1109-thumbnail.jpg`, `1110-fullsize.jpg`, `1111-fullsize.jpg`, `1112-fullsize.jpg`, `1113-fullsize.jpg`, `1115-fullsize.jpg`, `1116-fullsize.jpg`, `1117-fullsize.jpg`, `1118-fullsize.jpg`, `1119-fullsize.jpg`
 - `/scs_exchange/stories/001/01/03/` (40): `1873-fullsize.jpg`, `1873-thumbnail.jpg` (2 links), `1874-fullsize.jpg`, `1875-fullsize.jpg`, `1876-fullsize.jpg`, `1877-fullsize.jpg`, `1878-fullsize.jpg`, `1879-fullsize.jpg`, `1890-fullsize.jpg`, `1891-fullsize.jpg`, `1892-fullsize.jpg`, `1893-fullsize.jpg`, `1894-fullsize.jpg`, `1895-fullsize.jpg`, `1896-fullsize.jpg`, `1897-fullsize.jpg`, `1898-fullsize.jpg`, `1899-fullsize.jpg`, `1900-fullsize.jpg`, `1901-fullsize.jpg`, `1902-fullsize.jpg`, `1916-fullsize.jpg`, `1918-fullsize.jpg`, `1919-fullsize.jpg`, `1920-fullsize.jpg`, `1922-fullsize.jpg`, `1923-fullsize.jpg`, `1924-fullsize.jpg`, `1925-fullsize.jpg`, `1926-fullsize.jpg`, `1927-fullsize.jpg`, `1928-fullsize.jpg`, `1929-fullsize.jpg`, `1930-fullsize.jpg`, `1931-fullsize.jpg`, `1932-fullsize.jpg`, `1933-fullsize.jpg`, `1934-fullsize.jpg`, `1935-fullsize.jpg`, `1936-fullsize.jpg`
 - `/scs_exchange/stories/001/01/06/` (1): `3101-thumbnail.jpg`
@@ -159,54 +162,59 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/01/22/` (1): `6253-thumbnail.jpg`
 - `/scs_exchange/stories/001/01/23/` (1): `6441-thumbnail.jpg`
 - `/scs_exchange/stories/001/01/25/` (1): `6581-thumbnail.jpg`
-- `/scs_exchange/stories/001/01/27/` (15): `6901-fullsize.jpg`, `6901-thumbnail.jpg` (2 links), `6904-fullsize.jpg`, `6905-fullsize.jpg`, `6906-fullsize.jpg`, `6907-fullsize.jpg`, `6921-fullsize.jpg`, `6922-fullsize.jpg`, `6923-fullsize.jpg`, `6924-fullsize.jpg`, `6925-fullsize.jpg`, `6926-fullsize.jpg`, `6927-fullsize.jpg`, `6928-fullsize.jpg`, `6929-fullsize.jpg`
+- `/scs_exchange/stories/001/01/27/` (15): `6901-fullsize.jpg`, `6901-thumbnail.jpg` (21 links), `6904-fullsize.jpg`, `6905-fullsize.jpg`, `6906-fullsize.jpg`, `6907-fullsize.jpg`, `6921-fullsize.jpg`, `6922-fullsize.jpg`, `6923-fullsize.jpg`, `6924-fullsize.jpg`, `6925-fullsize.jpg`, `6926-fullsize.jpg`, `6927-fullsize.jpg`, `6928-fullsize.jpg`, `6929-fullsize.jpg`
 - `/scs_exchange/stories/001/01/30/` (1): `7301-fullsize.jpg`
+- `/scs_exchange/stories/001/01/37/` (1): `8362-thumbnail.jpg`
+- `/scs_exchange/stories/001/01/38/` (1): `8481-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/02/` (1): `3-thumbnail.jpg`
 - `/scs_exchange/stories/001/02/03/` (1): `1880-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/02/04/` (1): `2361-thumbnail.jpg`
-- `/scs_exchange/stories/001/02/05/` (6): `2783-fullsize.jpg`, `2783-thumbnail.jpg` (2 links), `2784-fullsize.jpg`, `2785-fullsize.jpg`, `2786-fullsize.jpg`, `2787-fullsize.jpg`
+- `/scs_exchange/stories/001/02/04/` (1): `2361-thumbnail.jpg` (8 links)
+- `/scs_exchange/stories/001/02/05/` (6): `2783-fullsize.jpg`, `2783-thumbnail.jpg` (4 links), `2784-fullsize.jpg`, `2785-fullsize.jpg`, `2786-fullsize.jpg`, `2787-fullsize.jpg`
 - `/scs_exchange/stories/001/02/13/` (1): `4665-thumbnail.jpg`
 - `/scs_exchange/stories/001/02/21/` (1): `6086-thumbnail.jpg`
 - `/scs_exchange/stories/001/02/25/` (1): `6588-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/03/` (13): `10-fullsize.jpg`, `11-fullsize.jpg`, `12-fullsize.jpg`, `13-fullsize.jpg`, `14-fullsize.jpg`, `15-fullsize.jpg`, `16-fullsize.jpg`, `17-fullsize.jpg`, `18-fullsize.jpg`, `6-fullsize.jpg`, `7-fullsize.jpg`, `8-fullsize.jpg`, `9-fullsize.jpg`
-- `/scs_exchange/stories/001/03/05/` (1): `2793-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/03/05/` (1): `2793-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/03/21/` (1): `6118-thumbnail.jpg`
 - `/scs_exchange/stories/001/04/01/` (37): `563-fullsize.jpg`, `564-fullsize.jpg`, `565-fullsize.jpg`, `566-fullsize.jpg`, `567-fullsize.jpg`, `568-fullsize.jpg`, `569-fullsize.jpg`, `570-fullsize.jpg`, `571-fullsize.jpg`, `572-fullsize.jpg`, `573-fullsize.jpg`, `574-fullsize.jpg`, `575-fullsize.jpg`, `576-fullsize.jpg`, `578-fullsize.jpg`, `580-fullsize.jpg`, `581-fullsize.jpg`, `582-fullsize.jpg`, `583-fullsize.jpg`, `584-fullsize.jpg`, `585-fullsize.jpg`, `586-fullsize.jpg`, `587-fullsize.jpg`, `588-fullsize.jpg`, `589-fullsize.jpg`, `590-fullsize.jpg`, `591-fullsize.jpg`, `592-fullsize.jpg`, `593-fullsize.jpg`, `594-fullsize.jpg`, `595-fullsize.jpg`, `596-fullsize.jpg`, `597-fullsize.jpg`, `598-fullsize.jpg`, `599-fullsize.jpg`, `600-fullsize.jpg`, `601-fullsize.jpg`
 - `/scs_exchange/stories/001/04/21/` (1): `6153-thumbnail.jpg`
+- `/scs_exchange/stories/001/05/` (23): `47-fullsize.jpg`, `48-fullsize.jpg`, `49-fullsize.jpg`, `50-fullsize.jpg`, `51-fullsize.jpg`, `52-fullsize.jpg`, `53-fullsize.jpg`, `54-fullsize.jpg`, `55-fullsize.jpg`, `56-fullsize.jpg`, `57-fullsize.jpg`, `58-fullsize.jpg`, `59-fullsize.jpg`, `60-fullsize.jpg`, `61-fullsize.jpg`, `62-fullsize.jpg`, `63-fullsize.jpg`, `64-fullsize.jpg`, `65-fullsize.jpg`, `66-fullsize.jpg`, `67-fullsize.jpg`, `68-fullsize.jpg`, `69-fullsize.jpg`
 - `/scs_exchange/stories/001/05/03/` (1): `1905-thumbnail.jpg`
+- `/scs_exchange/stories/001/06/` (4): `128-fullsize.jpg`, `130-fullsize.jpg`, `132-fullsize.jpg`, `134-fullsize.jpg`
 - `/scs_exchange/stories/001/06/01/` (1): `602-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/06/02/` (1): `1147-thumbnail.jpg`
 - `/scs_exchange/stories/001/07/01/` (1): `622-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/07/02/` (1): `1159-thumbnail.jpg`
-- `/scs_exchange/stories/001/07/05/` (10): `2800-fullsize.jpg`, `2800-thumbnail.jpg` (2 links), `2801-fullsize.jpg`, `2802-fullsize.jpg`, `2803-fullsize.jpg`, `2804-fullsize.jpg`, `2811-fullsize.jpg`, `2812-fullsize.jpg`, `2813-fullsize.jpg`, `2814-fullsize.jpg`
-- `/scs_exchange/stories/001/08/` (1): `70-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/09/` (1): `95-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/07/05/` (10): `2800-fullsize.jpg`, `2800-thumbnail.jpg` (4 links), `2801-fullsize.jpg`, `2802-fullsize.jpg`, `2803-fullsize.jpg`, `2804-fullsize.jpg`, `2811-fullsize.jpg`, `2812-fullsize.jpg`, `2813-fullsize.jpg`, `2814-fullsize.jpg`
+- `/scs_exchange/stories/001/08/` (9): `70-fullsize.jpg`, `70-thumbnail.jpg` (3 links), `71-fullsize.jpg`, `72-fullsize.jpg`, `73-fullsize.jpg`, `74-fullsize.jpg`, `75-fullsize.jpg`, `76-fullsize.jpg`, `78-fullsize.jpg`
+- `/scs_exchange/stories/001/09/` (9): `167-fullsize.jpg`, `168-fullsize.jpg`, `169-fullsize.jpg`, `170-fullsize.jpg`, `95-fullsize.jpg`, `95-thumbnail.jpg` (2 links), `96-fullsize.jpg`, `97-fullsize.jpg`, `98-fullsize.jpg`
 - `/scs_exchange/stories/001/09/01/` (1): `632-thumbnail.jpg`
 - `/scs_exchange/stories/001/09/02/` (1): `1183-thumbnail.jpg`
 - `/scs_exchange/stories/001/10/02/` (1): `1191-thumbnail.jpg`
-- `/scs_exchange/stories/001/10/04/` (1): `2379-thumbnail.jpg`
-- `/scs_exchange/stories/001/11/` (6): `116-fullsize.jpg`, `116-thumbnail.jpg` (2 links), `117-fullsize.jpg`, `118-fullsize.jpg`, `119-fullsize.jpg`, `120-fullsize.jpg`
+- `/scs_exchange/stories/001/10/04/` (1): `2379-thumbnail.jpg` (12 links)
+- `/scs_exchange/stories/001/11/` (6): `116-fullsize.jpg`, `116-thumbnail.jpg` (4 links), `117-fullsize.jpg`, `118-fullsize.jpg`, `119-fullsize.jpg`, `120-fullsize.jpg`
 - `/scs_exchange/stories/001/11/03/` (1): `1938-thumbnail.jpg`
-- `/scs_exchange/stories/001/11/05/` (2): `2805-fullsize.jpg`, `2805-thumbnail.jpg`
-- `/scs_exchange/stories/001/12/` (8): `121-fullsize.jpg`, `121-thumbnail.jpg` (2 links), `122-fullsize.jpg`, `123-fullsize.jpg`, `124-fullsize.jpg`, `125-fullsize.jpg`, `126-fullsize.jpg`, `129-fullsize.jpg`
+- `/scs_exchange/stories/001/11/05/` (2): `2805-fullsize.jpg`, `2805-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/12/` (8): `121-fullsize.jpg`, `121-thumbnail.jpg` (4 links), `122-fullsize.jpg`, `123-fullsize.jpg`, `124-fullsize.jpg`, `125-fullsize.jpg`, `126-fullsize.jpg`, `129-fullsize.jpg`
 - `/scs_exchange/stories/001/12/02/` (1): `1199-thumbnail.jpg`
 - `/scs_exchange/stories/001/12/03/` (1): `1964-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/12/05/` (8): `2806-fullsize.jpg`, `2806-thumbnail.jpg` (3 links), `2815-fullsize.jpg`, `2816-fullsize.jpg`, `2819-fullsize.jpg`, `2820-fullsize.jpg`, `2823-fullsize.jpg`, `2824-fullsize.jpg`
+- `/scs_exchange/stories/001/12/05/` (8): `2806-fullsize.jpg`, `2806-thumbnail.jpg` (5 links), `2815-fullsize.jpg`, `2816-fullsize.jpg`, `2819-fullsize.jpg`, `2820-fullsize.jpg`, `2823-fullsize.jpg`, `2824-fullsize.jpg`
 - `/scs_exchange/stories/001/13/01/` (1): `641-thumbnail.jpg`
-- `/scs_exchange/stories/001/13/04/` (1): `2389-thumbnail.jpg`
-- `/scs_exchange/stories/001/14/` (6): `143-fullsize.jpg`, `143-thumbnail.jpg` (2 links), `144-fullsize.jpg`, `145-fullsize.jpg`, `146-fullsize.jpg`, `147-fullsize.jpg`
+- `/scs_exchange/stories/001/13/04/` (1): `2389-thumbnail.jpg` (18 links)
+- `/scs_exchange/stories/001/14/` (6): `143-fullsize.jpg`, `143-thumbnail.jpg` (4 links), `144-fullsize.jpg`, `145-fullsize.jpg`, `146-fullsize.jpg`, `147-fullsize.jpg`
 - `/scs_exchange/stories/001/14/02/` (3): `1205-fullsize.jpg`, `1205-thumbnail.jpg` (2 links), `1206-fullsize.jpg`
-- `/scs_exchange/stories/001/15/` (9): `149-fullsize.jpg`, `149-thumbnail.jpg` (2 links), `150-fullsize.jpg`, `156-fullsize.jpg`, `157-fullsize.jpg`, `158-fullsize.jpg`, `159-fullsize.jpg`, `160-fullsize.jpg`, `162-fullsize.jpg`
+- `/scs_exchange/stories/001/15/` (9): `149-fullsize.jpg`, `149-thumbnail.jpg` (4 links), `150-fullsize.jpg`, `156-fullsize.jpg`, `157-fullsize.jpg`, `158-fullsize.jpg`, `159-fullsize.jpg`, `160-fullsize.jpg`, `162-fullsize.jpg`
 - `/scs_exchange/stories/001/15/01/` (1): `832-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/15/02/` (7): `1207-fullsize.jpg`, `1207-thumbnail.jpg` (2 links), `1208-fullsize.jpg`, `1209-fullsize.jpg`, `1210-fullsize.jpg`, `1211-fullsize.jpg`, `1213-fullsize.jpg`
 - `/scs_exchange/stories/001/15/03/` (1): `1979-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/15/05/` (2): `2830-fullsize.jpg`, `2831-fullsize.jpg`
-- `/scs_exchange/stories/001/16/05/` (5): `2834-fullsize.jpg`, `2834-thumbnail.jpg` (3 links), `2837-fullsize.jpg`, `2840-fullsize.jpg`, `2842-fullsize.jpg`
+- `/scs_exchange/stories/001/15/04/` (1): `2400-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/15/05/` (3): `2830-fullsize.jpg`, `2830-thumbnail.jpg`, `2831-fullsize.jpg`
+- `/scs_exchange/stories/001/16/05/` (5): `2834-fullsize.jpg`, `2834-thumbnail.jpg` (5 links), `2837-fullsize.jpg`, `2840-fullsize.jpg`, `2842-fullsize.jpg`
 - `/scs_exchange/stories/001/18/01/` (1): `654-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/18/02/` (6): `1219-fullsize.jpg`, `1219-thumbnail.jpg`, `1223-fullsize.jpg`, `1224-fullsize.jpg`, `1225-fullsize.jpg`, `1226-fullsize.jpg`
-- `/scs_exchange/stories/001/18/04/` (1): `2438-thumbnail.jpg`
+- `/scs_exchange/stories/001/18/04/` (1): `2438-thumbnail.jpg` (16 links)
 - `/scs_exchange/stories/001/19/02/` (1): `1227-thumbnail.jpg`
-- `/scs_exchange/stories/001/19/04/` (1): `2458-thumbnail.jpg`
+- `/scs_exchange/stories/001/19/04/` (1): `2458-thumbnail.jpg` (16 links)
 - `/scs_exchange/stories/001/20/01/` (1): `670-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/20/03/` (1): `1985-thumbnail.jpg`
 - `/scs_exchange/stories/001/21/01/` (1): `684-thumbnail.jpg` (2 links)
@@ -223,9 +231,11 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/21/19/` (1): `5661-thumbnail.jpg`
 - `/scs_exchange/stories/001/21/20/` (1): `5861-thumbnail.jpg`
 - `/scs_exchange/stories/001/21/25/` (1): `6584-thumbnail.jpg`
-- `/scs_exchange/stories/001/21/31/` (6): `7441-fullsize.jpg`, `7441-thumbnail.jpg`, `7442-fullsize.jpg`, `7443-fullsize.jpg`, `7444-fullsize.jpg`, `7462-fullsize.jpg`
+- `/scs_exchange/stories/001/21/31/` (6): `7441-fullsize.jpg`, `7441-thumbnail.jpg` (4 links), `7442-fullsize.jpg`, `7443-fullsize.jpg`, `7444-fullsize.jpg`, `7462-fullsize.jpg`
+- `/scs_exchange/stories/001/21/37/` (1): `8346-thumbnail.jpg`
+- `/scs_exchange/stories/001/21/38/` (1): `8521-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/21/42/` (16): `9041-fullsize.jpg`, `9042-fullsize.jpg`, `9043-fullsize.jpg`, `9044-fullsize.jpg`, `9045-fullsize.jpg`, `9046-fullsize.jpg`, `9047-fullsize.jpg`, `9061-fullsize.jpg`, `9062-fullsize.jpg`, `9063-fullsize.jpg`, `9064-fullsize.jpg`, `9065-fullsize.jpg`, `9066-fullsize.jpg`, `9067-fullsize.jpg`, `9068-fullsize.jpg`, `9069-fullsize.jpg`
-- `/scs_exchange/stories/001/22/04/` (1): `2461-thumbnail.jpg`
+- `/scs_exchange/stories/001/22/04/` (1): `2461-thumbnail.jpg` (24 links)
 - `/scs_exchange/stories/001/22/05/` (14): `2861-fullsize.jpg`, `2862-fullsize.jpg`, `2863-fullsize.jpg`, `2864-fullsize.jpg`, `2865-fullsize.jpg`, `2866-fullsize.jpg`, `2867-fullsize.jpg`, `2869-fullsize.jpg`, `2870-fullsize.jpg`, `2871-fullsize.jpg`, `2872-fullsize.jpg`, `2873-fullsize.jpg`, `2874-fullsize.jpg`, `2875-fullsize.jpg`
 - `/scs_exchange/stories/001/22/08/` (1): `3590-thumbnail.jpg`
 - `/scs_exchange/stories/001/22/15/` (1): `5044-thumbnail.jpg`
@@ -233,23 +243,26 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/22/22/` (1): `6281-thumbnail.jpg`
 - `/scs_exchange/stories/001/22/25/` (1): `6593-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/22/26/` (1): `6761-thumbnail.jpg`
-- `/scs_exchange/stories/001/22/28/` (1): `7053-thumbnail.jpg`
-- `/scs_exchange/stories/001/22/30/` (13): `7324-fullsize.jpg`, `7324-thumbnail.jpg` (25 links), `7325-fullsize.jpg`, `7326-fullsize.jpg`, `7327-fullsize.jpg`, `7328-fullsize.jpg`, `7329-fullsize.jpg`, `7330-fullsize.jpg`, `7331-fullsize.jpg`, `7332-fullsize.jpg`, `7333-fullsize.jpg`, `7334-fullsize.jpg`, `7335-fullsize.jpg`
+- `/scs_exchange/stories/001/22/28/` (1): `7053-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/22/30/` (13): `7324-fullsize.jpg`, `7324-thumbnail.jpg` (29 links), `7325-fullsize.jpg`, `7326-fullsize.jpg`, `7327-fullsize.jpg`, `7328-fullsize.jpg`, `7329-fullsize.jpg`, `7330-fullsize.jpg`, `7331-fullsize.jpg`, `7332-fullsize.jpg`, `7333-fullsize.jpg`, `7334-fullsize.jpg`, `7335-fullsize.jpg`
+- `/scs_exchange/stories/001/22/33/` (1): `7713-thumbnail.jpg`
+- `/scs_exchange/stories/001/22/38/` (1): `8527-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/23/03/` (1): `1999-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/23/08/` (1): `3595-thumbnail.jpg`
 - `/scs_exchange/stories/001/23/19/` (1): `5677-thumbnail.jpg`
 - `/scs_exchange/stories/001/24/02/` (1): `1246-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/24/04/` (1): `2483-thumbnail.jpg`
+- `/scs_exchange/stories/001/24/04/` (1): `2483-thumbnail.jpg` (15 links)
 - `/scs_exchange/stories/001/25/01/` (1): `703-thumbnail.jpg`
+- `/scs_exchange/stories/001/25/02/` (1): `1267-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/26/01/` (8): `707-fullsize.jpg`, `707-thumbnail.jpg` (2 links), `708-fullsize.jpg`, `709-fullsize.jpg`, `710-fullsize.jpg`, `711-fullsize.jpg`, `712-fullsize.jpg`, `713-fullsize.jpg`
-- `/scs_exchange/stories/001/26/02/` (1): `1268-thumbnail.jpg`
-- `/scs_exchange/stories/001/27/04/` (15): `2529-fullsize.jpg`, `2529-thumbnail.jpg`, `2530-fullsize.jpg`, `2531-fullsize.jpg`, `2532-fullsize.jpg`, `2533-fullsize.jpg`, `2535-fullsize.jpg`, `2536-fullsize.jpg`, `2545-fullsize.jpg`, `2546-fullsize.jpg`, `2548-fullsize.jpg`, `2549-fullsize.jpg`, `2550-fullsize.jpg`, `2551-fullsize.jpg`, `2552-fullsize.jpg`
+- `/scs_exchange/stories/001/26/02/` (1): `1268-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/27/04/` (15): `2529-fullsize.jpg`, `2529-thumbnail.jpg` (26 links), `2530-fullsize.jpg`, `2531-fullsize.jpg`, `2532-fullsize.jpg`, `2533-fullsize.jpg`, `2535-fullsize.jpg`, `2536-fullsize.jpg`, `2545-fullsize.jpg`, `2546-fullsize.jpg`, `2548-fullsize.jpg`, `2549-fullsize.jpg`, `2550-fullsize.jpg`, `2551-fullsize.jpg`, `2552-fullsize.jpg`
 - `/scs_exchange/stories/001/27/05/` (1): `2868-fullsize.jpg`
 - `/scs_exchange/stories/001/28/01/` (1): `714-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/28/02/` (1): `1281-thumbnail.jpg`
+- `/scs_exchange/stories/001/28/02/` (1): `1281-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/28/03/` (1): `2010-thumbnail.jpg`
-- `/scs_exchange/stories/001/28/04/` (6): `2537-fullsize.jpg`, `2537-thumbnail.jpg`, `2538-fullsize.jpg`, `2539-fullsize.jpg`, `2540-fullsize.jpg`, `2541-fullsize.jpg`
-- `/scs_exchange/stories/001/30/02/` (1): `1302-thumbnail.jpg`
+- `/scs_exchange/stories/001/28/04/` (6): `2537-fullsize.jpg`, `2537-thumbnail.jpg` (27 links), `2538-fullsize.jpg`, `2539-fullsize.jpg`, `2540-fullsize.jpg`, `2541-fullsize.jpg`
+- `/scs_exchange/stories/001/30/02/` (1): `1302-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/31/03/` (1): `2021-thumbnail.jpg`
 - `/scs_exchange/stories/001/32/01/` (6): `731-fullsize.jpg`, `731-thumbnail.jpg`, `732-fullsize.jpg`, `733-fullsize.jpg`, `735-fullsize.jpg`, `736-fullsize.jpg`
 - `/scs_exchange/stories/001/32/03/` (1): `2148-thumbnail.jpg`
@@ -260,9 +273,9 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/35/03/` (1): `2055-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/36/01/` (1): `753-thumbnail.jpg`
 - `/scs_exchange/stories/001/37/03/` (1): `2076-thumbnail.jpg`
-- `/scs_exchange/stories/001/37/04/` (17): `2556-fullsize.jpg`, `2556-thumbnail.jpg`, `2557-fullsize.jpg`, `2558-fullsize.jpg`, `2559-fullsize.jpg`, `2560-fullsize.jpg`, `2561-fullsize.jpg`, `2562-fullsize.jpg`, `2563-fullsize.jpg`, `2566-fullsize.jpg`, `2568-fullsize.jpg`, `2570-fullsize.jpg`, `2572-fullsize.jpg`, `2573-fullsize.jpg`, `2574-fullsize.jpg`, `2575-fullsize.jpg`, `2576-fullsize.jpg`
+- `/scs_exchange/stories/001/37/04/` (17): `2556-fullsize.jpg`, `2556-thumbnail.jpg` (17 links), `2557-fullsize.jpg`, `2558-fullsize.jpg`, `2559-fullsize.jpg`, `2560-fullsize.jpg`, `2561-fullsize.jpg`, `2562-fullsize.jpg`, `2563-fullsize.jpg`, `2566-fullsize.jpg`, `2568-fullsize.jpg`, `2570-fullsize.jpg`, `2572-fullsize.jpg`, `2573-fullsize.jpg`, `2574-fullsize.jpg`, `2575-fullsize.jpg`, `2576-fullsize.jpg`
 - `/scs_exchange/stories/001/38/03/` (1): `2097-thumbnail.jpg`
-- `/scs_exchange/stories/001/38/04/` (28): `2577-fullsize.jpg`, `2577-thumbnail.jpg` (2 links), `2578-fullsize.jpg`, `2579-fullsize.jpg`, `2580-fullsize.jpg`, `2581-fullsize.jpg`, `2582-fullsize.jpg`, `2583-fullsize.jpg`, `2584-fullsize.jpg`, `2585-fullsize.jpg`, `2586-fullsize.jpg`, `2587-fullsize.jpg`, `2588-fullsize.jpg`, `2589-fullsize.jpg`, `2590-fullsize.jpg`, `2591-fullsize.jpg`, `2592-fullsize.jpg`, `2593-fullsize.jpg`, `2594-fullsize.jpg`, `2595-fullsize.jpg`, `2596-fullsize.jpg`, `2597-fullsize.jpg`, `2598-fullsize.jpg`, `2599-fullsize.jpg`, `2600-fullsize.jpg`, `2601-fullsize.jpg`, `2602-fullsize.jpg`, `2603-fullsize.jpg`
+- `/scs_exchange/stories/001/38/04/` (28): `2577-fullsize.jpg`, `2577-thumbnail.jpg` (22 links), `2578-fullsize.jpg`, `2579-fullsize.jpg`, `2580-fullsize.jpg`, `2581-fullsize.jpg`, `2582-fullsize.jpg`, `2583-fullsize.jpg`, `2584-fullsize.jpg`, `2585-fullsize.jpg`, `2586-fullsize.jpg`, `2587-fullsize.jpg`, `2588-fullsize.jpg`, `2589-fullsize.jpg`, `2590-fullsize.jpg`, `2591-fullsize.jpg`, `2592-fullsize.jpg`, `2593-fullsize.jpg`, `2594-fullsize.jpg`, `2595-fullsize.jpg`, `2596-fullsize.jpg`, `2597-fullsize.jpg`, `2598-fullsize.jpg`, `2599-fullsize.jpg`, `2600-fullsize.jpg`, `2601-fullsize.jpg`, `2602-fullsize.jpg`, `2603-fullsize.jpg`
 - `/scs_exchange/stories/001/40/01/` (2): `765-fullsize.jpg`, `765-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/40/05/` (7): `2886-fullsize.jpg`, `2887-fullsize.jpg`, `2888-fullsize.jpg`, `2889-fullsize.jpg`, `2891-fullsize.jpg`, `2892-fullsize.jpg`, `2893-fullsize.jpg`
 - `/scs_exchange/stories/001/41/` (1): `171-thumbnail.jpg`
@@ -281,9 +294,12 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/41/22/` (1): `6323-thumbnail.jpg`
 - `/scs_exchange/stories/001/41/23/` (1): `6462-thumbnail.jpg`
 - `/scs_exchange/stories/001/41/26/` (1): `6762-thumbnail.jpg`
-- `/scs_exchange/stories/001/41/28/` (1): `7081-thumbnail.jpg`
+- `/scs_exchange/stories/001/41/28/` (1): `7081-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/41/29/` (12): `7221-fullsize.jpg`, `7222-fullsize.jpg`, `7223-fullsize.jpg`, `7224-fullsize.jpg`, `7225-fullsize.jpg`, `7226-fullsize.jpg`, `7227-fullsize.jpg`, `7228-fullsize.jpg`, `7241-fullsize.jpg`, `7242-fullsize.jpg`, `7243-fullsize.jpg`, `7244-fullsize.jpg`
-- `/scs_exchange/stories/001/41/31/` (8): `7445-fullsize.jpg`, `7445-thumbnail.jpg` (25 links), `7446-fullsize.jpg`, `7447-fullsize.jpg`, `7463-fullsize.jpg`, `7464-fullsize.jpg`, `7465-fullsize.jpg`, `7466-fullsize.jpg`
+- `/scs_exchange/stories/001/41/30/` (1): `7341-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/41/31/` (8): `7445-fullsize.jpg`, `7445-thumbnail.jpg` (30 links), `7446-fullsize.jpg`, `7447-fullsize.jpg`, `7463-fullsize.jpg`, `7464-fullsize.jpg`, `7465-fullsize.jpg`, `7466-fullsize.jpg`
+- `/scs_exchange/stories/001/41/33/` (1): `7761-thumbnail.jpg`
+- `/scs_exchange/stories/001/41/38/` (1): `8561-thumbnail.jpg`
 - `/scs_exchange/stories/001/41/42/` (1): `9070-fullsize.jpg`
 - `/scs_exchange/stories/001/42/01/` (9): `774-fullsize.jpg`, `774-thumbnail.jpg` (2 links), `775-fullsize.jpg`, `776-fullsize.jpg`, `777-fullsize.jpg`, `778-fullsize.jpg`, `779-fullsize.jpg`, `780-fullsize.jpg`, `784-fullsize.jpg`
 - `/scs_exchange/stories/001/42/08/` (1): `3663-thumbnail.jpg`
@@ -295,12 +311,12 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/45/` (1): `193-thumbnail.jpg`
 - `/scs_exchange/stories/001/45/02/` (1): `1437-thumbnail.jpg`
 - `/scs_exchange/stories/001/45/03/` (1): `2109-thumbnail.jpg`
-- `/scs_exchange/stories/001/45/04/` (1): `2612-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/46/02/` (1): `1438-thumbnail.jpg`
+- `/scs_exchange/stories/001/45/04/` (1): `2612-thumbnail.jpg` (11 links)
+- `/scs_exchange/stories/001/46/02/` (1): `1438-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/46/03/` (1): `2118-thumbnail.jpg`
 - `/scs_exchange/stories/001/46/05/` (5): `2904-fullsize.jpg`, `2905-fullsize.jpg`, `2906-fullsize.jpg`, `2908-fullsize.jpg`, `2909-fullsize.jpg`
 - `/scs_exchange/stories/001/48/` (9): `199-fullsize.jpg`, `199-thumbnail.jpg` (2 links), `200-fullsize.jpg`, `201-fullsize.jpg`, `204-fullsize.jpg`, `205-fullsize.jpg`, `206-fullsize.jpg`, `207-fullsize.jpg`, `208-fullsize.jpg`
-- `/scs_exchange/stories/001/48/02/` (1): `1453-thumbnail.jpg`
+- `/scs_exchange/stories/001/48/02/` (1): `1453-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/49/` (2): `203-fullsize.jpg`, `203-thumbnail.jpg`
 - `/scs_exchange/stories/001/49/03/` (1): `2147-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/50/03/` (1): `2156-thumbnail.jpg`
@@ -309,24 +325,24 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/52/` (8): `220-fullsize.jpg`, `220-thumbnail.jpg` (2 links), `221-fullsize.jpg`, `222-fullsize.jpg`, `223-fullsize.jpg`, `224-fullsize.jpg`, `225-fullsize.jpg`, `226-fullsize.jpg`
 - `/scs_exchange/stories/001/52/01/` (10): `823-fullsize.jpg` (2 links), `823-thumbnail.jpg`, `824-fullsize.jpg` (2 links), `825-fullsize.jpg` (2 links), `826-fullsize.jpg` (2 links), `827-fullsize.jpg` (2 links), `828-fullsize.jpg` (2 links), `829-fullsize.jpg` (2 links), `830-fullsize.jpg` (2 links), `831-fullsize.jpg` (2 links)
 - `/scs_exchange/stories/001/52/03/` (1): `2157-thumbnail.jpg`
-- `/scs_exchange/stories/001/53/02/` (1): `1475-thumbnail.jpg`
+- `/scs_exchange/stories/001/53/02/` (1): `1475-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/53/03/` (1): `2185-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/53/05/` (4): `2911-fullsize.jpg`, `2912-fullsize.jpg`, `2913-fullsize.jpg`, `2914-fullsize.jpg`
 - `/scs_exchange/stories/001/54/` (1): `229-thumbnail.jpg`
-- `/scs_exchange/stories/001/54/02/` (1): `1499-thumbnail.jpg`
+- `/scs_exchange/stories/001/54/02/` (1): `1499-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/55/01/` (7): `817-fullsize.jpg`, `817-thumbnail.jpg` (2 links), `818-fullsize.jpg`, `819-fullsize.jpg`, `820-fullsize.jpg`, `821-fullsize.jpg`, `822-fullsize.jpg`
-- `/scs_exchange/stories/001/55/03/` (5): `2203-fullsize.jpg`, `2203-thumbnail.jpg` (2 links), `2204-fullsize.jpg`, `2205-fullsize.jpg`, `2206-fullsize.jpg`
+- `/scs_exchange/stories/001/55/03/` (5): `2203-fullsize.jpg`, `2203-thumbnail.jpg` (13 links), `2204-fullsize.jpg`, `2205-fullsize.jpg`, `2206-fullsize.jpg`
 - `/scs_exchange/stories/001/56/02/` (18): `1526-fullsize.jpg`, `1526-thumbnail.jpg` (2 links), `1527-fullsize.jpg`, `1528-fullsize.jpg`, `1529-fullsize.jpg`, `1530-fullsize.jpg`, `1531-fullsize.jpg`, `1532-fullsize.jpg`, `1533-fullsize.jpg`, `1534-fullsize.jpg`, `1535-fullsize.jpg`, `1536-fullsize.jpg`, `1537-fullsize.jpg`, `1538-fullsize.jpg`, `1539-fullsize.jpg`, `1540-fullsize.jpg`, `1541-fullsize.jpg`, `1542-fullsize.jpg`
-- `/scs_exchange/stories/001/56/03/` (2): `2221-fullsize.jpg`, `2221-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/56/04/` (1): `2648-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/56/03/` (2): `2221-fullsize.jpg`, `2221-thumbnail.jpg` (15 links)
+- `/scs_exchange/stories/001/56/04/` (1): `2648-thumbnail.jpg` (10 links)
 - `/scs_exchange/stories/001/57/01/` (4): `844-fullsize.jpg`, `844-thumbnail.jpg` (2 links), `845-fullsize.jpg`, `846-fullsize.jpg`
 - `/scs_exchange/stories/001/58/01/` (2): `850-fullsize.jpg`, `850-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/58/03/` (2): `2222-fullsize.jpg`, `2222-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/58/03/` (2): `2222-fullsize.jpg`, `2222-thumbnail.jpg` (19 links)
 - `/scs_exchange/stories/001/58/05/` (3): `2931-fullsize.jpg`, `2932-fullsize.jpg`, `2933-fullsize.jpg`
 - `/scs_exchange/stories/001/59/02/` (1): `1545-thumbnail.jpg`
-- `/scs_exchange/stories/001/59/03/` (18): `2233-fullsize.jpg`, `2233-thumbnail.jpg`, `2234-fullsize.jpg`, `2235-fullsize.jpg`, `2236-fullsize.jpg`, `2237-fullsize.jpg`, `2238-fullsize.jpg`, `2239-fullsize.jpg`, `2240-fullsize.jpg`, `2241-fullsize.jpg`, `2242-fullsize.jpg`, `2243-fullsize.jpg`, `2244-fullsize.jpg`, `2245-fullsize.jpg`, `2246-fullsize.jpg`, `2247-fullsize.jpg`, `2248-fullsize.jpg`, `2249-fullsize.jpg`
+- `/scs_exchange/stories/001/59/03/` (18): `2233-fullsize.jpg`, `2233-thumbnail.jpg` (22 links), `2234-fullsize.jpg`, `2235-fullsize.jpg`, `2236-fullsize.jpg`, `2237-fullsize.jpg`, `2238-fullsize.jpg`, `2239-fullsize.jpg`, `2240-fullsize.jpg`, `2241-fullsize.jpg`, `2242-fullsize.jpg`, `2243-fullsize.jpg`, `2244-fullsize.jpg`, `2245-fullsize.jpg`, `2246-fullsize.jpg`, `2247-fullsize.jpg`, `2248-fullsize.jpg`, `2249-fullsize.jpg`
 - `/scs_exchange/stories/001/61/` (1): `344-thumbnail.jpg`
-- `/scs_exchange/stories/001/61/05/` (1): `2934-thumbnail.jpg`
+- `/scs_exchange/stories/001/61/05/` (1): `2934-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/61/06/` (1): `3281-thumbnail.jpg`
 - `/scs_exchange/stories/001/61/07/` (1): `3501-thumbnail.jpg`
 - `/scs_exchange/stories/001/61/09/` (1): `3981-thumbnail.jpg`
@@ -338,28 +354,30 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/61/20/` (1): `5921-thumbnail.jpg`
 - `/scs_exchange/stories/001/61/22/` (1): `6361-thumbnail.jpg`
 - `/scs_exchange/stories/001/61/23/` (1): `6501-thumbnail.jpg`
-- `/scs_exchange/stories/001/61/26/` (2): `6802-fullsize.jpg`, `6802-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/61/28/` (1): `7121-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/61/31/` (2): `7481-fullsize.jpg`, `7481-thumbnail.jpg` (25 links)
-- `/scs_exchange/stories/001/61/32/` (1): `7581-thumbnail.jpg` (24 links)
+- `/scs_exchange/stories/001/61/26/` (2): `6802-fullsize.jpg`, `6802-thumbnail.jpg` (20 links)
+- `/scs_exchange/stories/001/61/28/` (1): `7121-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/61/31/` (2): `7481-fullsize.jpg`, `7481-thumbnail.jpg` (31 links)
+- `/scs_exchange/stories/001/61/32/` (1): `7581-thumbnail.jpg` (27 links)
+- `/scs_exchange/stories/001/61/33/` (1): `7769-thumbnail.jpg`
+- `/scs_exchange/stories/001/61/36/` (1): `8241-thumbnail.jpg`
 - `/scs_exchange/stories/001/62/01/` (1): `851-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/62/03/` (4): `2253-fullsize.jpg`, `2253-thumbnail.jpg`, `2254-fullsize.jpg`, `2255-fullsize.jpg`
+- `/scs_exchange/stories/001/62/03/` (4): `2253-fullsize.jpg`, `2253-thumbnail.jpg` (13 links), `2254-fullsize.jpg`, `2255-fullsize.jpg`
 - `/scs_exchange/stories/001/62/05/` (1): `2937-thumbnail.jpg`
 - `/scs_exchange/stories/001/62/21/` (1): `6202-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/63/` (1): `265-thumbnail.jpg`
 - `/scs_exchange/stories/001/63/01/` (1): `856-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/63/03/` (7): `2256-fullsize.jpg`, `2256-thumbnail.jpg` (2 links), `2257-fullsize.jpg`, `2258-fullsize.jpg`, `2259-fullsize.jpg`, `2261-fullsize.jpg`, `2262-fullsize.jpg`
+- `/scs_exchange/stories/001/63/03/` (7): `2256-fullsize.jpg`, `2256-thumbnail.jpg` (20 links), `2257-fullsize.jpg`, `2258-fullsize.jpg`, `2259-fullsize.jpg`, `2261-fullsize.jpg`, `2262-fullsize.jpg`
 - `/scs_exchange/stories/001/63/05/` (1): `2941-thumbnail.jpg`
 - `/scs_exchange/stories/001/63/19/` (1): `5757-thumbnail.jpg`
-- `/scs_exchange/stories/001/63/27/` (1): `7001-thumbnail.jpg`
+- `/scs_exchange/stories/001/63/27/` (1): `7001-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/64/` (1): `266-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/64/04/` (9): `2661-fullsize.jpg`, `2661-thumbnail.jpg` (2 links), `2662-fullsize.jpg`, `2663-fullsize.jpg`, `2664-fullsize.jpg`, `2666-fullsize.jpg`, `2667-fullsize.jpg`, `2668-fullsize.jpg`, `2670-fullsize.jpg`
+- `/scs_exchange/stories/001/64/04/` (9): `2661-fullsize.jpg`, `2661-thumbnail.jpg` (25 links), `2662-fullsize.jpg`, `2663-fullsize.jpg`, `2664-fullsize.jpg`, `2666-fullsize.jpg`, `2667-fullsize.jpg`, `2668-fullsize.jpg`, `2670-fullsize.jpg`
 - `/scs_exchange/stories/001/66/` (1): `268-thumbnail.jpg`
-- `/scs_exchange/stories/001/66/04/` (10): `2681-fullsize.jpg`, `2681-thumbnail.jpg` (2 links), `2682-fullsize.jpg`, `2683-fullsize.jpg`, `2684-fullsize.jpg`, `2685-fullsize.jpg`, `2686-fullsize.jpg`, `2687-fullsize.jpg`, `2691-fullsize.jpg`, `2692-fullsize.jpg`
+- `/scs_exchange/stories/001/66/04/` (10): `2681-fullsize.jpg`, `2681-thumbnail.jpg` (21 links), `2682-fullsize.jpg`, `2683-fullsize.jpg`, `2684-fullsize.jpg`, `2685-fullsize.jpg`, `2686-fullsize.jpg`, `2687-fullsize.jpg`, `2691-fullsize.jpg`, `2692-fullsize.jpg`
 - `/scs_exchange/stories/001/67/` (1): `272-thumbnail.jpg`
 - `/scs_exchange/stories/001/67/01/` (1): `868-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/67/03/` (8): `2271-fullsize.jpg`, `2271-thumbnail.jpg` (2 links), `2272-fullsize.jpg`, `2273-fullsize.jpg`, `2275-fullsize.jpg`, `2276-fullsize.jpg`, `2277-fullsize.jpg`, `2282-fullsize.jpg`
-- `/scs_exchange/stories/001/67/04/` (4): `2694-fullsize.jpg`, `2694-thumbnail.jpg` (2 links), `2699-fullsize.jpg`, `2700-fullsize.jpg`
+- `/scs_exchange/stories/001/67/03/` (8): `2271-fullsize.jpg`, `2271-thumbnail.jpg` (25 links), `2272-fullsize.jpg`, `2273-fullsize.jpg`, `2275-fullsize.jpg`, `2276-fullsize.jpg`, `2277-fullsize.jpg`, `2282-fullsize.jpg`
+- `/scs_exchange/stories/001/67/04/` (4): `2694-fullsize.jpg`, `2694-thumbnail.jpg` (20 links), `2699-fullsize.jpg`, `2700-fullsize.jpg`
 - `/scs_exchange/stories/001/68/` (1): `277-thumbnail.jpg`
 - `/scs_exchange/stories/001/68/01/` (1): `884-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/69/01/` (1): `898-thumbnail.jpg`
@@ -376,7 +394,7 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/74/02/` (1): `1602-thumbnail.jpg`
 - `/scs_exchange/stories/001/75/` (1): `392-thumbnail.jpg`
 - `/scs_exchange/stories/001/75/01/` (1): `939-thumbnail.jpg`
-- `/scs_exchange/stories/001/75/04/` (24): `2701-fullsize.jpg`, `2701-thumbnail.jpg` (2 links), `2702-fullsize.jpg`, `2703-fullsize.jpg`, `2704-fullsize.jpg`, `2705-fullsize.jpg`, `2706-fullsize.jpg`, `2707-fullsize.jpg`, `2708-fullsize.jpg`, `2709-fullsize.jpg`, `2710-fullsize.jpg`, `2711-fullsize.jpg`, `2712-fullsize.jpg`, `2713-fullsize.jpg`, `2714-fullsize.jpg`, `2715-fullsize.jpg`, `2716-fullsize.jpg`, `2717-fullsize.jpg`, `2718-fullsize.jpg`, `2719-fullsize.jpg`, `2720-fullsize.jpg`, `2721-fullsize.jpg`, `2722-fullsize.jpg`, `2723-fullsize.jpg`
+- `/scs_exchange/stories/001/75/04/` (24): `2701-fullsize.jpg`, `2701-thumbnail.jpg` (19 links), `2702-fullsize.jpg`, `2703-fullsize.jpg`, `2704-fullsize.jpg`, `2705-fullsize.jpg`, `2706-fullsize.jpg`, `2707-fullsize.jpg`, `2708-fullsize.jpg`, `2709-fullsize.jpg`, `2710-fullsize.jpg`, `2711-fullsize.jpg`, `2712-fullsize.jpg`, `2713-fullsize.jpg`, `2714-fullsize.jpg`, `2715-fullsize.jpg`, `2716-fullsize.jpg`, `2717-fullsize.jpg`, `2718-fullsize.jpg`, `2719-fullsize.jpg`, `2720-fullsize.jpg`, `2721-fullsize.jpg`, `2722-fullsize.jpg`, `2723-fullsize.jpg`
 - `/scs_exchange/stories/001/75/05/` (1): `3007-thumbnail.jpg`
 - `/scs_exchange/stories/001/76/` (1): `405-thumbnail.jpg`
 - `/scs_exchange/stories/001/76/02/` (1): `1597-thumbnail.jpg`
@@ -401,18 +419,22 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/81/21/` (1): `6243-thumbnail.jpg`
 - `/scs_exchange/stories/001/81/22/` (1): `6401-thumbnail.jpg`
 - `/scs_exchange/stories/001/81/23/` (1): `6541-thumbnail.jpg`
-- `/scs_exchange/stories/001/81/26/` (24): `6821-fullsize.jpg`, `6821-thumbnail.jpg` (2 links), `6822-fullsize.jpg`, `6823-fullsize.jpg`, `6825-fullsize.jpg`, `6826-fullsize.jpg`, `6827-fullsize.jpg`, `6828-fullsize.jpg`, `6829-fullsize.jpg`, `6830-fullsize.jpg`, `6831-fullsize.jpg`, `6832-fullsize.jpg`, `6833-fullsize.jpg`, `6834-fullsize.jpg`, `6835-fullsize.jpg`, `6841-fullsize.jpg`, `6842-fullsize.jpg`, `6843-fullsize.jpg`, `6844-fullsize.jpg`, `6845-fullsize.jpg`, `6846-fullsize.jpg`, `6847-fullsize.jpg`, `6848-fullsize.jpg`, `6849-fullsize.jpg`
-- `/scs_exchange/stories/001/81/27/` (1): `7041-thumbnail.jpg`
+- `/scs_exchange/stories/001/81/26/` (24): `6821-fullsize.jpg`, `6821-thumbnail.jpg` (20 links), `6822-fullsize.jpg`, `6823-fullsize.jpg`, `6825-fullsize.jpg`, `6826-fullsize.jpg`, `6827-fullsize.jpg`, `6828-fullsize.jpg`, `6829-fullsize.jpg`, `6830-fullsize.jpg`, `6831-fullsize.jpg`, `6832-fullsize.jpg`, `6833-fullsize.jpg`, `6834-fullsize.jpg`, `6835-fullsize.jpg`, `6841-fullsize.jpg`, `6842-fullsize.jpg`, `6843-fullsize.jpg`, `6844-fullsize.jpg`, `6845-fullsize.jpg`, `6846-fullsize.jpg`, `6847-fullsize.jpg`, `6848-fullsize.jpg`, `6849-fullsize.jpg`
+- `/scs_exchange/stories/001/81/27/` (1): `7041-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/81/29/` (1): `7281-fullsize.jpg`
+- `/scs_exchange/stories/001/81/30/` (1): `7382-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/81/32/` (1): `7621-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/81/36/` (1): `8281-thumbnail.jpg`
+- `/scs_exchange/stories/001/81/37/` (1): `8441-thumbnail.jpg`
 - `/scs_exchange/stories/001/82/` (1): `445-thumbnail.jpg`
 - `/scs_exchange/stories/001/82/02/` (1): `1639-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/82/05/` (1): `3019-thumbnail.jpg`
 - `/scs_exchange/stories/001/82/12/` (1): `4667-thumbnail.jpg`
 - `/scs_exchange/stories/001/82/18/` (1): `5621-thumbnail.jpg`
 - `/scs_exchange/stories/001/82/21/` (1): `6246-thumbnail.jpg`
-- `/scs_exchange/stories/001/82/26/` (37): `6836-fullsize.jpg`, `6836-thumbnail.jpg` (2 links), `6837-fullsize.jpg`, `6838-fullsize.jpg`, `6839-fullsize.jpg`, `6840-fullsize.jpg`, `6850-fullsize.jpg`, `6851-fullsize.jpg`, `6852-fullsize.jpg`, `6853-fullsize.jpg`, `6854-fullsize.jpg`, `6855-fullsize.jpg`, `6856-fullsize.jpg`, `6857-fullsize.jpg`, `6858-fullsize.jpg`, `6859-fullsize.jpg`, `6860-fullsize.jpg`, `6861-fullsize.jpg`, `6862-fullsize.jpg`, `6863-fullsize.jpg`, `6864-fullsize.jpg`, `6865-fullsize.jpg`, `6866-fullsize.jpg`, `6867-fullsize.jpg`, `6868-fullsize.jpg`, `6869-fullsize.jpg`, `6870-fullsize.jpg`, `6871-fullsize.jpg`, `6872-fullsize.jpg`, `6873-fullsize.jpg`, `6874-fullsize.jpg`, `6875-fullsize.jpg`, `6881-fullsize.jpg`, `6882-fullsize.jpg`, `6883-fullsize.jpg`, `6884-fullsize.jpg`, `6885-fullsize.jpg`
-- `/scs_exchange/stories/001/82/27/` (1): `7042-thumbnail.jpg`
-- `/scs_exchange/stories/001/82/31/` (9): `7501-fullsize.jpg`, `7501-thumbnail.jpg` (25 links), `7502-fullsize.jpg`, `7503-fullsize.jpg`, `7521-fullsize.jpg`, `7522-fullsize.jpg`, `7523-fullsize.jpg`, `7524-fullsize.jpg`, `7525-fullsize.jpg`
+- `/scs_exchange/stories/001/82/26/` (37): `6836-fullsize.jpg`, `6836-thumbnail.jpg` (20 links), `6837-fullsize.jpg`, `6838-fullsize.jpg`, `6839-fullsize.jpg`, `6840-fullsize.jpg`, `6850-fullsize.jpg`, `6851-fullsize.jpg`, `6852-fullsize.jpg`, `6853-fullsize.jpg`, `6854-fullsize.jpg`, `6855-fullsize.jpg`, `6856-fullsize.jpg`, `6857-fullsize.jpg`, `6858-fullsize.jpg`, `6859-fullsize.jpg`, `6860-fullsize.jpg`, `6861-fullsize.jpg`, `6862-fullsize.jpg`, `6863-fullsize.jpg`, `6864-fullsize.jpg`, `6865-fullsize.jpg`, `6866-fullsize.jpg`, `6867-fullsize.jpg`, `6868-fullsize.jpg`, `6869-fullsize.jpg`, `6870-fullsize.jpg`, `6871-fullsize.jpg`, `6872-fullsize.jpg`, `6873-fullsize.jpg`, `6874-fullsize.jpg`, `6875-fullsize.jpg`, `6881-fullsize.jpg`, `6882-fullsize.jpg`, `6883-fullsize.jpg`, `6884-fullsize.jpg`, `6885-fullsize.jpg`
+- `/scs_exchange/stories/001/82/27/` (1): `7042-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/82/31/` (9): `7501-fullsize.jpg`, `7501-thumbnail.jpg` (30 links), `7502-fullsize.jpg`, `7503-fullsize.jpg`, `7521-fullsize.jpg`, `7522-fullsize.jpg`, `7523-fullsize.jpg`, `7524-fullsize.jpg`, `7525-fullsize.jpg`
 - `/scs_exchange/stories/001/83/` (1): `449-thumbnail.jpg`
 - `/scs_exchange/stories/001/83/02/` (1): `1669-thumbnail.jpg`
 - `/scs_exchange/stories/001/83/07/` (1): `3573-thumbnail.jpg`
@@ -430,6 +452,7 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/86/25/` (1): `6715-thumbnail.jpg`
 - `/scs_exchange/stories/001/87/` (1): `479-thumbnail.jpg`
 - `/scs_exchange/stories/001/87/01/` (1): `1021-thumbnail.jpg`
+- `/scs_exchange/stories/001/87/03/` (1): `2319-thumbnail.jpg` (8 links)
 - `/scs_exchange/stories/001/87/05/` (1): `3041-thumbnail.jpg`
 - `/scs_exchange/stories/001/88/` (1): `494-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/88/04/` (1): `2727-thumbnail.jpg` (2 links)
@@ -440,7 +463,9 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/90/05/` (1): `3088-thumbnail.jpg`
 - `/scs_exchange/stories/001/90/25/` (1): `6741-thumbnail.jpg`
 - `/scs_exchange/stories/001/91/01/` (1): `1029-thumbnail.jpg`
+- `/scs_exchange/stories/001/91/03/` (1): `2323-thumbnail.jpg` (6 links)
 - `/scs_exchange/stories/001/92/02/` (1): `1729-thumbnail.jpg`
+- `/scs_exchange/stories/001/92/03/` (1): `2327-thumbnail.jpg` (5 links)
 - `/scs_exchange/stories/001/92/05/` (1): `3092-thumbnail.jpg`
 - `/scs_exchange/stories/001/94/01/` (1): `1043-thumbnail.jpg`
 - `/scs_exchange/stories/001/94/02/` (1): `1758-thumbnail.jpg`
@@ -451,56 +476,57 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 - `/scs_exchange/stories/001/97/01/` (1): `1291-thumbnail.jpg`
 - `/scs_exchange/stories/001/97/02/` (1): `1819-thumbnail.jpg`
 - `/scs_exchange/stories/001/97/03/` (14): `2331-fullsize.jpg`, `2332-fullsize.jpg`, `2333-fullsize.jpg`, `2334-fullsize.jpg`, `2335-fullsize.jpg`, `2336-fullsize.jpg`, `2337-fullsize.jpg`, `2338-fullsize.jpg`, `2339-fullsize.jpg`, `2340-fullsize.jpg`, `2341-fullsize.jpg`, `2342-fullsize.jpg`, `2343-fullsize.jpg`, `2344-fullsize.jpg`
-- `/scs_exchange/stories/001/97/04/` (11): `2762-fullsize.jpg`, `2762-thumbnail.jpg` (2 links), `2764-fullsize.jpg`, `2766-fullsize.jpg`, `2770-fullsize.jpg`, `2771-fullsize.jpg`, `2772-fullsize.jpg`, `2773-fullsize.jpg`, `2775-fullsize.jpg`, `2776-fullsize.jpg`, `2778-fullsize.jpg`
+- `/scs_exchange/stories/001/97/04/` (11): `2762-fullsize.jpg`, `2762-thumbnail.jpg` (3 links), `2764-fullsize.jpg`, `2766-fullsize.jpg`, `2770-fullsize.jpg`, `2771-fullsize.jpg`, `2772-fullsize.jpg`, `2773-fullsize.jpg`, `2775-fullsize.jpg`, `2776-fullsize.jpg`, `2778-fullsize.jpg`
 - `/scs_exchange/stories/001/98/01/` (1): `1090-thumbnail.jpg`
 - `/scs_exchange/stories/001/98/02/` (1): `1825-thumbnail.jpg`
-- `/scs_exchange/stories/001/98/03/` (1): `2345-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/98/04/` (2): `2768-fullsize.jpg`, `2768-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/98/03/` (1): `2345-thumbnail.jpg` (20 links)
+- `/scs_exchange/stories/001/98/04/` (2): `2768-fullsize.jpg`, `2768-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/99/01/` (1): `1091-thumbnail.jpg`
-- `/updates/` (1): `SCS_10016_DP1.exe` (10 links)
-- `/updates/docs/` (15): `gameupdate2_bp.pdf`, `gameupdate2_cs.pdf`, `gameupdate2_de.pdf`, `gameupdate2_es.pdf`, `gameupdate2_fi.pdf`, `gameupdate2_fr.pdf`, `gameupdate2_hu.pdf`, `gameupdate2_it.pdf`, `gameupdate2_ja.pdf`, `gameupdate2_nl.pdf`, `gameupdate2_no.pdf`, `gameupdate2_pl.pdf`, `gameupdate2_pt.pdf`, `gameupdate2_ru.pdf`, `gameupdate2_sv.pdf`
+- `/updates/` (1): `SCS_10016_DP1.exe` (42 links)
+- `/updates/docs/` (48): `gameupdate2_bp.pdf` (13 links), `gameupdate2_cs.pdf` (13 links), `gameupdate2_de.pdf` (13 links), `gameupdate2_es.pdf` (13 links), `gameupdate2_fi.pdf` (13 links), `gameupdate2_fr.pdf` (13 links), `gameupdate2_hu.pdf` (13 links), `gameupdate2_it.pdf` (13 links), `gameupdate2_ja.pdf` (13 links), `gameupdate2_nl.pdf` (13 links), `gameupdate2_no.pdf` (13 links), `gameupdate2_pl.pdf` (13 links), `gameupdate2_pt.pdf` (13 links), `gameupdate2_ru.pdf` (13 links), `gameupdate2_sv.pdf` (13 links), `gameupdate3_bp.pdf` (22 links), `gameupdate3_cn.pdf` (22 links), `gameupdate3_cs.pdf` (22 links), `gameupdate3_de.pdf` (22 links), `gameupdate3_fi.pdf` (22 links), `gameupdate3_fr.pdf` (22 links), `gameupdate3_hu.pdf` (22 links), `gameupdate3_it.pdf` (22 links), `gameupdate3_nl.pdf` (22 links), `gameupdate3_no.pdf` (22 links), `gameupdate3_pl.pdf` (22 links), `gameupdate3_pt.pdf` (22 links), `gameupdate3_ru.pdf` (22 links), `gameupdate3_sv.pdf` (22 links), `gameupdate4_bp.pdf` (27 links), `gameupdate4_cs.pdf` (27 links), `gameupdate4_de.pdf` (27 links), `gameupdate4_el.pdf` (27 links), `gameupdate4_en.pdf` (54 links), `gameupdate4_es.pdf` (27 links), `gameupdate4_fi.pdf` (27 links), `gameupdate4_fr.pdf` (27 links), `gameupdate4_hu.pdf` (27 links), `gameupdate4_it.pdf` (27 links), `gameupdate4_ja.pdf` (27 links), `gameupdate4_nl.pdf` (27 links), `gameupdate4_no.pdf` (27 links), `gameupdate4_pl.pdf` (27 links), `gameupdate4_pt.pdf` (27 links), `gameupdate4_ru.pdf` (27 links), `gameupdate4_sv.pdf` (27 links), `gameupdate4_th.pdf` (27 links), `gameupdate4_tw.pdf` (27 links)
 
 ### The Internet Archive has only redirect captures of this address.
 
-- `/community/forum/images/scsocieties/` (6): `clear.gif` (2123 links), `icon_badge.gif` (130 links), `icon_message_admin.gif` (174 links), `icon_search.gif` (634 links), `icon_thread_locked.gif` (20 links), `icon_tree_end.gif` (574 links)
-- `/scs_exchange/stories/001/01/09/` (1): `3841-thumbnail.jpg`
-- `/scs_exchange/stories/001/01/30/` (1): `7301-thumbnail.jpg` (26 links)
+- `/community/forum/images/scsocieties/` (6): `clear.gif` (2123 links), `icon_badge.gif` (130 links), `icon_message_admin.gif` (174 links), `icon_search.gif` (825 links), `icon_thread_locked.gif` (20 links), `icon_tree_end.gif` (574 links)
+- `/scs_exchange/stories/001/01/09/` (1): `3841-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/01/30/` (1): `7301-thumbnail.jpg` (31 links)
 - `/scs_exchange/stories/001/01/42/` (2): `9021-fullsize.jpg`, `9021-thumbnail.jpg` (5 links)
 - `/scs_exchange/stories/001/02/03/` (9): `1880-fullsize.jpg`, `1881-fullsize.jpg`, `1882-fullsize.jpg`, `1883-fullsize.jpg`, `1884-fullsize.jpg`, `1886-fullsize.jpg`, `1887-fullsize.jpg`, `1888-fullsize.jpg`, `1889-fullsize.jpg`
-- `/scs_exchange/stories/001/03/` (1): `6-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/04/` (1): `20-thumbnail.jpg`
+- `/scs_exchange/stories/001/03/` (1): `6-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/04/` (1): `20-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/04/01/` (1): `563-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/05/` (1): `47-thumbnail.jpg`
 - `/scs_exchange/stories/001/05/01/` (1): `577-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/06/` (1): `128-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/12/03/` (13): `1964-fullsize.jpg`, `1965-fullsize.jpg`, `1966-fullsize.jpg`, `1967-fullsize.jpg`, `1968-fullsize.jpg`, `1969-fullsize.jpg`, `1970-fullsize.jpg`, `1971-fullsize.jpg`, `1972-fullsize.jpg`, `1973-fullsize.jpg`, `1974-fullsize.jpg`, `1975-fullsize.jpg`, `1976-fullsize.jpg`
-- `/scs_exchange/stories/001/21/09/` (1): `3867-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/21/29/` (1): `7192-thumbnail.jpg`
+- `/scs_exchange/stories/001/21/09/` (1): `3867-thumbnail.jpg` (3 links)
+- `/scs_exchange/stories/001/21/29/` (1): `7192-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/21/42/` (1): `9041-thumbnail.jpg` (5 links)
-- `/scs_exchange/stories/001/22/05/` (1): `2861-thumbnail.jpg` (4 links)
-- `/scs_exchange/stories/001/27/05/` (1): `2868-thumbnail.jpg` (5 links)
+- `/scs_exchange/stories/001/22/05/` (1): `2861-thumbnail.jpg` (6 links)
+- `/scs_exchange/stories/001/27/05/` (1): `2868-thumbnail.jpg` (9 links)
 - `/scs_exchange/stories/001/35/03/` (5): `2055-fullsize.jpg`, `2056-fullsize.jpg`, `2057-fullsize.jpg`, `2058-fullsize.jpg`, `2059-fullsize.jpg`
-- `/scs_exchange/stories/001/40/05/` (1): `2886-thumbnail.jpg` (6 links)
-- `/scs_exchange/stories/001/41/29/` (1): `7221-thumbnail.jpg` (26 links)
+- `/scs_exchange/stories/001/40/05/` (1): `2886-thumbnail.jpg` (26 links)
+- `/scs_exchange/stories/001/41/29/` (1): `7221-thumbnail.jpg` (28 links)
 - `/scs_exchange/stories/001/41/42/` (1): `9070-thumbnail.jpg` (5 links)
-- `/scs_exchange/stories/001/45/05/` (11): `2894-fullsize.jpg`, `2894-thumbnail.jpg` (5 links), `2895-fullsize.jpg`, `2896-fullsize.jpg`, `2897-fullsize.jpg`, `2898-fullsize.jpg`, `2899-fullsize.jpg`, `2900-fullsize.jpg`, `2901-fullsize.jpg`, `2902-fullsize.jpg`, `2903-fullsize.jpg`
-- `/scs_exchange/stories/001/46/05/` (1): `2904-thumbnail.jpg` (7 links)
-- `/scs_exchange/stories/001/53/05/` (1): `2911-thumbnail.jpg` (6 links)
-- `/scs_exchange/stories/001/57/05/` (1): `2921-thumbnail.jpg` (3 links)
-- `/scs_exchange/stories/001/58/05/` (1): `2931-thumbnail.jpg` (4 links)
-- `/scs_exchange/stories/001/61/08/` (1): `3721-thumbnail.jpg`
+- `/scs_exchange/stories/001/45/05/` (11): `2894-fullsize.jpg`, `2894-thumbnail.jpg` (24 links), `2895-fullsize.jpg`, `2896-fullsize.jpg`, `2897-fullsize.jpg`, `2898-fullsize.jpg`, `2899-fullsize.jpg`, `2900-fullsize.jpg`, `2901-fullsize.jpg`, `2902-fullsize.jpg`, `2903-fullsize.jpg`
+- `/scs_exchange/stories/001/46/05/` (1): `2904-thumbnail.jpg` (28 links)
+- `/scs_exchange/stories/001/53/05/` (1): `2911-thumbnail.jpg` (26 links)
+- `/scs_exchange/stories/001/57/05/` (1): `2921-thumbnail.jpg` (6 links)
+- `/scs_exchange/stories/001/58/05/` (1): `2931-thumbnail.jpg` (7 links)
+- `/scs_exchange/stories/001/61/08/` (1): `3721-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/61/42/` (7): `9081-fullsize.jpg`, `9081-thumbnail.jpg` (5 links), `9082-fullsize.jpg`, `9083-fullsize.jpg`, `9101-fullsize.jpg`, `9102-fullsize.jpg`, `9103-fullsize.jpg`
 - `/scs_exchange/stories/001/67/05/` (1): `2949-thumbnail.jpg` (3 links)
 - `/scs_exchange/stories/001/68/05/` (1): `2955-thumbnail.jpg` (3 links)
-- `/scs_exchange/stories/001/69/03/` (1): `2284-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/69/03/` (1): `2284-thumbnail.jpg` (28 links)
 - `/scs_exchange/stories/001/69/05/` (1): `2959-thumbnail.jpg` (3 links)
-- `/scs_exchange/stories/001/70/03/` (1): `2293-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/70/03/` (1): `2293-thumbnail.jpg` (27 links)
 - `/scs_exchange/stories/001/70/05/` (1): `2964-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/78/03/` (1): `2297-thumbnail.jpg` (2 links)
-- `/scs_exchange/stories/001/81/08/` (1): `3781-thumbnail.jpg`
-- `/scs_exchange/stories/001/81/29/` (1): `7281-thumbnail.jpg` (26 links)
+- `/scs_exchange/stories/001/78/03/` (1): `2297-thumbnail.jpg` (39 links)
+- `/scs_exchange/stories/001/81/08/` (1): `3781-thumbnail.jpg` (2 links)
+- `/scs_exchange/stories/001/81/29/` (1): `7281-thumbnail.jpg` (29 links)
 - `/scs_exchange/stories/001/95/` (1): `523-thumbnail.jpg` (2 links)
 - `/scs_exchange/stories/001/96/` (14): `529-fullsize.jpg` (2 links), `529-thumbnail.jpg` (2 links), `530-fullsize.jpg` (2 links), `531-fullsize.jpg` (2 links), `532-fullsize.jpg` (2 links), `533-fullsize.jpg` (2 links), `534-fullsize.jpg` (2 links), `535-fullsize.jpg` (2 links), `536-fullsize.jpg` (2 links), `537-fullsize.jpg` (2 links), `538-fullsize.jpg` (2 links), `539-fullsize.jpg` (2 links), `540-fullsize.jpg` (2 links), `541-fullsize.jpg` (2 links)
-- `/scs_exchange/stories/001/97/03/` (1): `2331-thumbnail.jpg`
+- `/scs_exchange/stories/001/97/03/` (1): `2331-thumbnail.jpg` (21 links)
 - `/scs_exchange/stories/001/98/02/` (21): `1825-fullsize.jpg`, `1826-fullsize.jpg`, `1827-fullsize.jpg`, `1828-fullsize.jpg`, `1829-fullsize.jpg`, `1830-fullsize.jpg`, `1831-fullsize.jpg`, `1832-fullsize.jpg`, `1833-fullsize.jpg`, `1834-fullsize.jpg`, `1835-fullsize.jpg`, `1836-fullsize.jpg`, `1837-fullsize.jpg`, `1838-fullsize.jpg`, `1839-fullsize.jpg`, `1840-fullsize.jpg`, `1841-fullsize.jpg`, `1842-fullsize.jpg`, `1843-fullsize.jpg`, `1844-fullsize.jpg`, `1845-fullsize.jpg`
 
 ### The Internet Archive has only error captures (for example "not found") of this address.
@@ -509,7 +535,7 @@ The `gaps` tool of the kit makes this section from the link check and the captur
 
 ### The captures are not real pages (maintenance, error or empty pages).
 
-- `/exchange/mod/` (1): `download.php` (642 links)
+- `/exchange/mod/` (1): `download.php` (1510 links)
 - `/gps/` (1): `petition.php` (127 links)
 
 ### The capture of the page does not have this anchor.

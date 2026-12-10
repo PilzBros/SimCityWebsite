@@ -1,0 +1,252 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+	<title>Simcity Societies :: Screenshots</title>
+	<link href="/css/main.css" rel="stylesheet" type="text/css"></link>
+	<meta http-equiv="content-type" content="application/xhtml+xml; charset=UTF-8" /> 
+	<meta http-equiv="expires" content="0" />
+	<meta http-equiv="last-modified" content="Friday, 09-May-2008 17:04:10 PDT" /> 
+	<meta http-equiv="Pragma" content="no-cache" />
+	<meta http-equiv="Cache-Control" content="no-cache" />
+	<link rel="stylesheet" type="text/css" href="/css/style.css">
+	<script src="/jscript/AC_OETags.js" language="javascript"></script>
+	<script src="/jscript/confirmlegal.js" language="javascript"></script>
+	
+	<style>
+	#nav li a.first {
+		background-image: url(/images/en/flag.gif);
+	}
+	</style>
+	<script>
+	var menu1=new Array()
+menu1[0]="<a class=\"first en\" href=\"/destinations.php?languageCode=1\">&nbsp;&nbsp;United States</a>"
+menu1[1]="<a class=\"uk\" href=\"/destinations.php?languageCode=2\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;United Kingdom</a>"
+menu1[2]="<a class=\"be\" href=\"/destinations.php?languageCode=3\">Belgique</a>"
+menu1[3]="<a class=\"be\" href=\"/destinations.php?languageCode=7\">Belgi&#235;</a>"
+menu1[4]="<a class=\"bp\" href=\"/destinations.php?languageCode=35\">Brasil</a>"
+menu1[5]="<a class=\"cs\" href=\"/destinations.php?languageCode=26\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cesk&#225; republika</a>"
+menu1[6]="<a class=\"da\" href=\"/destinations.php?languageCode=8\">Danmark</a>"
+menu1[7]="<a class=\"de\" href=\"/destinations.php?languageCode=4\">&nbsp;Deutschland</a>"
+menu1[8]="<a class=\"fi\" href=\"/destinations.php?languageCode=11\">Finland</a>"
+menu1[9]="<a class=\"fr\" href=\"/destinations.php?languageCode=3\">France</a>"
+menu1[10]="<a class=\"hu\" href=\"/destinations.php?languageCode=28\">&nbsp;&nbsp;&nbsp;Magyarorsz&#225;g</a>"
+menu1[11]="<a class=\"it\" href=\"/destinations.php?languageCode=5\">Italia</a>"
+menu1[12]="<a class=\"ja\" href=\"/destinations.php?languageCode=15\">Japan</a>"
+menu1[13]="<a class=\"nl\" href=\"/destinations.php?languageCode=7\">Nederland</a>"
+menu1[14]="<a class=\"no\" href=\"/destinations.php?languageCode=10\">Norge</a>"
+menu1[15]="<a class=\"pl\" href=\"/destinations.php?languageCode=16\">Polska</a>"
+menu1[16]="<a class=\"pt\" href=\"/destinations.php?languageCode=14\">Portugal</a>"
+menu1[17]="<a class=\"ru\" href=\"/destinations.php?languageCode=13\">Russia</a>"
+menu1[18]="<a class=\"es\" href=\"/destinations.php?languageCode=6\">Espa&#241;a</a>"
+menu1[19]="<a class=\"sv\" href=\"/destinations.php?languageCode=9\">Sverige</a>"
+menu1[20]="<a class=\"tw\" href=\"/destinations.php?languageCode=18\">&nbsp;&nbsp;&nbsp;&nbsp;Trad. Chinese</a>"
+
+var menu2=new Array()
+menu2[0]="<a class=\"first\" href=\"/videos.php\">Videos</a>"
+menu2[1]="<a href=\"/screenshots.php\">Screenshots</a>"
+menu2[2]="<a href=\"/help/readme/readme_en.pdf\">Game Help (pdf)</a>"
+
+
+var menu3=new Array()
+menu3[0]="<a class=\"first\" href=\"/exchange/mod/index.php\">Mods</a>"
+menu3[1]="<a href=\"/exchange/stories/index.php\">Stories</a>"
+
+var menu4=new Array()
+menu4[0]="<a class=\"first\" target=\"_blank\" href=\"/help/readme/readme_en.pdf\">Game Help (pdf)</a>"
+
+	</script>
+	<script type="text/javascript" language="JavaScript"><!--
+function HideContent(d) {
+if(d.length < 1) { return; }
+document.getElementById(d).style.display = "none";
+}
+function ShowContent(d) {
+if(d.length < 1) { return; }
+document.getElementById(d).style.display = "block";
+}
+function ReverseContentDisplay(d) {
+if(d.length < 1) { return; }
+if(document.getElementById(d).style.display == "none") { document.getElementById(d).style.display = "block"; }
+else { document.getElementById(d).style.display = "none"; }
+}
+//--></script>
+
+	
+	
+	<script type="text/javascript" src="/jscript/dropdown.js"></script>
+	<style>#login a {color: black;}#content {background-color: #1A1414;background-image: url(/images/bg_destinations.jpg);background-position: 0 -100px;}#nav li a#nav3 {color: #E6C14E;}</style>
+	<!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="/css/iepng.css">
+	<![endif]-->
+	<!--[if lt IE 7]>
+	<script defer type="text/javascript" src="/jscript/pngfix.js"></script>
+	<![endif]-->
+</head>
+<body>
+		<div style='position:absolute; visibility:hidden;'><!-- SiteCatalyst code version: H.2.
+		Copyright 1997-2005 Omniture, Inc. More info available at
+		http://www.omniture.com -->
+		<script type='text/javascript' language='JavaScript' src='/jscript/s_code_scs.js'></script>
+		<script type='text/javascript' language='JavaScript'><!--
+		/* You may give each page an identifying name, server, and channel on
+		the next lines. */
+		var s_pageName="Screenshots";
+		s.pageName="Screenshots";
+		var s_pageURL="http://simcitysocieties.ea.com/destinations.php";
+		s.pageURL="http://simcitysocieties.ea.com/destinations.php";
+		s.server="";
+		s.channel="Destinations";
+		s.pageType="Community";
+		s.prop1="Logged Out";
+		s.prop2="";
+		s.prop3="";
+		s.prop4="languageCode=";
+		s.prop5="";
+		/* E-commerce Variables */
+		s.campaign="";
+		s.state="";
+		s.zip="";
+		s.events="";
+		s.products="";
+		s.purchaseID="";
+		s.eVar1="";
+		s.eVar2="";
+		s.eVar3="";
+		s.eVar4="";
+		s.eVar5=""; //-->
+		/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
+		var s_code=s.t();if(s_code)document.write(s_code)//--></script>
+		<script language='JavaScript' type='text/javascript'><!--
+		if(navigator.appVersion.indexOf('MSIE')>=0)document.write(unescape('%3C')+'\!-'+'-')
+		//--></script><!--/DO NOT REMOVE/-->
+		<!-- End SiteCatalyst code version: H.2. --></div>
+<table id="container" align="center" width="990" border="0" cellpadding="0" cellspacing="0">
+	<tr><td colspan="3"><img src="/images/shadow_top.png" width="990" height="19" alt=""></td></tr>
+	<tr>
+		<td height="27" width="24" valign="top" id="topleftshadow"><img src="/images/spacer.gif" width="24"></td>
+		
+		<td rowspan="2" id="content">
+		<div id="header">
+			<div id="login">
+			<p><a href='?loginForm=true'>Login / Register</a></p>
+			</div>
+			<div id="logo"><a href="/index.php"><img src="/images/en/logo.png" width="249" height="88"></a></div>
+			<div id="nav">
+				<ul>
+				<li><a id="nav0" onMouseover="dropdownmenu(this, event, menu1, '125px')" onMouseout="delayhidemenu()" class="first" href="">&nbsp;</a></li>
+				<li><a id="nav1" onMouseover="dropdownmenu(this, event, menu2, '85px')" onMouseout="delayhidemenu()" href="/about.php">About The Game</a></li>
+								<li><a id="nav2" href="/news/index.php">News</a></li>
+												<li><a id="nav3" href="javascript:void(0)" onclick="window.open('http://preferences.fun.ea.com/ea/mf_simcitysoc.asp','newsletter','height=600, width=615,scrollbars=no')">Newsletter</a></li>
+								<li><a id="nav4" onMouseover="dropdownmenu(this, event, menu3, '85px')" onMouseout="delayhidemenu()" href="/exchange/mod/index.php">exchange</a></li>
+								<li><a id="nav5" href="/community/forum/">Forums</a></li>
+												</ul>
+			</div>
+						<div id="headerlink"><a href="/order.php">Order Now!</a></div>
+																																	
+			
+		</div>
+		<div id="contentcontainer">
+<div id="maincontent">
+	<div id="podtop">&nbsp;</div>
+	<div id="podmid"><div>
+		
+	
+	<!--<div style="position: absolute;left: 1px;margin-top: 0px;">
+		<img height='24' width='113' src='/images/text_screenshots.png'><br>		
+		<br>
+	</div>-->
+	
+		<h1>SimCity Societies Destinations</h1><br/>
+		New City Pack filled with content and features coming soon!<br/><br/>
+		From unspoiled nature parks with campgrounds and hiking trails to tropical beach resorts with water sports and fine dining, from humble county fairs with hay rides and midway games, to sprawling modern theme parks with all the bells and whistles, you’ll build an entire city based on attracting visitors, and keeping them entertained and satisfied.<br/>
+	
+			
+			<script language="javascript">
+				if (AC_FL_RunContent == 0) {
+					alert("This page requires AC_RunActiveContent.js.");
+				} else {
+					AC_FL_RunContent(
+						'codebase', 'http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=8,0,0,0',
+						'width', '713',
+						'height', '750',
+						'src', 'destinationsPhotos',
+						'quality', 'high',
+						'pluginspage', 'http://www.macromedia.com/go/getflashplayer',
+						'align', 'middle',
+						'play', 'true',
+						'loop', 'true',
+						'scale', 'showall',
+						'wmode', 'transparent',
+						'devicefont', 'false',
+						'id', 'destinationsPhotos',
+						'name', 'destinationsPhotos',
+						'menu', 'true',
+						'allowFullScreen', 'false',
+						'allowScriptAccess','always',
+						'movie', 'destinationsPhotos',
+						'FlashVars', 'language=en',
+						'salign', ''
+						); //end AC code
+					}
+			</script>
+			
+			
+		
+
+
+	</div></div>
+	<div class="clear" id="podbot">&nbsp;</div>
+</div>
+
+<div class="clear">&nbsp;</div>
+</div>
+</td>
+		
+		
+		
+		<td height="27" valign="top" id="toprightshadow"><img src="/images/spacer.gif" width="24"></td>
+	</tr>
+	<tr>
+		<td height="27" valign="bottom" id="bottomleftshadow">&nbsp;</td>
+		<td height="27" valign="bottom" id="bottomrightshadow">&nbsp;</td>
+	</tr>
+	
+	<tr><td colspan="3"><img src="/images/shadow_bot.png" width="990" height="24" alt=""></td></tr>
+	
+	<tr><td colspan="3">
+	<div id="footer">
+					<table align="center" border="0" cellpadding="0" cellspacing="0">
+						<tr>
+							<td style="vertical-align:middle;">
+																					<a style="padding-right: 8px;" target="_blank" class="imglink" href="http://www.esrb.org/"><img alt="ESRB RP" src="/images/esrb_rp.gif"></a>
+																					
+							
+														<a style="padding-left: 8px;" href="http://simcityds.ea.com/" class="imglink" target="_new"><img src="/images/footerlogo_simcityds.png" width="98" height="39" border="0"></a>
+							<a style="padding-left: 8px;" href="http://simcity3000unlimited.ea.com/us/guide/" class="imglink" target="_new"><img src="/images/footerlogo_simcity.png" width="109" height="33" border="0"></a>
+							<a style="padding-left: 8px;" href="http://simcity.ea.com/index.php" class="imglink" target="_new"><img src="/images/footerlogo_sc4.png" width="133" height="33" border="0"></a>
+							
+							<a style="padding-left: 8px;" href="http://www.mysims.com/index.php?sourceid=SimCityFooter" class="imglink" target="_new"><img src="/images/footerlogo_mysims.png" width="115" height="51" border="0"></a>
+							<a style="padding-left: 2px;" href="http://www.thesims2.com/index.php?sourceid=SimCityFooter" class="imglink" target="_new"><img src="/images/footerlogo_sims2.png" width="115" height="60" hspace="10" vspace="0" border="0" ></a>
+							<a style="padding-left: 3px;" href="http://www.thesimsonstage.com/index.html?sourceid=SimCityFooter" class="imglink" target="_new"><img src="/images/footerlogo_sos.png" width="115" height="37" hspace="10" vspace="0" border="0" ></a>
+	
+														</td>
+							
+							
+						<tr>
+							<td style="vertical-align:middle;text-align:center;"><br>
+							© 2008 Electronic Arts Inc.  All rights reserved.<br>
+							All trademarks are property of their respective owners<br>
+							<a target='_blank' href='http://www.ea.com/global/legal/legalnotice.jsp'>Legal Notices</a> | <a target='_blank' href='http://www.ea.com/global/legal/tos.jsp'>Terms of Service</a> | <a target='_blank' href='http://www.ea.com/global/legal/privacy.jsp'>Privacy Policy</a> | <a target='_blank' href='http://www.ea.com/global/popups/piracy.jsp'>Piracy</a>
+							
+														</td>
+						</tr>
+					</table>
+					</div>
+	
+	</td></tr>
+</table>
+
+
+</body>
+</html>
