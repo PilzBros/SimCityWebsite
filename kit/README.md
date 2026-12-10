@@ -164,12 +164,13 @@ The output goes into `sites/<site>/public`. The build does these steps. When a s
 | 1 | Hugo | Makes the site from `sites/<site>/`. |
 | 2 | `normalize_charset` | Changes all pages, scripts and style sheets to UTF-8. |
 | 3 | `versions` | Shows the latest capture on each page. Adds the PAGE HISTORY bar and the `/history/` pages. Makes redirect pages for the other addresses of a page (for example `default.asp`). |
-| 4 | `localize` | Changes links to the original host into links to our files. Sends links to pages outside the site and links to FTP files (`ftp://`) to the Wayback Machine. Adds `_headers` rules for `.php`, `.phtml`, `.asp`, `.aspx`, `.shtml`, `.jsp` and `.cfm` pages. |
+| 4 | `localize` | Changes links to the original host into links to our files. Sends links to pages outside the site and links to FTP files (`ftp://`) to the Wayback Machine. Adds `_headers` rules for `.php`, `.phtml`, `.asp`, `.aspx`, `.shtml`, `.jsp`, `.cfm`, `.pl` and `.cgi` pages. |
 | 4b | `contents` | When `[contents] enabled = true`: makes a page with a link to each recovered page. `[contents] intro` replaces the text below the heading. The top bar of the archive notice gets the buttons **HOME** and **ALL PAGES**. Use it when the menu of the old site is a lost Flash movie. |
 | 5 | `sitemap` | Makes `sitemap.xml` and `robots.txt`. Each address is the one that Cloudflare Pages serves with a 200: `/a/b` for `a/b.html`, `/a/` for `a/index.html`. |
 | 6 | `seo` | Adds the description, canonical address, Open Graph, Twitter, hreflang and JSON-LD tags. The addresses have no `.html`, as in the sitemap. |
 | 7 | `crosslinks` | Changes links to original hosts into links to our live sites. |
 | 7b | `placeholders` | Shows a box with the alt text for each image that was not archived. Only when `[placeholders] enabled = true`. |
+| 7c | `unlink` | On the pages in the `[unlink] prefixes` folders, a link to an address that the site does not have is not a link any more. The text stays. |
 | 8 | `banner` | Adds the archive notice to each page. |
 | 8b | `frames` | Adds a thin archive notice row to each frame set. A page in a frame of our frame set hides its notice and its PAGE HISTORY bar. See [Frame sets](#frame-sets). |
 | 8c | `compat` | Adds the style sheets of `[[compat]]` to the pages that they select. |
@@ -221,7 +222,7 @@ The free plan allows 20,000 files for each site and 25 MiB for each file. Put fi
 - A version is a capture with different bytes from the version before it. When only ads or session codes changed, the version shows "same text".
 - The PAGE HISTORY bar is below the archive notice. It has **Older**, **Versions (N)** and **Newer** controls. The menu groups the versions by year. It works without JavaScript.
 - An older version has a red bar and a link back to the latest version.
-- A page with a query string has no history. But when all the parameters of the query are in `[versions] query_pages`, the address is a page with history. For example, with `query_pages = ["languageCode"]`, each language of `about.php?languageCode=2` has its own PAGE HISTORY bar. The page file is the query file of the `place` tool.
+- A page with a query string has no history. But when all the parameters of the query are in `[versions] query_pages`, the address is a page with history. For example, with `query_pages = ["languageCode"]`, each language of `about.php?languageCode=2` has its own PAGE HISTORY bar. The page file is the query file of the `place` tool. The build changes each link to such an address into a link to the page file. When the archive does not have the page, the link goes to the page without the query. With `[versions] query_pages_missing = "own"`, the link goes to the address of the page file, so that the gap lists have it. Use this for the messages of a bulletin board: the page without the query is the message list. A visitor who comes with the old address gets the page file by a small script.
 - Old versions are at `/history/<page>/<timestamp>.html`. They are `noindex` and have a canonical link to the latest page. They are not in the sitemap.
 - When a page has more than 50 versions, the bar shows each version where the text changed. It also shows one "same text" version for each month, at most. The first and the latest versions are always shown.
 
@@ -308,6 +309,21 @@ wayback = "https://web.archive.org/web/2003/http://korea.example.co.kr/"
 - In `linkmap.toml`, `to_prefix` sends the links of another site to the folder, for example `to_prefix = "/korea"`.
 - `path_alias` puts a copy of a folder on the main folder, for example `path_alias = [["dev.example.com/copy/", "/main/"]]`. The page `/copy/a.html` is then the page `/main/a.html`, and the captures of the copy are versions of that page. The version list keeps the original address of each capture.
 
+A second host can have different official dates. For example, a message board on the company host was in use for a longer time than the game site. Give its folder its own dates. A missing `start` or `end` comes from `[official]`:
+
+```toml
+[[official.sections]]
+prefix = "/forums/"
+end = "2000-12-31"
+```
+
+When the captures of the second host are in a different folder of the raw store (for example `game-forums/`, from an earlier download), do not download them again. Put the folder in `[download] more_stores`. Then `make_versions`, `place` and `gaps` also read that folder. The download tools write only to the folder of the site:
+
+```toml
+[download]
+more_stores = ["game-forums"]
+```
+
 A second host can also stay at the root, when its pages were in a folder that the first site does not use. Do not put the host in `host_prefix`. Put its folder in `[download] scope`. The kit then knows that the pages in that folder are from the second host:
 
 ```toml
@@ -353,6 +369,17 @@ When the menu of a page was a Flash movie that was not archived, the page has no
 ```
 
 An image from an FTP server (`src="ftp://..."`) also gets a box. Browsers do not load images from FTP servers, thus such an image cannot show.
+
+### Links to lost pages
+
+A message list of a bulletin board links to many messages that the Internet Archive did not keep. Do not show a link that goes to the 404 page. Put the folder in `[unlink] prefixes`:
+
+```toml
+[unlink]
+prefixes = ["/forums/"]
+```
+
+On the pages in these folders, and on their older versions in `/history/`, each link to an address that is not in the build output is not a link any more. The text of the link stays, and a mouse pointer on it shows "This page was not archived". The build changes `<a href="X">` into `<a data-wsk-lost="X">`. The link check reads `data-wsk-lost` as a link, thus the address must be in `known_missing.txt`, and the `gaps` tool still writes it in `MISSING.md`. Links to anchors, to other hosts, and `mailto:` and `javascript:` links do not change.
 
 ### Missing addresses
 
@@ -439,7 +466,7 @@ Each site has its settings in `sites/<site>/site.toml`. The template from `new_s
 | Section | Contents |
 | --- | --- |
 | `[site]` | Site ID, name, game, our host, original hosts, language. |
-| `[official]` | First and last date of the official site. |
+| `[official]` | First and last date of the official site. `[[official.sections]]`: other dates for a folder. |
 | `[paths]` | Paths of `versions.json`, `captures/`, `known_missing.txt` and the output. |
 | `[rights]` | Rights holder, companies, Wayback link for the banner. |
 | `[theme]` | Colours, font and width of the banner and the PAGE HISTORY bar. |
@@ -448,13 +475,14 @@ Each site has its settings in `sites/<site>/site.toml`. The template from `new_s
 | `[versions]` | Version limit, history on or off, session-code patterns, markers of captures that are not real. |
 | `[placeholders]` | On or off, and the colours of the boxes for images that were not archived. `[placeholders.menus]`: menus of links for lost Flash menus. |
 | `[flash]` | Address of the Ruffle script, and the Ruffle `autoplay` and `unmute_overlay` settings. Set `autoplay = "on"` and `unmute_overlay = "hidden"` when the menus of a site are Flash movies with sound. Without these settings, such a menu shows only a play button. |
+| `[unlink]` | `prefixes`: folders whose pages get no links to lost pages, for example `["/forums/"]`. |
 | `[localize]` | `wayback_hosts` for files on other hosts; `popups = "same-window"` to open pop-up windows in the full window. |
 | `[frames]` | `enabled` and `height` of the notice row of frame sets; `fill` and `[[frames.fixed]]` for frame sets of a fixed size. |
 | `[[compat]]` | Style sheets and scripts for pages whose old scripts (for Internet Explorer 4 or Netscape 4) do not run in modern browsers, for example to show hidden text. See `wsk/compat.py`. |
 | `[charset]` | The charset of pages that declare none: `default` (Windows-1252), and `prefixes` for folders, for example `{ "/korea/" = "cp949" }`. A page that declares a charset is read with it. |
 | `[checks]` | File limit and extra issue-name patterns. |
 | `[gaps]` | Path parts of server programs, for the `gaps` tool. |
-| `[download]` | Hosts and paths to download, and patterns to skip. |
+| `[download]` | Hosts and paths to download, and patterns to skip. `more_stores`: other raw store folders of the site. |
 | `[substitute]` | Sister hosts with the same paths, whose files can fill gaps. |
 
 ## Keep the kit copy up to date
@@ -497,4 +525,4 @@ Text that we write must obey ASD-STE100. This includes READMEs, `MISSING.md`, th
 bash tests/run_tests.sh
 ```
 
-The tests do not use the network. They test the version rule, the store paths, the site paths, the cross-links, the issue-reference check, the commit hook, the build of an empty site, the versions build from captures, the `place` and `localize` steps on a site in a folder of a shared IIS host, and the files from a sister site.
+The tests do not use the network. They test the version rule, the store paths, the site paths, the cross-links, the issue-reference check, the commit hook, the build of an empty site, the versions build from captures, the `place` and `localize` steps on a site in a folder of a shared IIS host, the files from a sister site, and the message board of a second host in a folder.

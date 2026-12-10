@@ -76,11 +76,13 @@ class SitePaths:
             self.scopes.append((norm_host(h), ("/" + p) if p else ""))
         self.exclude = [re.compile(x) for x in d["exclude"] + d.get("store_only", [])]
         self.moved = {norm_host(h) for h in s.get("moved_hosts", [])}
-        # (lowercase scope path, host) of the other hosts at the root.
+        # (lowercase scope path, host) of the other hosts at the root. The
+        # longest path wins. When two hosts have the same path, the host that
+        # is first in [download] scope wins (the same in each build).
         self.path_hosts = sorted(
-            {(sp.lower(), sh) for sh, sp in self.scopes
-             if sp and sh != main and sh in self.hosts and sh not in self.host_prefix
-             and sh not in self.moved},
+            dict.fromkeys((sp.lower(), sh) for sh, sp in self.scopes
+                          if sp and sh != main and sh in self.hosts
+                          and sh not in self.host_prefix and sh not in self.moved),
             key=lambda x: -len(x[0]))
         for _sp, sh in self.path_hosts:
             self.host_origin.setdefault(sh, "http://www." + sh)

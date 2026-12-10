@@ -13,6 +13,8 @@ hugo = true                           # false: copy static/ only, no Hugo
 case_insensitive = false              # true: the old server ignored the case of paths (IIS); use lowercase paths
 ignore_query = []                     # query parameters that do not change the page, for example ["sid"]
 origin = ""                           # for Wayback links (default: http://www.simcity.com)
+# The Maxis SimCity 3000 Bulletin Board (maxis.com/cgi-bin/sc3000bbs/) is in /forums/.
+host_prefix = { "maxis.com" = "/forums" }
 
 [official]
 # The time when the site was official. Captures outside these dates are not
@@ -21,6 +23,12 @@ start = "1998-12-01"
 # In August 2000 the home page changed to the SimCity 3000 Unlimited site
 # (index.phtml and /us/). That site is in a different folder of this repo.
 end = "2000-08-14"
+
+# The bulletin board was on maxis.com until the end of 2000. Its last real
+# captures are from October 2000.
+[[official.sections]]
+prefix = "/forums/"
+end = "2000-12-31"
 
 [paths]
 versions = "versions.json"
@@ -54,6 +62,12 @@ label = ""                            # default: UNOFFICIAL ARCHIVE — NOT AN <
 era = "1998 to 2000"
 text = ""                             # full text in HTML; empty = the kit text
 
+[[banner.sections]]
+prefix = "/forums/"
+host = "maxis.com"
+era = "1999 to 2000"
+wayback = "https://web.archive.org/web/1999*/http://www.maxis.com/cgi-bin/sc3000bbs/board.pl*"
+
 [seo]
 site_name = ""                        # default: [site] name
 title_suffix = " | SimCity 3000 Archive"
@@ -70,6 +84,10 @@ developer = "Maxis"
 publisher = "Electronic Arts"
 
 [[seo.descriptions]]                  # first match gives the description
+prefix = "forums/"
+text = "A page of the Maxis SimCity 3000 Bulletin Board (maxis.com, 1999), rebuilt from captures in the Internet Archive. Most messages of the board were not archived."
+
+[[seo.descriptions]]
 prefix = "buildingex/"
 text = "Building Exchange page from the SimCity 3000 website (1999 to 2000). Players shared the buildings that they made with the Building Architect Tool."
 
@@ -117,12 +135,16 @@ text = "Page about the game SimCity 3000 from its official website (1999 to 2000
 [versions]
 max_versions = 50
 volatile = []                         # regex of text that changes on each visit (session codes)
-not_real_titles = []                  # title text of captures that are not real pages
-not_real_text = []                    # page text of captures that are not real pages
+# The bulletin board sent "Oops! No Message!" for a deleted message, and an
+# empty message list after the old messages were deleted.
+not_real_titles = ["Oops!"]           # title text of captures that are not real pages
+not_real_text = ["No messages matched your search criteria"]   # page text of captures that are not real pages
 min_text_chars = 200
 exclude = []                          # path prefixes with no history (forums)
 redirects_are_pages = true             # false: a page that only redirects at once (refresh of 0 seconds) is not a version
 index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
+query_pages = ["read"]                # board.pl?read=N: each message of the bulletin board is a page
+query_pages_missing = "own"           # a lost message keeps its own address (the gap lists have it; [unlink] removes the link)
 
 [flash]
 ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
@@ -138,11 +160,13 @@ issue_ref_patterns = []
 dynamic = ["/cgi-bin/", "/servlet/", "/servlets/"]   # path parts of server programs (forms, chat, search)
 
 [download]
-scope = ["simcity.com", "simcity3000.com"]
+scope = ["simcity.com", "simcity3000.com", "maxis.com/cgi-bin/sc3000bbs/", "maxis.com/cgi-bin/sc3000archive/", "maxis.com/cgi-bin/sc3000bba/"]
 match_type = "domain"
 # From August 2000, simcity.com served SimCity 3000 Unlimited from /us/ and
 # index.phtml. That site is in a different folder of this repo.
-exclude = ['^https?://(www\.)?simcity\.com(:80)?/(us/|index\.phtml|japan|obe)']
+exclude = ['^https?://(www\.)?simcity\.com(:80)?/(us/|index\.phtml|japan|obe)', '[?]reconfigure']
+# The bulletin board captures are in a different folder of the raw store.
+more_stores = ["simcity3000-forums"]
 
 
 [placeholders]
@@ -152,3 +176,8 @@ enabled = true
 fill = ""                             # default: [theme] body_bg
 border = ""                           # default: [theme] accent
 text = ""                             # default: [theme] body_fg
+
+# The message lists of the bulletin board link to many messages that the
+# Internet Archive did not keep. These links are not links on our pages.
+[unlink]
+prefixes = ["/forums/"]

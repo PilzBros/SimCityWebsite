@@ -20,6 +20,11 @@ origin = ""                           # for Wayback links, for example "http://w
 # used as page versions (for example parked or spam pages after the domain lapsed).
 start = "1990-01-01"
 end = "2099-12-31"
+# A folder with its own official dates, for example the pages of a second
+# host in a [site] host_prefix folder. A missing start or end comes from above.
+# [[official.sections]]
+# prefix = "/forums/"
+# end = "2000-12-31"
 
 [paths]
 versions = "versions.json"
@@ -90,6 +95,7 @@ exclude = []                          # path prefixes with no history (forums)
 index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
 files_at_page_time = false            # true: the latest version of a page also gets the files of its own time
 query_pages = []                      # query parameters that make a page with history, for example ["languageCode"]
+query_pages_missing = "page"          # a link to a query page that we do not have: "page" = to the page without the query; "own" = to its own address (lost messages of a board)
 
 [placeholders]
 enabled = false                       # true: a box with the alt text for each image that was not archived
@@ -102,6 +108,9 @@ spacers = []                          # more file names of spacer images, for ex
 # of the .swf; the bar says "MENU (NOT ORIGINAL)". For example:
 # [placeholders.menus]
 # "nav.swf" = [["HOME", "/index.html"], ["NEWS", "/news.html"]]
+
+[unlink]
+prefixes = []                         # folders whose pages get no links to pages that we do not have, for example ["/forums/"]
 
 [flash]
 ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
@@ -139,3 +148,4 @@ scope = []                            # host or host/path, for example ["simcity
 match_type = "domain"
 exclude = []                          # regex of original URLs to skip
 store_only = []                       # regex of original URLs to download into the raw store, but not to put on the site
+more_stores = []                      # other folders of the raw store that the site also uses, for example ["game-forums"]

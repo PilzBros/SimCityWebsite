@@ -109,10 +109,10 @@ FILE_EXT = (".gif", ".jpg", ".jpeg", ".png", ".bmp", ".ico", ".swf", ".dcr", ".j
             ".zip", ".exe", ".mid", ".midi", ".wav", ".au", ".mp3", ".mov", ".avi", ".mpg")
 
 
-def is_real(site, data, ts, vol, allow_short=False):
+def is_real(site, data, ts, vol, allow_short=False, path=None):
     cfg = site["versions"]
-    off = site["official"]
-    if not (off["start"] <= ts <= off["end"]):
+    start, end = site.official_for(path)
+    if not (start <= ts <= end):
         return False, "outside official dates"
     head = data[:4000].lower()
     frame_or_redirect = bool(FRAME_RE.search(data[:20000]) or REFRESH_RE.search(head))
@@ -177,7 +177,7 @@ def main():
 
     # Every 200 HTML capture that the store has, by page path.
     caps, rejected = {}, {}
-    for rec in store.read_log(sdir):
+    for rec in store.read_logs(sdir, site):
         if rec.get("kind") != "capture" or rec.get("status") != 200 or not rec.get("stored"):
             continue
         if not str(rec.get("mimetype", "")).startswith("text/html"):
@@ -242,10 +242,10 @@ def main():
         versions, seen = [], set()
         why = {}
         for ts, path, rec in sorted(groups[key], key=lambda x: (x[0], x[1])):
-            src = os.path.join(sdir, rec["stored"])
+            src = store.src(sdir, rec)
             with open(src, "rb") as fh:
                 data = fh.read()
-            ok, text = is_real(site, data, ts, vol)
+            ok, text = is_real(site, data, ts, vol, path=path)
             if not ok:
                 why[rec["stored"]] = text      # one entry for each store record
         # A page that has only short captures (a menu in a frame, a small
@@ -256,10 +256,10 @@ def main():
         if short_ok:
             n_short += 1
         for ts, path, rec in sorted(groups[key], key=lambda x: (x[0], x[1])):
-            src = os.path.join(sdir, rec["stored"])
+            src = store.src(sdir, rec)
             with open(src, "rb") as fh:
                 data = fh.read()
-            ok, text = is_real(site, data, ts, vol, allow_short=short_ok)
+            ok, text = is_real(site, data, ts, vol, allow_short=short_ok, path=path)
             if not ok:
                 rejected[text] = rejected.get(text, 0) + 1
                 continue
