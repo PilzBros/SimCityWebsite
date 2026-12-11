@@ -101,7 +101,7 @@ DEFAULTS = {
         "autoplay": "auto",
         "unmute_overlay": "visible",
     },
-    "localize": {"wayback_hosts": [], "popups": "keep"},
+    "localize": {"wayback_hosts": [], "popups": "keep", "not_own": []},
     "unlink": {"prefixes": []},
     "frames": {"enabled": True, "height": 26, "fill": "#000000", "fixed": []},
     "charset": {"default": "cp1252", "prefixes": {}},
