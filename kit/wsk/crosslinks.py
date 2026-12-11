@@ -1,7 +1,8 @@
 """Change links to original hosts into links to our recreations.
 
 The map is linkmap.toml in the kit. This step changes only the build output;
-the archived files in the repo do not change. Only entries with live = true
+the archived files in the repo do not change. The step changes links in pages
+and in .js files (old scripts write links with document.write). Only entries with live = true
 are used, so a link never goes to a site that is not deployed. A site can name
 more target hosts in [crosslinks] live in site.toml. Then this site links to
 them before they are live (for a sister site that is on its way).
@@ -213,6 +214,15 @@ class Mapper:
         return "https://%s%s" % (e["to"], path)
 
 
+def scripts(public):
+    """Each JavaScript file in the build output. Old scripts write links with
+    document.write (for example a banner that links to a sister site)."""
+    for root, _dirs, files in os.walk(public):
+        for name in sorted(files):
+            if name.lower().endswith(".js"):
+                yield os.path.join(root, name)
+
+
 def process(mapper, path, check, stats):
     original = read(path)
 
@@ -256,11 +266,15 @@ def main():
     stats, counts = {"links": 0}, {}
     for path, _rel in pages(site.public):
         count(counts, process(mapper, path, args.check, stats))
+    js = {}
+    for path in scripts(site.public):
+        count(js, process(mapper, path, args.check, stats))
     live = ", ".join(sorted({"%s%s" % (e["from"], e["path_prefix"].rstrip("/"))
                              for e in mapper.entries})) or "none"
     rules = redirect_rules(site, mapper.entries, mapper.own_paths)
     write_redirects(site, rules, args.check)
     report("crosslinks", "checked" if args.check else "processed", counts)
+    print("  scripts: %d (changed: %d)" % (sum(js.values()), js.get("updated", 0)))
     print("  links changed: %d (live hosts: %s)" % (stats["links"], live))
     print("  _redirects rules for folders of other sites: %d" % len(rules))
 

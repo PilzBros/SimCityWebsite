@@ -493,7 +493,7 @@ Old download pages often link to files on a different host, for example `downloa
 
 ## Cross-links
 
-`linkmap.toml` maps each original host to our host. The `crosslinks` step changes only the build output. The archived files do not change.
+`linkmap.toml` maps each original host to our host. The `crosslinks` step changes only the build output. The archived files do not change. The step changes links in pages and in `.js` files, because old scripts write links with `document.write` (for example a banner that links to a sister site).
 
 - Only entries with `live = true` are used. Set `live = true` only after the site is deployed and answers correctly.
 - A site can link to one of our hosts before it is live. Put the host in `[crosslinks] live` in `site.toml`, for example `live = ["zootycoon2.pilzbros.com"]`. Use this only for a sister site that is on its way.
