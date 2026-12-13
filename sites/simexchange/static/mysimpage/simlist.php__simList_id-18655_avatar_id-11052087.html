@@ -1,0 +1,304 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">my_fav_holiday_lots' <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">These stars are RACING to the TOP !! please rate !!</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=11052087">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/superstar_header_logo.gif" border="0" alt="Superstar Star Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(22111,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/j/jadeisasim/NPC/jadeisasim_416e67656c69717565/jadeisasim_416e67656c69717565_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(22111,'NPC','http://thesims.ea.com')">Angelique</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(24501,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/j/jd1958/NPC/jd1958_526f73696520426f756e6469656c61/jd1958_526f73696520426f756e6469656c61_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(24501,'NPC','http://thesims.ea.com')">Rosie Boundiela</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(18604,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/D/Danster69/NPC/Danster69_4d61726b20536b616665/Danster69_4d61726b20536b616665_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(18604,'NPC','http://thesims.ea.com')">Mark Skafe</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(25665,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/g/gingersloppy/NPC/gingersloppy_53616e6472612042756c6c6f636b/gingersloppy_53616e6472612042756c6c6f636b_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(25665,'NPC','http://thesims.ea.com')">Sandra Bullock</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(22531,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/_/_karbear8/NPC/_karbear8_416e74686f6e79/_karbear8_416e74686f6e79_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(22531,'NPC','http://thesims.ea.com')">Anthony</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(23407,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/u/ulin88/NPC/ulin88_4b65616e7520526565766573/ulin88_4b65616e7520526565766573_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(23407,'NPC','http://thesims.ea.com')">Keanu Reeves</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(31257,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/z/zkcoleman/NPC/zkcoleman_53616e647261/zkcoleman_53616e647261_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(31257,'NPC','http://thesims.ea.com')">Sandra</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(5301,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/F/Fallgirl/NPC/Fallgirl_4b65616e7520526565766573/Fallgirl_4b65616e7520526565766573_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(5301,'NPC','http://thesims.ea.com')">Keanu Reeves</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(34687,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/T/TheRedCurtain/NPC/TheRedCurtain_5365746820477265656e/TheRedCurtain_5365746820477265656e_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(34687,'NPC','http://thesims.ea.com')">Seth Green</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(32622,'NPC','http://thesims.ea.com')"><img src="/stl_exchange/T/TheRedCurtain/NPC/TheRedCurtain_4b796c6965204d696e6f677565/TheRedCurtain_4b796c6965204d696e6f677565_head.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(32622,'NPC','http://thesims.ea.com')">Kylie Minogue</a></span><br>
+					</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

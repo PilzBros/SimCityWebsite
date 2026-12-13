@@ -1,0 +1,292 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">Vicki14's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">***KooL DoWnToWn LoT's***</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=8892272">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/hotdate_header_logo.gif" border="0" alt="Downtown Lot Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(8137,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/b/bobmway/LOT/L25_bobmway_5475646f7220546f776e/L25_bobmway_5475646f7220546f776e_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(8137,'LOT','http://thesims.ea.com')">Tudor Town</a></span><br>
+						<span class="DataLabel">Description:</span> This place is SUPER KOOL! And really cute i like how the outside is done!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(12516,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/s/slyfox107/LOT/L22_slyfox107_53494d534154494f4e204e4154494f4e/L22_slyfox107_53494d534154494f4e204e4154494f4e_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(12516,'LOT','http://thesims.ea.com')">SIMSATION NATION</a></span><br>
+						<span class="DataLabel">Description:</span> This place i really LOVE THE OUSIDE and as will as the inside!!! It really nice i love it!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(4171,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/t/tnacartman/LOT/L25_tnacartman_416c6c2041726f756e64207468652061746c617320686f74656c/L25_tnacartman_416c6c2041726f756e64207468652061746c617320686f74656c_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(4171,'LOT','http://thesims.ea.com')">All Around the atlas hotel</a></span><br>
+						<span class="DataLabel">Description:</span> Cute, this place is it's a casino and more!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(32016,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/P/PeaceLuvnGal/LOT/L23_PeaceLuvnGal_4d616d612054272773204974616c69616e2042697374726f/L23_PeaceLuvnGal_4d616d612054272773204974616c69616e2042697374726f_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(32016,'LOT','http://thesims.ea.com')">Mama T's Italian Bistro</a></span><br>
+						<span class="DataLabel">Description:</span> Kool, the ouside is to DIE for!!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(25627,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/R/RizzyRiz/LOT/L24_RizzyRiz_2a2a5468652050696e6b2050616e746865722a2a/L24_RizzyRiz_2a2a5468652050696e6b2050616e746865722a2a_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(25627,'LOT','http://thesims.ea.com')">**The Pink Panther**</a></span><br>
+						<span class="DataLabel">Description:</span> The pink panther is the bomb i love him and this place is really CUTE!! Pink is also my fav. color if u didn't know!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(31693,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/s/streeetdog_no1/LOT/L22_streeetdog_no1_50696e6b792050696e6b3a202d/L22_streeetdog_no1_50696e6b792050696e6b3a202d_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(31693,'LOT','http://thesims.ea.com')">Pinky Pink: -</a></span><br>
+						<span class="DataLabel">Description:</span> If there's one thing i love is a tile with the name PINKY PINK it's totally Cute good job on who made it!!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(34394,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/M/Mazzinger3/LOT/L26_Mazzinger3_446f776e746f776e204c6578696e67746f6e/L26_Mazzinger3_446f776e746f776e204c6578696e67746f6e_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(34394,'LOT','http://thesims.ea.com')">Downtown Lexington</a></span><br>
+						<span class="DataLabel">Description:</span> Cute outside!!!!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(24868,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/A/Alwaysasking/LOT/L30_Alwaysasking_42656e6974696f2727732042726964616c20426f757469717565/L30_Alwaysasking_42656e6974696f2727732042726964616c20426f757469717565_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(24868,'LOT','http://thesims.ea.com')">Benitio's Bridal Boutique</a></span><br>
+						<span class="DataLabel">Description:</span> Such a Cute outside!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(16674,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/t/the_sim_architect/LOT/L23_the_sim_architect_57617368696e67746f6e20506c617a61/L23_the_sim_architect_57617368696e67746f6e20506c617a61_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(16674,'LOT','http://thesims.ea.com')">Washington Plaza</a></span><br>
+						<span class="DataLabel">Description:</span> Kool and Cute, and lots of shops for that lasdt min. shopping or anytime!						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

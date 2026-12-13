@@ -1,0 +1,256 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">ShocC_StorM's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">SIMpage Update: This SIMpage is now 'locked' and will no longer be updated!</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=9645786">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/superstar_header_logo.gif" border="0" alt="Studio Town Lot Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(5425,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/F/FamousSim316/STL/L84_FamousSim316_4f6c64546f776e2053747564696f73/L84_FamousSim316_4f6c64546f776e2053747564696f73_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(5425,'LOT','http://thesims.ea.com')">OldTown Studios</a></span><br>
+						<span class="DataLabel">Description:</span> FamousSim316 has done it again with the great studio! Check out FamousSim316's SIMpage for more work!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(8020,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/S/SimNewsMan/STL/L86_SimNewsMan_4275636b696e6768616d2047616c6c6572696573/L86_SimNewsMan_4275636b696e6768616d2047616c6c6572696573_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(8020,'LOT','http://thesims.ea.com')">Buckingham Galleries</a></span><br>
+						<span class="DataLabel">Description:</span> A great addtion to any Studio Town, only from the news man himself, SimNewsMan!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(5240,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/S/SuperCookieMonster/STL/L85_SuperCookieMonster_47696c6c6967616e2727732049736c65/L85_SuperCookieMonster_47696c6c6967616e2727732049736c65_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(5240,'LOT','http://thesims.ea.com')">Gilligan's Isle</a></span><br>
+						<span class="DataLabel">Description:</span> An amazing looking lot by SuperCookieMonster, a unique and visually stunning design, its a must download!!!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(5679,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/B/Buschnut/STL/L82_Buschnut_4c414e4447524141422020414354494e47204147454e4359/L82_Buschnut_4c414e4447524141422020414354494e47204147454e4359_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(5679,'LOT','http://thesims.ea.com')">LANDGRAAB  ACTING AGENCY</a></span><br>
+						<span class="DataLabel">Description:</span> An awesome looking building by Buschnut, this place comes with impressive landscaping, and a unique design. Head on over to Buschnut's SIMpage for more awesome work!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(6929,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/i/islandsandangel/STL/L85_islandsandangel_5468652053616e6473746f6e652053747564696f272773/L85_islandsandangel_5468652053616e6473746f6e652053747564696f272773_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(6929,'LOT','http://thesims.ea.com')">The Sandstone Studio's</a></span><br>
+						<span class="DataLabel">Description:</span> Part of the 'Sandstone' designs by islandsandangel, they look soo great! Check out his/her SIMpage!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(1017,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/a/architect_dreamer/STL/L82_architect_dreamer_416e204163746f727320447265616d2121/L82_architect_dreamer_416e204163746f727320447265616d2121_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(1017,'LOT','http://thesims.ea.com')">An Actors Dream!!</a></span><br>
+						<span class="DataLabel">Description:</span> The name says it all! Yet another talented builder on the market these days! this place has all you'll ever need while in Studio Town!						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

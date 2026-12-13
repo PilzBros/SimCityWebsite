@@ -1,0 +1,304 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">Mazzinger3's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">featured here and in my other pages.</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=9516960">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/unleashed_header_logo.gif" border="0" alt="Unleashed Lot Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(28401,'RDT','http://thesims.ea.com')"><img src="/unl_exchange/K/Kimber31/RDT/L51_Kimber31_546865204e657720526f6d616e/L51_Kimber31_546865204e657720526f6d616e_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(28401,'RDT','http://thesims.ea.com')">The New Roman</a></span><br>
+						<span class="DataLabel">Description:</span> A beautiful house by Kimber31. I like the color combinations and the yard in the middle. So pretty!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(12051,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/o/omie1/CMT/L74_omie1_5069657220312053696d706f727473/L74_omie1_5069657220312053696d706f727473_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(12051,'CMT','http://thesims.ea.com')">Pier 1 Simports</a></span><br>
+						<span class="DataLabel">Description:</span> I like this lot by omie1 because it looks so different from what is usually found in community lots. It's also such a nicely built building.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(11214,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/e/escape123/CMT/L58_escape123_506561636820486176656e204c6962726172793a/L58_escape123_506561636820486176656e204c6962726172793a_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(11214,'CMT','http://thesims.ea.com')">Peach Haven Library:</a></span><br>
+						<span class="DataLabel">Description:</span> By escape123. Nice building, beautiful landscaping, just an excellent lot in general.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(26941,'RDT','http://thesims.ea.com')"><img src="/unl_exchange/o/oORizzyOo/RDT/L02_oORizzyOo_7e2a486572632727732048616d7374657220486f7573652a7e/L02_oORizzyOo_7e2a486572632727732048616d7374657220486f7573652a7e_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(26941,'RDT','http://thesims.ea.com')">~*Herc's Hamster House*~</a></span><br>
+						<span class="DataLabel">Description:</span> This extremely cute lot was made by the very talented RizzyRiz in honor of my late Herc. Thanks Rizzy. He was a wonderful pet hamster.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(24169,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/a/architect_dreamer/CMT/L73_architect_dreamer_4f6c6420546f776e20436f6d6d756e69747920466f756e7461696e204f6620596f757468/L73_architect_dreamer_4f6c6420546f776e20436f6d6d756e69747920466f756e7461696e204f6620596f757468_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(24169,'CMT','http://thesims.ea.com')">Old Town Community Fountain Of Youth</a></span><br>
+						<span class="DataLabel">Description:</span> This is just a neat lot by architect_dreamer. I actually don't get tired of looking at it. For some reason it reminds me of the Ceasar's Palace in Las Vegas and all those fancy pools they have.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(22812,'RDT','http://thesims.ea.com')"><img src="/unl_exchange/a/architect_dreamer/RDT/L02_architect_dreamer_4861746669656c6420486f757365/L02_architect_dreamer_4861746669656c6420486f757365_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(22812,'RDT','http://thesims.ea.com')">Hatfield House</a></span><br>
+						<span class="DataLabel">Description:</span> I really, really like this one by architect dreamer. I'm surprised it hasn't been rated.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(23266,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/S/Splicebaby/CMT/L73_Splicebaby_53706c696365204c6f7420233733207e4361702727742053717569642727732046697368696e672056696c6c696167657e/L73_Splicebaby_53706c696365204c6f7420233733207e4361702727742053717569642727732046697368696e672056696c6c696167657e_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(23266,'CMT','http://thesims.ea.com')">Splice Lot #73 ~Cap't Squid's Fishing Villiage~</a></span><br>
+						<span class="DataLabel">Description:</span> This is one of my favorite lots (if not my favorite) by Splicebaby.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(29128,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/P/PunkBoii23/CMT/L52_PunkBoii23_436f6c6c61742053686f7070696e672043656e746572/L52_PunkBoii23_436f6c6c61742053686f7070696e672043656e746572_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(29128,'CMT','http://thesims.ea.com')">Collat Shopping Center</a></span><br>
+					</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(26632,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/a/andrewlac/CMT/L58_andrewlac_5061756c2057616d736c6579204d656d6f7269616c/L58_andrewlac_5061756c2057616d736c6579204d656d6f7269616c_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(26632,'CMT','http://thesims.ea.com')">Paul Wamsley Memorial</a></span><br>
+						<span class="DataLabel">Description:</span> By andrewlac. A simple lot but so, so pretty and well done. Check out andrewlac's other lots. There are so many that are nice. It's hard to choose a favorite.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(27447,'RDT','http://thesims.ea.com')"><img src="/unl_exchange/l/lynchboys/RDT/L02_lynchboys_53756d6d6974206f66207468652053696d616c617961732d20436162696e2031/L02_lynchboys_53756d6d6974206f66207468652053696d616c617961732d20436162696e2031_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(27447,'RDT','http://thesims.ea.com')">Summit of the Simalayas- Cabin 1</a></span><br>
+						<span class="DataLabel">Description:</span> This is not the best example of Lynchboys work. His (assuming it's a he) specialty it's really beautiful, exquisitely landscaped mansions (check out his page), I decided to feature this one because I liked it so much. It looks great. I love the hills.						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

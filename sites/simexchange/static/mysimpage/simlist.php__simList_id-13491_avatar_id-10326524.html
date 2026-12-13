@@ -1,0 +1,304 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">The_Simmissionary's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">Here are a few of the dozens of churches found in the exchange.  Why not download one?</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=10326524">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/unleashed_header_logo.gif" border="0" alt="Unleashed Lot Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(29840,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/S/ShocC_StorM/CMT/L75_ShocC_StorM_42616c6d6f72616c204d656d6f7269616c2043686170656c/L75_ShocC_StorM_42616c6d6f72616c204d656d6f7269616c2043686170656c_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(29840,'CMT','http://thesims.ea.com')">Balmoral Memorial Chapel</a></span><br>
+						<span class="DataLabel">Description:</span> Built in the mid 1800's this elegant church is extradinary outside with the beatiful landscaping, but even better inside. From the marble walls, to the magnificent statues this is sure to be one of the nicest chapels north of the USA.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(3540,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/V/VictoriaDav/CMT/L67_VictoriaDav_54686520436875726368206f66207468652042726574686572656e/L67_VictoriaDav_54686520436875726368206f66207468652042726574686572656e_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(3540,'CMT','http://thesims.ea.com')">The Church of the Bretheren</a></span><br>
+						<span class="DataLabel">Description:</span> The Church of the Brethern. where you can come and listen to the prest talk about Jesus.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(11090,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/f/filippinokidd/CMT/L06_filippinokidd_53616e204c6f72656e7a6f20436174686f6c696320436875726368/L06_filippinokidd_53616e204c6f72656e7a6f20436174686f6c696320436875726368_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(11090,'CMT','http://thesims.ea.com')">San Lorenzo Catholic Church</a></span><br>
+						<span class="DataLabel">Description:</span> This is a Catholic themed church.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(29238,'RDT','http://thesims.ea.com')"><img src="/unl_exchange/s/sherbearc67/RDT/L03_sherbearc67_4c696c20436875726368206f6e207468652068696c6c/L03_sherbearc67_4c696c20436875726368206f6e207468652068696c6c_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(29238,'RDT','http://thesims.ea.com')">Lil Church on the hill</a></span><br>
+						<span class="DataLabel">Description:</span> A small but faithful congregation attend Pastor Joe and Sister Sam's country church.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(3398,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/b/bc103/CMT/L73_bc103_53742e205061747269636b7327272043617468656472616c/L73_bc103_53742e205061747269636b7327272043617468656472616c_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(3398,'CMT','http://thesims.ea.com')">St. Patricks' Cathedral</a></span><br>
+						<span class="DataLabel">Description:</span> A take off of one of the most beautiful churchs ever constructed! upstairs you can listen to todays sermon and downstairs you will find entertainment,food and shopping! :-) Jesus=Love, have You Found Love?						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(11773,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/e/emmyflower/CMT/L52_emmyflower_53742e204672616e636973204f662041737369736920436174686f6c696320436875726368/L52_emmyflower_53742e204672616e636973204f662041737369736920436174686f6c696320436875726368_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(11773,'CMT','http://thesims.ea.com')">St. Francis Of Assisi Catholic Church</a></span><br>
+						<span class="DataLabel">Description:</span> Late 17 hundreds Roman Catholic church. Complpete with a new addition, a sunday school and women, men and youth clubs						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(33087,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/S/Shakeragger/CMT/L50_Shakeragger_5468652053696d43697479204d61696e6c696e6520436875726368/L50_Shakeragger_5468652053696d43697479204d61696e6c696e6520436875726368_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(33087,'CMT','http://thesims.ea.com')">The SimCity Mainline Church</a></span><br>
+						<span class="DataLabel">Description:</span> The ubiquitious church of SimCity 2000 is now in your neighborhood, offering believing sims a time to reflect and pray. (Sims use the bubble blower as a prayer altar)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(33178,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/S/Shakeragger/CMT/L79_Shakeragger_5361696e7420466c6f72656e63652043617468656472616c/L79_Shakeragger_5361696e7420466c6f72656e63652043617468656472616c_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(33178,'CMT','http://thesims.ea.com')">Saint Florence Cathedral</a></span><br>
+						<span class="DataLabel">Description:</span> A small and crude replica of the Santa Maria del Fiore Cathedral in Florence, Italy, this is one of Sim city's most noteworthy religious buildings.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(31940,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/s/spidervampyre81/CMT/L72_spidervampyre81_54686520436875726368/L72_spidervampyre81_54686520436875726368_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(31940,'CMT','http://thesims.ea.com')">The Church</a></span><br>
+						<span class="DataLabel">Description:</span> Come and repent your sims sins in the first ever Sims church.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(28514,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/g/gotenks6/CMT/L52_gotenks6_466972737420436f6e677265676174696f6e616c20436875726368206f66204f6c6420546f776e2e/L52_gotenks6_466972737420436f6e677265676174696f6e616c20436875726368206f66204f6c6420546f776e2e_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(28514,'CMT','http://thesims.ea.com')">First Congregational Church of Old Town.</a></span><br>
+						<span class="DataLabel">Description:</span> We do Second Sundays, weddings, funerals, and humerous sermons.						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

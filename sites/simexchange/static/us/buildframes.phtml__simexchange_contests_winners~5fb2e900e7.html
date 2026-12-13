@@ -1,0 +1,43 @@
+<html>
+
+	<head>
+		<title>SimCity</title>
+	<script language='JavaScript'>
+	
+// User is sent here from clicks on the chooser page or sitemap that go directly to subsections
+function writeHTML() {
+	vsParam = getParamFromURL();
+	vsArea    = getAreaFromParam(vsParam);
+	
+	// write the frameset
+	document.write("<frameset cols='145,*' border='0' framespacing='0' frameborder='0'>");
+	document.write("		<frame src='navbars/" + vsArea + "navbar.phtml' name='navbar' noresize scrolling='NO'>");
+	document.write("		<frameset rows='53,*' border='0' framespacing='0' frameborder='0'>");
+	document.write("			<frame src='navbars/eabar.phtml' name='eabar' noresize scrolling='NO' frameborder='0'>");
+	document.write("			<frame src='" + vsParam + "/index.phtml' name='content' noresize frameborder='0' scrolling='auto'>");
+	document.write("			</frameset>");
+	document.write("	</frameset>");
+	document.write("	</html>");
+}	
+
+// return the param passed in from the URL (the subsection)
+function getParamFromURL() {
+	vsURL = new String(document.location);
+	vsParam = vsURL.substring(vsURL.indexOf("?") + 1, vsURL.length);
+	
+	return vsParam;
+}
+
+// which area (param is like "guide/about" or "guide/about/whatis"
+function getAreaFromParam(xsParam) {
+	vsArea = xsParam.substring(0, xsParam.indexOf("/"));
+		
+	return vsArea;
+}
+
+	</script>
+	</head>
+	
+	<script language="Javascript">writeHTML();</script>
+
+

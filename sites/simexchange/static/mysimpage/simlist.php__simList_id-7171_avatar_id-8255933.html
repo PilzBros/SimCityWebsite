@@ -1,0 +1,304 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">LiloStitch9's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">So, are you the SuperStar? Big Dreams, Big Pockets and Big Egos! Isn't that what everyone wants?</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=8255933">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/superstar_header_logo.gif" border="0" alt="Studio Town Lot Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(507,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/T/Thrill_KILL17/STL/L85_Thrill_KILL17_53696d6d79776f6f642053686f7070696e672043656e746572/L85_Thrill_KILL17_53696d6d79776f6f642053686f7070696e672043656e746572_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(507,'LOT','http://thesims.ea.com')">Simmywood Shopping Center</a></span><br>
+						<span class="DataLabel">Description:</span> It's strange...but this lot has nothing to do with the lot below! They both have the name Simmywood..but both are different! Strange...anyways this lot is really wicked and I enjoyed going here to shop and get stars!***** (Five Stars!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(1249,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/S/SimNewsMan/STL/L87_SimNewsMan_5061737420262050726573656e74/L87_SimNewsMan_5061737420262050726573656e74_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(1249,'LOT','http://thesims.ea.com')">Past & Present</a></span><br>
+						<span class="DataLabel">Description:</span> Another SimNewsMan's Greats! I love the colors in the spas and its a good place if you want everything FAST!! I think you'll enjoy the Past & Present!:)***** (Five Stars!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(1807,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/u/ubi_me/STL/L87_ubi_me_572d474554/L87_ubi_me_572d474554_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(1807,'LOT','http://thesims.ea.com')">W-GET</a></span><br>
+						<span class="DataLabel">Description:</span> A VERY nice place with a wicked party area! It's orginial and has a certain touch of teak that I enjoy! Its funky and fancy!***** (Five Stars!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(64,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/S/SimNewsMan/STL/L83_SimNewsMan_456e7465727461696e6d656e742043656e746572/L83_SimNewsMan_456e7465727461696e6d656e742043656e746572_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(64,'LOT','http://thesims.ea.com')">Entertainment Center</a></span><br>
+						<span class="DataLabel">Description:</span> This is a small colorful lot, that I enjoy deeply, its cozy rooms will leave your SuperStar in contentment!***** (Five Stars!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(65,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/s/scottly_2001/STL/L83_scottly_2001_53696d6d79776f6f642053747564696f73/L83_scottly_2001_53696d6d79776f6f642053747564696f73_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(65,'LOT','http://thesims.ea.com')">Simmywood Studios</a></span><br>
+						<span class="DataLabel">Description:</span> This is a really wicked lot that I enjoyed viewing! It's also one of the most Downloaded on the Exchange! So, make this one a sucess!***** (Five Stars!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(384,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/S/SimNewsMan/STL/L83_SimNewsMan_4361636f70686f6e61746f7220536f756e6420456e68616e63656d656e74/L83_SimNewsMan_4361636f70686f6e61746f7220536f756e6420456e68616e63656d656e74_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(384,'LOT','http://thesims.ea.com')">Cacophonator Sound Enhancement</a></span><br>
+						<span class="DataLabel">Description:</span> A really nice and wonderful lot that should be getting more Downloads!!:-)***** (Five Stars!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(103,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/d/delta1108/STL/L85_delta1108_4541204d617869732053747564696f73/L85_delta1108_4541204d617869732053747564696f73_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(103,'LOT','http://thesims.ea.com')">EA Maxis Studios</a></span><br>
+						<span class="DataLabel">Description:</span> This really rockin good lot is another one of my favorites, its highly decorated and boosts a excellent floorplan! Good palce to go to!***** (Five Stars!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(75,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/Z/Zippy_WaffleSniffer/STL/L87_Zippy_WaffleSniffer_52697a7a7927277320526f636b696e2727205265636f7264696e672053747564696f/L87_Zippy_WaffleSniffer_52697a7a7927277320526f636b696e2727205265636f7264696e672053747564696f_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(75,'LOT','http://thesims.ea.com')">Rizzy's Rockin' Recording Studio</a></span><br>
+						<span class="DataLabel">Description:</span> What a nice little recording studio for your Sims, it has little gardens and is the perfect place for your Sims to sing or just do some hooking!**** (Four Stars!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(61,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/L/Lazer77/STL/L81_Lazer77_456c2727205374617220436173696e6f/L81_Lazer77_456c2727205374617220436173696e6f_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(61,'LOT','http://thesims.ea.com')">El' Star Casino</a></span><br>
+						<span class="DataLabel">Description:</span> The gold roofs are my favorite! This casino is very neat and 'im lovin the red carpet in front! Well done and a very nice place to groove!**** (Four Stars!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(41,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/z/z11z/STL/L85_z11z_436f6c6c6170736564204c756e672050726f64756374696f6e73/L85_z11z_436f6c6c6170736564204c756e672050726f64756374696f6e73_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSSAsset(41,'LOT','http://thesims.ea.com')">Collapsed Lung Productions</a></span><br>
+						<span class="DataLabel">Description:</span> This was the first lot on the SuperStar exchange........yep, that's all!* (One Star!)						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

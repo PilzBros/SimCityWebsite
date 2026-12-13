@@ -1,0 +1,305 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">CampfireKid's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">More Stories From AuntLynelle</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=2152135">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/sims_exchange_header.gif" border="0" alt="The Sims Family Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(220999,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./The Red Banana of Doom_7/The_Red_Banana_of_Doom_92_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(220999,'HOME','http://thesims.ea.com')">The Red Banana of Doom</a></span><br>
+						<span class="DataLabel">Description:</span> Ever wonder about that red banana? A family discovers a Super Secret Spell, but it puts the family in grave danger...
+Note: CampfireKid is another screen name for AuntLynelle.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(216512,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./Gypsy Caravan_2/Gypsy_Caravan_50_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(216512,'HOME','http://thesims.ea.com')">Gypsy Caravan</a></span><br>
+						<span class="DataLabel">Description:</span> A toad becomes a Prince when kissed by the lovely Rosa, a gypsy from Magic Land.  This story contains a Prince and a climbable beanstalk on a regular lot (Lot 50).						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(215016,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./Beanstalk Challenge Game_4/Beanstalk_Challenge_Game_92_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(215016,'HOME','http://thesims.ea.com')">Beanstalk Challenge Game</a></span><br>
+						<span class="DataLabel">Description:</span> Violet enters a beanstalk growing contest on a television reality show.  Will she win?						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(201061,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./Gypsy_Girl_1/Gypsy_Girl_91_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(201061,'HOME','http://thesims.ea.com')">Gypsy Girl</a></span><br>
+						<span class="DataLabel">Description:</span> A beanstalk magically appears in a gypsy family's yard. What effect will it have?  Climb this beanstalk with the gypsies!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(198488,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./Bohn_12/Bohn_76_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(198488,'HOME','http://thesims.ea.com')">Bohn</a></span><br>
+						<span class="DataLabel">Description:</span> A young magician named Haboob has plans to make some BIG MAGIC.  Will anyone pay him any attention?						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(196967,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./Writers_Retreat_9/Writers_Retreat_90_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(196967,'HOME','http://thesims.ea.com')">Writers Retreat</a></span><br>
+						<span class="DataLabel">Description:</span> Actor Hugh Hollingsworth's TV show is cancelled.  Will Supermodel Nita Norwood still marry him?						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(137174,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./Morris_1/Morris_64_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(137174,'HOME','http://thesims.ea.com')">Morris</a></span><br>
+						<span class="DataLabel">Description:</span> A young woman seeks fame in Studio Town. Family contains three 5-star members and one 4-star member.  Hooray for Hollywood!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(112644,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./Celebrity_Cat_Tales_2/Celebrity_Cat_Tales_7_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(112644,'HOME','http://thesims.ea.com')">Celebrity Cat Tales</a></span><br>
+						<span class="DataLabel">Description:</span> A lighthearted look into the life of a Celebrity Cat ... told by the CAT herself.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(92540,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./Twas_the_Night_Before_8/Twas_the_Night_Before_6_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(92540,'HOME','http://thesims.ea.com')">Twas the Night Before</a></span><br>
+						<span class="DataLabel">Description:</span> The Winters family grows and sells Christmas trees on a tree lot next to their home in this seasonal story. The non-Maxis OBJECTS were removed before teleporting. I removed the animated snow and snow stuff. See the Ending Credits for them.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(64789,'HOME','http://thesims.ea.com')"><img src="/family_exchange/A/AuntLynelleFlorida3/./Banana_Bay_Plantation_2/Banana_Bay_Plantation_10_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(64789,'HOME','http://thesims.ea.com')">Banana Bay Plantation</a></span><br>
+						<span class="DataLabel">Description:</span> Two sisters embark on a tropical island adventure when they inherit the Banana Bay Plantation.  To connect to the rest of my 40 stories on the Family Exchange, click on each of the top 4 lists above, under the "Favorite Sim Pages" title.						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

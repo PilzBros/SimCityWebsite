@@ -1,0 +1,290 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*	Sim City	*/
+		// Pops a window
+		function SCPopWin(url, name, props) {
+			open(url, name, props);
+		}
+		// Opens asset details
+		function DetailSCAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "SC3":
+				case "BLD":
+				case "SNR":
+					PopWin(destURL + "/us/simexchange/results/detail/detail.php?assetType=" + assetType + "&assetID=" + assetID, "Details" + assetID + assetType, "width=663,height=495,resizable=1,scrollbars=1,status=0,toolbar=0");
+					break;
+			}
+		}
+</script><script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">Blt89's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">B's SIZZLIN' -HOT- Date Picks!</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=5201628">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/hotdate_header_logo.gif" border="0" alt="Date Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(179,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/p/punky86/NPC/punky86_5061756c/punky86_5061756c_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(179,'NPC','http://thesims.ea.com')">Paul</a></span><br>
+						<span class="DataLabel">Description:</span> What Lady doesn't like a Well Dressed Man? Ooh La La!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(2569,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/G/GWBlvr/NPC/GWBlvr_4368617365/GWBlvr_4368617365_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(2569,'NPC','http://thesims.ea.com')">Chase</a></span><br>
+						<span class="DataLabel">Description:</span> Hey Sim Ladies! This is one Hot Date you'll wanna get comfy with!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(2281,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/G/Goofymat/NPC/Goofymat_4a61736d696e65/Goofymat_4a61736d696e65_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(2281,'NPC','http://thesims.ea.com')">Jasmine</a></span><br>
+						<span class="DataLabel">Description:</span> Any Sim Men looking for that Girl next door? The one you want to take home to Mom!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(21480,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/P/PaperMoon100900/NPC/PaperMoon100900_546f7269/PaperMoon100900_546f7269_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(21480,'NPC','http://thesims.ea.com')">Tori</a></span><br>
+						<span class="DataLabel">Description:</span> Here's a sweet and sexy blonde who'll make your sim Men definitely call for a second date!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(56346,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/N/Nikki_411/NPC/Nikki_411_4a6f686e204361726e656c/Nikki_411_4a6f686e204361726e656c_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(56346,'NPC','http://thesims.ea.com')">John Carnel</a></span><br>
+						<span class="DataLabel">Description:</span> Looking for a Serious, Romantic, Partier! Then John's your Man!
+He's a lil lazy and sloppy, but when do us Women not have to clean up after our Men! :P						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(56343,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/L/Livelife89/NPC/Livelife89_546f6d/Livelife89_546f6d_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(56343,'NPC','http://thesims.ea.com')">Tom</a></span><br>
+						<span class="DataLabel">Description:</span> Tom is a Shy but active cutie!
+He's into Parties, Hollywood, music and is a Romantic.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(56341,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/c/candy7884/NPC/candy7884_536b6174657220426f79/candy7884_536b6174657220426f79_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(56341,'NPC','http://thesims.ea.com')">Skater Boy</a></span><br>
+						<span class="DataLabel">Description:</span> You may not be able to take him home to meet the folks, but he sure is a looker!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(56332,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/m/mattykids/NPC/mattykids_5068696c6970/mattykids_5068696c6970_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(56332,'NPC','http://thesims.ea.com')">Philip</a></span><br>
+						<span class="DataLabel">Description:</span> Hunk a Hunk of burning love!
+He' so hot he's sizzlin'!
+Philip is his name & sports is his game!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(56310,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/d/dbest181/NPC/dbest181_4465727269636b/dbest181_4465727269636b_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(56310,'NPC','http://thesims.ea.com')">Derrick</a></span><br>
+						<span class="DataLabel">Description:</span> Looking for the book smart Man? Derrick is a lil shy but I'm sure once you get to know him, your sure to have some fun!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(56325,'NPC','http://thesims.ea.com')"><img src="/hd_exchange/f/floweract/NPC/floweract_46726564646965/floweract_46726564646965_head.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(56325,'NPC','http://thesims.ea.com')">Freddie</a></span><br>
+						<span class="DataLabel">Description:</span> What lady doesn't like the sporty looking Man, whom's also a Romantic!
+YUMMY! :)						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

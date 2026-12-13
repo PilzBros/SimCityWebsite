@@ -1,0 +1,876 @@
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>Gracejar's SimPage</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">Gracejar's <img src="/mysimpage/images/mysims_header_logo.gif" width="124" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+													<tr>
+						<td colspan="3" align="center"><script language="JavaScript">
+	self.name = 'simpage';
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+	<a href="javascript:PopRateSimPage(18061)">Rate This SimPage</a> |
+	<a href="javascript:PopMailSimPage(18061)">E-mail this SimPage</a> |
+	<a href="javascript:PopLinkedSimPages(18061, 'simpage', '')">View SimPages On</a>
+	 | <a href="http://thesims.ea.com/us/index.html?frame_src_content=support/question84.html" target="_new">Help</a>
+
+<br>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+					<table border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#ffffff">
+		<tr>
+			<td valign="middle">
+				<span class="Title">SimPage Rating:</span> Not yet rated			</td>
+			<td width="15"></td>
+			<td><span class="Title">SimPage Views:</span> 642</td>
+		</tr>
+	</table>
+	
+	<p>
+	
+<table width="580" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center">
+	<tr>
+		<td colspan="3">&nbsp;</td>
+	</tr>
+	<tr>
+		<td width="280" valign="top">
+			<span class="Title">Gracejar's Exchange Uploads</span>
+			
+			<p>
+			<table width="280" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td colspan="3" align="center"><img src="images/sims_exchange_header.gif" border="0" alt="The Sims Family Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+						<tr valign="top">
+								<td rowspan="20" align="center" valign="top">
+						<table border="0" cellspacing="0" cellpadding="3" >
+							<tr>
+								<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(246173,'HOME','http://thesims.ea.com')"><img src="/family_exchange/G/Gracejar/./Charming_13/Charming_69_Sim_Lane/FamilyGFX/family1_face.jpg" width=45 height=45 border="0" alt=""></a></td>
+							</tr>
+						</table>
+					</td>
+									<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(246173,'HOME','http://thesims.ea.com')">Charming</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+						<span class="DataLabel">Downloads:</span> 10									&nbsp; <span class="DataLabel">Views:</span> 96										<br>
+						<a href="javascript:PopLinkedSimPages(246173, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr valign="top">
+								<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(246082,'HOME','http://thesims.ea.com')">Hatfield</a></span><br>
+						<span class="DataLabel">Rating:</span> Not yet rated<br>
+						<span class="DataLabel">Downloads:</span> 4									&nbsp; <span class="DataLabel">Views:</span> 52										<br>
+						<a href="javascript:PopLinkedSimPages(246082, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr valign="top">
+								<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(245895,'HOME','http://thesims.ea.com')">Kat</a></span><br>
+						<span class="DataLabel">Rating:</span> Not yet rated<br>
+						<span class="DataLabel">Downloads:</span> 5									&nbsp; <span class="DataLabel">Views:</span> 34										<br>
+						<a href="javascript:PopLinkedSimPages(245895, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr valign="top">
+								<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(245751,'HOME','http://thesims.ea.com')">Hick</a></span><br>
+						<span class="DataLabel">Rating:</span> Not yet rated<br>
+						<span class="DataLabel">Downloads:</span> 6									&nbsp; <span class="DataLabel">Views:</span> 44										<br>
+						<a href="javascript:PopLinkedSimPages(245751, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr valign="top">
+								<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(245575,'HOME','http://thesims.ea.com')">Burb</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+						<span class="DataLabel">Downloads:</span> 9									&nbsp; <span class="DataLabel">Views:</span> 90										<br>
+						<a href="javascript:PopLinkedSimPages(245575, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr valign="top">
+								<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(245346,'HOME','http://thesims.ea.com')">Morris</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+						<span class="DataLabel">Downloads:</span> 8									&nbsp; <span class="DataLabel">Views:</span> 64										<br>
+						<a href="javascript:PopLinkedSimPages(245346, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr valign="top">
+								<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(244564,'HOME','http://thesims.ea.com')">Maximus</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+						<span class="DataLabel">Downloads:</span> 11									&nbsp; <span class="DataLabel">Views:</span> 71										<br>
+						<a href="javascript:PopLinkedSimPages(244564, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr valign="top">
+								<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(218900,'HOME','http://thesims.ea.com')">Newbie</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><img src="images/rating_asset_empty.gif" border="0" align="top" alt=""><br>
+						<span class="DataLabel">Downloads:</span> 30									&nbsp; <span class="DataLabel">Views:</span> 190										<br>
+						<a href="javascript:PopLinkedSimPages(218900, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr valign="top">
+								<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(218850,'HOME','http://thesims.ea.com')">Morgan</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+						<span class="DataLabel">Downloads:</span> 11									&nbsp; <span class="DataLabel">Views:</span> 110										<br>
+						<a href="javascript:PopLinkedSimPages(218850, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr valign="top">
+								<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(218645,'HOME','http://thesims.ea.com')">Valentino</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+						<span class="DataLabel">Downloads:</span> 25									&nbsp; <span class="DataLabel">Views:</span> 147										<br>
+						<a href="javascript:PopLinkedSimPages(218645, 'asset', 'FAM')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr>
+					<td colspan="3" height="25"></td>
+				</tr>
+						<tr>
+					<td colspan="3" align="center"><img src="images/hotdate_header_logo.gif" border="0" alt="Downtown Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+						<tr valign="top">
+								<td rowspan="2" align="center" valign="top">
+						<table border="0" cellspacing="0" cellpadding="3" >
+							<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(48386,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/G/Gracejar/LOT/L29_Gracejar_5468652053686f726520402032397468204d61696e20537472656574/L29_Gracejar_5468652053686f726520402032397468204d61696e20537472656574_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+							</tr>
+						</table>
+					</td>
+									<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:DetailHDAsset(48386,'LOT','http://thesims.ea.com')">The Shore @ 29th Main Street</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+						<span class="DataLabel">Downloads:</span> 237									<br>
+						<a href="javascript:PopLinkedSimPages(48386, 'asset', 'DTL')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr>
+					<td colspan="3" height="25"></td>
+				</tr>
+						<tr>
+					<td colspan="3" align="center"><img src="images/vacation_header_logo.gif" border="0" alt="Vacation Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+						<tr valign="top">
+								<td rowspan="2" align="center" valign="top">
+						<table border="0" cellspacing="0" cellpadding="3" >
+							<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(34736,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/G/Gracejar/LOT/L43_Gracejar_4d6572727977656174686572205061726b/L43_Gracejar_4d6572727977656174686572205061726b_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+							</tr>
+						</table>
+					</td>
+									<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:DetailVACAsset(34736,'LOT','http://thesims.ea.com')">Merryweather Park</a></span><br>
+						<span class="DataLabel">Rating:</span> Not yet rated<br>
+						<span class="DataLabel">Downloads:</span> 2									<br>
+						<a href="javascript:PopLinkedSimPages(34736, 'asset', 'VCL')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr>
+					<td colspan="3" height="25"></td>
+				</tr>
+						<tr>
+					<td colspan="3" align="center"><img src="images/unleashed_header_logo.gif" border="0" alt="Unleashed Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+						<tr valign="top">
+								<td rowspan="2" align="center" valign="top">
+						<table border="0" cellspacing="0" cellpadding="3" >
+							<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(50035,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/G/Gracejar/CMT/L70_Gracejar_47696e6961277320416e696d616c20436172652043656e746572/L70_Gracejar_47696e6961277320416e696d616c20436172652043656e746572_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+							</tr>
+						</table>
+					</td>
+									<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:DetailULAsset(50035,'CMT','http://thesims.ea.com')">Ginia's Animal Care Center</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+						<span class="DataLabel">Downloads:</span> 581									<br>
+						<a href="javascript:PopLinkedSimPages(50035, 'asset', 'UNL')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr>
+					<td colspan="3" height="25"></td>
+				</tr>
+						<tr>
+					<td colspan="3" align="center"><img src="images/superstar_header_logo.gif" border="0" alt="Studio Town Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+						<tr valign="top">
+								<td rowspan="2" align="center" valign="top">
+						<table border="0" cellspacing="0" cellpadding="3" >
+							<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSSAsset(15768,'LOT','http://thesims.ea.com')"><img src="/stl_exchange/G/Gracejar/STL/L84_Gracejar_536f6e696320536f756e642053797374656d2053747564696f732028532058203429/L84_Gracejar_536f6e696320536f756e642053797374656d2053747564696f732028532058203429_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+							</tr>
+						</table>
+					</td>
+									<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:DetailSSAsset(15768,'LOT','http://thesims.ea.com')">Sonic Sound System Studios (S X 4)</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+						<span class="DataLabel">Downloads:</span> 251									<br>
+						<a href="javascript:PopLinkedSimPages(15768, 'asset', 'STL')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr>
+					<td colspan="3" height="25"></td>
+				</tr>
+						<tr>
+					<td colspan="3" align="center"><img src="images/makinmagic_header_logo.gif" border="0" alt="Magic Town Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+						<tr valign="top">
+								<td rowspan="2" align="center" valign="top">
+						<table border="0" cellspacing="0" cellpadding="3" >
+							<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailMMAsset(6833,'LOT','http://thesims.ea.com')"><img src="/mm_exchange/G/Gracejar/MTL/L98_Gracejar_4d6f727269732773204f6e652053746f70204d616769632053686f70/L98_Gracejar_4d6f727269732773204f6e652053746f70204d616769632053686f70_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+							</tr>
+						</table>
+					</td>
+									<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+					<td width="275" class="Data">
+						<span class="DataLabel"><a href="javascript:DetailMMAsset(6833,'LOT','http://thesims.ea.com')">Morris's One Stop Magic Shop</a></span><br>
+						<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_empty.gif" border="0" align="top" alt=""><br>
+						<span class="DataLabel">Downloads:</span> 24									<br>
+						<a href="javascript:PopLinkedSimPages(6833, 'asset', 'MTL')">View SimPages On</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3" height="5"></td>
+				</tr>
+							<tr>
+					<td colspan="3" height="25"></td>
+				</tr>
+					</table>
+		</td>
+		<td width="20"></td>
+		<td width="280" valign="top">
+			<table width="250" border="0" cellspacing="1" cellpadding="3" bgcolor="#000099" align="center">
+				<tr>
+					<td align="center" bgcolor="#99CCFF">
+						<span class="Title">Most Viewed SimPages</span>
+					</td>
+				</tr>
+				<tr>
+					<td bgcolor="#FFFFFF" align="center">
+						<table border="0" cellspacing="0" cellpadding="0">
+								<tr>
+								<td align="right" width="25"><span class="DataLabel">1)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=2487027">CRunner105's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">2)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=7114046">the_sim_architect's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">3)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=6213134">AuntLynelleFlorida3's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">4)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=479067">Cinderly's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">5)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=6218182">nsknight's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">6)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=6391084">Vivlet's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">7)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=6825094">DiddilySkwat's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">8)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=121555">Tolli's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">9)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=449151">Tysonya's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">10)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=7667208">johnnyburb's SimPage</a></td>
+							</tr>
+									</table>
+					</td>
+				</tr>
+			</table>
+			
+			<p>
+			<table width="250" border="0" cellspacing="1" cellpadding="3" bgcolor="#000099" align="center">
+				<tr>
+					<td align="center" bgcolor="#99CCFF">
+						<span class="Title">Gracejar's Favorite SimPages</span>
+					</td>
+				</tr>
+				<tr>
+					<td bgcolor="#FFFFFF" align="center">
+						<table border="0" cellspacing="0" cellpadding="0">
+								<tr>
+								<td align="right" width="25"><span class="DataLabel">1)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=12232836">Gracejar2's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">2)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=9643151">VioletKitty's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">3)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=8575373">Tazzyluck's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">4)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=10137237">Tazzylucks_Safe_for_Download's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">5)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=7143246">Kaysurf's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">6)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=10411163">abcfaery's SimPage</a></td>
+							</tr>
+										<tr>
+								<td align="right" width="25"><span class="DataLabel">7)&nbsp;</span></td>
+								<td class="Data"><a href="simpage.php?avatar_id=11527930">rainywill's SimPage</a></td>
+							</tr>
+									</table>
+					</td>
+				</tr>
+			</table>
+				
+			<p>
+			<span class="Title">Gracejar's Custom SimLists</span>
+			
+			<p>
+			<table width="280" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td colspan="5" align="center"><img src="images/sims_exchange_header.gif" border="0" alt="The Sims Family Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+				<tr>
+					<td colspan="5" align="center" style="word-wrap: break-word; width: 280;">
+						<span class="Title">Gracejar's Favorite Houses/Families/Albums</span><br>
+						<a href="simlist.php?simList_id=23714&avatar_id=11260110">SimList Details</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+										<tr valign="top">
+													<td rowspan="4" align="center" valign="top">
+								<table border="0" cellspacing="0" cellpadding="3">
+									<tr>
+										<td bgcolor="#000099"><a href="javascript:ViewFamilyWebPage(246322,'HOME','http://thesims.ea.com')"> <img src="/family_exchange/G/Gracejar2/./Goth Sr_12/Goth_Sr_77_Sim_Lane/FamilyGFX/family1_face.jpg"  width=45 height=45 border="0" alt=""></a></td>
+									</tr>
+								</table>
+							</td>
+														<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">1)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(246322,'HOME','http://thesims.ea.com')">Goth Sr</a></span><br>
+								<span class="DataLabel">Rating:</span> Not yet rated<br>
+								<span class="DataLabel">Downloads:</span> 1														&nbsp; <span class="DataLabel">Views:</span> 72															<br>
+								<span class="DataLabel">Description:</span> My first house uploaded on the Gracejar2's SimPage. A lovely old fashioned mansion for Mortimer and Cornelia. All rooms are candle lit, with antique furniture. Enjoy!														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+											<tr valign="top">
+													<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">2)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:ViewFamilyWebPage(144936,'HOME','http://thesims.ea.com')">Kitty</a></span><br>
+								<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+								<span class="DataLabel">Downloads:</span> 293														&nbsp; <span class="DataLabel">Views:</span> 4,133															<br>
+								<span class="DataLabel">Description:</span> VioletKitty's tutorials are a hit with every stage of Simmers. Here's the first Kitty tutorial. Go to VK's SimPage to see the tutorials for the other expansion packs.														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+									<tr>
+					<td colspan="5" height="25"></td>
+				</tr>
+							<tr>
+					<td colspan="5" align="center"><img src="images/hotdate_header_logo.gif" border="0" alt="Downtown Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+				<tr>
+					<td colspan="5" align="center" style="word-wrap: break-word; width: 280;">
+						<span class="Title">Gracejar's Downtown Lot Creations</span><br>
+						<a href="simlist.php?simList_id=30370&avatar_id=11260110">SimList Details</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+										<tr valign="top">
+													<td rowspan="4" align="center" valign="top">
+								<table border="0" cellspacing="0" cellpadding="3">
+									<tr>
+										<td bgcolor="#000099"><a href="javascript:DetailHDAsset(48732,'LOT','http://thesims.ea.com')"> <img src="/hd_exchange/G/Gracejar2/LOT/L23_Gracejar2_4c27416d6f72652052657374617572616e7465/L23_Gracejar2_4c27416d6f72652052657374617572616e7465_1thumb.jpg"  width=64 height=48 border="0" alt=""></a></td>
+									</tr>
+								</table>
+							</td>
+														<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">1)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:DetailHDAsset(48732,'LOT','http://thesims.ea.com')">L'Amore Restaurante</a></span><br>
+								<span class="DataLabel">Rating:</span> Not yet rated<br>
+								<span class="DataLabel">Downloads:</span> 10														<br>
+								<span class="DataLabel">Description:</span> The place to go for atmosphere, L'Amore Restaurante is known for its cozy booths and satifying meals. Great for close friends and friends who want to become closer, L'Amore Restaurante is the dining paradise for love.														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+											<tr valign="top">
+													<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">2)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:DetailHDAsset(48985,'LOT','http://thesims.ea.com')">The Shoppes on Sim City Parkway</a></span><br>
+								<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><br>
+								<span class="DataLabel">Downloads:</span> 443														<br>
+								<span class="DataLabel">Description:</span> The Shoppes boast a wide selection of choice in individual stores brought together by a enchanting parkway. Go for a stroll, grab a meal and buy, buy, buy! Take a right onto 27 Main Street, because you can't go wrong at The Shoppes on Sim City Parkway!														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+									<tr>
+					<td colspan="5" height="25"></td>
+				</tr>
+							<tr>
+					<td colspan="5" align="center"><img src="images/vacation_header_logo.gif" border="0" alt="Vacation Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+				<tr>
+					<td colspan="5" align="center" style="word-wrap: break-word; width: 280;">
+						<span class="Title">Gracejar's Vacation Lot Creations</span><br>
+						<a href="simlist.php?simList_id=30272&avatar_id=11260110">SimList Details</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+										<tr valign="top">
+													<td rowspan="4" align="center" valign="top">
+								<table border="0" cellspacing="0" cellpadding="3">
+									<tr>
+										<td bgcolor="#000099"><a href="javascript:DetailVACAsset(35040,'LOT','http://thesims.ea.com')"> <img src="/vac_exchange/G/Gracejar2/LOT/L48_Gracejar2_4c61204d6572/L48_Gracejar2_4c61204d6572_1thumb.jpg"  width=64 height=48 border="0" alt=""></a></td>
+									</tr>
+								</table>
+							</td>
+														<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">1)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:DetailVACAsset(35040,'LOT','http://thesims.ea.com')">La Mer</a></span><br>
+								<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_empty.gif" border="0" align="top" alt=""><br>
+								<span class="DataLabel">Downloads:</span> 61														<br>
+								<span class="DataLabel">Description:</span> La Mer is an exclusive vacation home establishment. This gated community offers six houses for distinguished guests, each having numerous porches with views of the of the ocean and direct access to the pool and private beach. No children or pets, please.														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+											<tr valign="top">
+													<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">2)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:DetailVACAsset(35496,'LOT','http://thesims.ea.com')">Moose Tracks Lodge</a></span><br>
+								<span class="DataLabel">Rating:</span> Not yet rated<br>
+								<span class="DataLabel">Downloads:</span> 17														<br>
+								<span class="DataLabel">Description:</span> Not really the outdoorsy type? Come to Moose Tracks Lodge, where roughing it takes on new meaning. Comfty rooms, kid-friendly atmosphere, and warm food. If you're feeling adventurous, try our private igloos, with furnished bathrooms just a few feet away!														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+									<tr>
+					<td colspan="5" height="25"></td>
+				</tr>
+							<tr>
+					<td colspan="5" align="center"><img src="images/unleashed_header_logo.gif" border="0" alt="Unleashed Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+				<tr>
+					<td colspan="5" align="center" style="word-wrap: break-word; width: 280;">
+						<span class="Title">Gracejar's Unleashed Lot Creations</span><br>
+						<a href="simlist.php?simList_id=30117&avatar_id=11260110">SimList Details</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+										<tr valign="top">
+													<td rowspan="4" align="center" valign="top">
+								<table border="0" cellspacing="0" cellpadding="3">
+									<tr>
+										<td bgcolor="#000099"><a href="javascript:DetailULAsset(49997,'CMT','http://thesims.ea.com')"> <img src="/unl_exchange/G/Gracejar2/CMT/L72_Gracejar2_4170706c6576696577204661726d/L72_Gracejar2_4170706c6576696577204661726d_thumb.jpg"  width=64 height=48 border="0" alt=""></a></td>
+									</tr>
+								</table>
+							</td>
+														<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">1)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:DetailULAsset(49997,'CMT','http://thesims.ea.com')">Appleview Farm</a></span><br>
+								<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+								<span class="DataLabel">Downloads:</span> 115														<br>
+								<span class="DataLabel">Description:</span> Come on down to Appleview Farm! Founded by the Apple family, Appleview Farm has many apple trees, but also grows oranges, berries and vegetables, which we sell in seed or fully grown. Also, you can sell your crops here. We make & sell our own Smoothies!														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+											<tr valign="top">
+													<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">2)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:DetailULAsset(50606,'CMT','http://thesims.ea.com')">Maple Street Bar & Billiards</a></span><br>
+								<span class="DataLabel">Rating:</span> Not yet rated<br>
+								<span class="DataLabel">Downloads:</span> 12														<br>
+								<span class="DataLabel">Description:</span> Maple Street Bar & Billiards is so much more than just a bar and billiards. Four pool tables, a downstairs cafe, an upstairs bar and karaoke stand, plus a DJ and dance floor, all over looking the Sim City lake. This is THE social scene of Sim City.														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+									<tr>
+					<td colspan="5" height="25"></td>
+				</tr>
+							<tr>
+					<td colspan="5" align="center"><img src="images/superstar_header_logo.gif" border="0" alt="Studio Town Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+				<tr>
+					<td colspan="5" align="center" style="word-wrap: break-word; width: 280;">
+						<span class="Title">Gracejar's Studio Town Lot Creations</span><br>
+						<a href="simlist.php?simList_id=30199&avatar_id=11260110">SimList Details</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+										<tr valign="top">
+													<td rowspan="4" align="center" valign="top">
+								<table border="0" cellspacing="0" cellpadding="3">
+									<tr>
+										<td bgcolor="#000099"><a href="javascript:DetailSSAsset(15926,'LOT','http://thesims.ea.com')"> <img src="/stl_exchange/G/Gracejar2/STL/L82_Gracejar2_53494d20496e632e/L82_Gracejar2_53494d20496e632e_1thumb.jpg"  width=64 height=48 border="0" alt=""></a></td>
+									</tr>
+								</table>
+							</td>
+														<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">1)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:DetailSSAsset(15926,'LOT','http://thesims.ea.com')">SIM Inc.</a></span><br>
+								<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+								<span class="DataLabel">Downloads:</span> 148														<br>
+								<span class="DataLabel">Description:</span> The 'Misters' of film business, Shel Silverman, Irwin Ignotowski, and Mike McCaullaugh have created SIM. Forget MGM; SIM is the place to go if you want a long lasting career that has an impact on the world. Ever heard of Bob & Betty Newbie?!														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+											<tr valign="top">
+													<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">2)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:DetailSSAsset(16485,'LOT','http://thesims.ea.com')">The Runways of Studio Town</a></span><br>
+								<span class="DataLabel">Rating:</span> Not yet rated<br>
+								<span class="DataLabel">Downloads:</span> 12														<br>
+								<span class="DataLabel">Description:</span> Are you a desperate designer seeking that one big chance to show your work? A model who gave it all up to walk the runway, but can't get on anything but sidewalk? The Runways showcases the best models and designers; forget Paris and come to Studio Town!														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+									<tr>
+					<td colspan="5" height="25"></td>
+				</tr>
+							<tr>
+					<td colspan="5" align="center"><img src="images/makinmagic_header_logo.gif" border="0" alt="Magic Town Lot Exchange"></td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+				<tr>
+					<td colspan="5" align="center" style="word-wrap: break-word; width: 280;">
+						<span class="Title">Gracejar's Magic Town Lot Creations</span><br>
+						<a href="simlist.php?simList_id=30225&avatar_id=11260110">SimList Details</a>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="5" height="5"></td>
+				</tr>
+										<tr valign="top">
+													<td rowspan="2" align="center" valign="top">
+								<table border="0" cellspacing="0" cellpadding="3">
+									<tr>
+										<td bgcolor="#000099"><a href="javascript:DetailMMAsset(7034,'LOT','http://thesims.ea.com')"> <img src="/mm_exchange/G/Gracejar2/MTL/L94_Gracejar2_4d6167696369616e20537175617265/L94_Gracejar2_4d6167696369616e20537175617265_1thumb.jpg"  width=64 height=48 border="0" alt=""></a></td>
+									</tr>
+								</table>
+							</td>
+														<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="20" align="right"><span class="DataLabel">1)</span></td>
+							<td width="5"><img src="images/onepixel.gif" width="5" height="1" alt="" border="0"></td>
+							<td width="215" style="word-wrap: break-word; width: 215;" class="Data">
+								<span class="DataLabel"><a href="javascript:DetailMMAsset(7034,'LOT','http://thesims.ea.com')">Magician Square</a></span><br>
+								<span class="DataLabel">Rating:</span> <img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_full.gif" border="0" align="top" alt="*"><img src="images/rating_asset_half.gif" border="0" align="top" alt="1/2*"><br>
+								<span class="DataLabel">Downloads:</span> 40														<br>
+								<span class="DataLabel">Description:</span> This square presents three magic showcases for beginners to pratice and experts to excel at raising the dead, spell casting and vanishing acts, just to name a few. For magicians on vacation, a creepy rollarcoaster that runs through a graveyard. Boo!														</td>
+						</tr>
+						<tr>
+							<td colspan="5" height="5"></td>
+						</tr>
+									<tr>
+					<td colspan="5" height="25"></td>
+				</tr>
+						</table>
+		</td>
+	</tr>
+</table>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

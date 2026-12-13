@@ -1,0 +1,304 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">Splicebaby's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">Thank you for visiting my simpage. My lastest page is my "Splice" page. Link above.</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=2307931">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/vacation_header_logo.gif" border="0" alt="Vacation Lot Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(23707,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/v/val_33sother_page/LOT/L48_val_33sother_page_7e5374696e67726179204265616368636c75627e/L48_val_33sother_page_7e5374696e67726179204265616368636c75627e_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(23707,'LOT','http://thesims.ea.com')">~Stingray Beachclub~</a></span><br>
+						<span class="DataLabel">Description:</span> Val_33.  Awesome vacation lot.  I love the name too.  well done Val :-D						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(25269,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/M/MrRisjad/LOT/L43_MrRisjad_546865205269736a6164736f6e204c6f64676573/L43_MrRisjad_546865205269736a6164736f6e204c6f64676573_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(25269,'LOT','http://thesims.ea.com')">The Risjadson Lodges</a></span><br>
+						<span class="DataLabel">Description:</span> MrRisjad. This amazing builder only creates five star lots.  He is extremely talented and his simpage is a must-see.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(34517,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/S/SPANELLI2003/LOT/L42_SPANELLI2003_54686520677265617465737420736e6f77206c6f646765207265736f7274/L42_SPANELLI2003_54686520677265617465737420736e6f77206c6f646765207265736f7274_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(34517,'LOT','http://thesims.ea.com')">The greatest snow lodge resort</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Spanelli2003. I am very impressed with this lot. It is eye-catching and very well put together. Impressive to say the least. Well done.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(5845,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/R/Relly_2002/LOT/L48_Relly_2002_52656c6c792727732053756e2046756e2050616c7a6120486f74656c/L48_Relly_2002_52656c6c792727732053756e2046756e2050616c7a6120486f74656c_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(5845,'LOT','http://thesims.ea.com')">Relly's Sun Fun Palza Hotel</a></span><br>
+						<span class="DataLabel">Description:</span> Created by RELLY_2002.  Relly always produces eye-catching well created lots.  This is just another one to add to Relly's collection.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(31207,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/C/CaffeineQueen/LOT/L48_CaffeineQueen_5468652049736c616e64206f66204d6164204d617279204d63417274687572/L48_CaffeineQueen_5468652049736c616e64206f66204d6164204d617279204d63417274687572_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(31207,'LOT','http://thesims.ea.com')">The Island of Mad Mary McArthur</a></span><br>
+						<span class="DataLabel">Description:</span> Created by CaffeineQueen. This amazing builder has caught my attention with so many quailty lots just like this one. Be sure to visit her simpage, it's well worth it.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(24081,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/s/streeetdog_no1/LOT/L43_streeetdog_no1_56574c203a205661636174696f6e20576f6e646572204c616e64/L43_streeetdog_no1_56574c203a205661636174696f6e20576f6e646572204c616e64_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(24081,'LOT','http://thesims.ea.com')">VWL : Vacation Wonder Land</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Streeetdog. This awesome lot caught my attention straight away.  It is a masterpiece!!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(26405,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/g/gurlgonebonkers/LOT/L43_gurlgonebonkers_426c757368205370612026204465746f78/L43_gurlgonebonkers_426c757368205370612026204465746f78_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(26405,'LOT','http://thesims.ea.com')">Blush Spa & Detox</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Gurlgonebonkers. A very eye-catching vacation lot built to perfection. Gurlgonebonkers is a fantastic builder and a trip to her simpage is well worth your time as it has more great lots to choose from.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(21467,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/S/SunshineDay/LOT/L48_SunshineDay_54726f706963616c20447265616d73205265736f7274/L48_SunshineDay_54726f706963616c20447265616d73205265736f7274_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(21467,'LOT','http://thesims.ea.com')">Tropical Dreams Resort</a></span><br>
+						<span class="DataLabel">Description:</span> SunshineDay. This is a great vacation lot and through this resort is how I came across SunshineDay's simpage. I highly recommend you take a look at his simpage.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(29740,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/_/_Wolferine_/LOT/L43__Wolferine__4d6f48204a6f45204c616e44/L43__Wolferine__4d6f48204a6f45204c616e44_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(29740,'LOT','http://thesims.ea.com')">MoH JoE LanD</a></span><br>
+						<span class="DataLabel">Description:</span> Created by _Wolferine_. I haven't seen this much detail in a lot in a while.  I am amazed at this creation, it would have taken days to build it.  It is very eye-catching and brilliant.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailVACAsset(19730,'LOT','http://thesims.ea.com')"><img src="/vac_exchange/a/architect_dreamer/LOT/L47_architect_dreamer_4275656e61205669737461205661636174696f6e20436f6e646f7365/L47_architect_dreamer_4275656e61205669737461205661636174696f6e20436f6e646f7365_1thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailVACAsset(19730,'LOT','http://thesims.ea.com')">Buena Vista Vacation Condose</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Architect_Dreamer. This sunny getaway looks fantastic and the colours come together perfectly. Architect Dreamer is a talented builder!						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

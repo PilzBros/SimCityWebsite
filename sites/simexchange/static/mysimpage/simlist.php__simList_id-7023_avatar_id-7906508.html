@@ -1,0 +1,304 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">mntgm74's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">Please check out all this great SimCity3000 uploads from my favorite SimCity creator's. TY :o)</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=7906508">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/simcity_scenarios_header.gif" border="0" alt="SimCity 3000 Scenarios Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(942,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/buildingmaster01/./snr67656e65736973/snr67656e65736973-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(942,'SNR','http://simcity3000unlimited.ea.com')">Genesis</a></span><br>
+						<span class="DataLabel">Description:</span> Created by BuildingMaster01: Okay, this is a much better one done by BM. A lot of these I can't finish, or keep playing because of my time I can spare. These are all very good from what I have seen though. Some are easy, some are hard, many to pick from :)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(6082,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/bbinc/./snr746865206375727365206f6620726176656e73706f7274/snr746865206375727365206f6620726176656e73706f7274-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(6082,'SNR','http://simcity3000unlimited.ea.com')">The Curse of Ravensport</a></span><br>
+						<span class="DataLabel">Description:</span> Created by bbinc: Be sure to download all the great SimCity3000 stuff from bbinc, Batmans, and check out the Simpage's for lots more to download. I feature most but not all from bbinc, Batmans.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(1062,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/bbinc/./snr756e69746564206e6174696f6e732068756d616e6974617269616e20616964/snr756e69746564206e6174696f6e732068756d616e6974617269616e20616964-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(1062,'SNR','http://simcity3000unlimited.ea.com')">United Nations Humanitarian Aid</a></span><br>
+						<span class="DataLabel">Description:</span> Created by bbinc:						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(6083,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/bbinc/./snr63697479206f66207765616c7468/snr63697479206f66207765616c7468-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(6083,'SNR','http://simcity3000unlimited.ea.com')">City of Wealth</a></span><br>
+						<span class="DataLabel">Description:</span> Created by bbinc: One of his easy ones to do. I wish I were a turtle hee, hee. Another great city done by the SimCity Master bbinc :o)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(6102,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/batmans/./snr74726164696e6720706c61636573/snr74726164696e6720706c61636573-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(6102,'SNR','http://simcity3000unlimited.ea.com')">Trading Places</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Batmans: Another personal favorite of mine. This is something I would never think of doing because my ideas are not too bright LOL, get it? Please check all other links for more downloads and don't forget to rate everything everyone. Thanks :o)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(311,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/batmans/./snr636c65616e20696e64757374727920666f72206c6573746163696f757320636f7665/snr636c65616e20696e64757374727920666f72206c6573746163696f757320636f7665-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(311,'SNR','http://simcity3000unlimited.ea.com')">Clean Industry for Lestacious Cove</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Batmans: This one I finished in one day, and beat it. Are you kidding? I shall not lie. This is for skilled SimCity people I think unlike myself. Great work! ;o)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(319,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/batmans/./snr736172626f755c2773206f707072657373696f6e/snr736172626f755c2773206f707072657373696f6e-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(319,'SNR','http://simcity3000unlimited.ea.com')">Sarbou&#39s Oppression</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Batmans:						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(318,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/batmans/./snr726164696174696f6e202620746f726e61646f206469736173746572/snr726164696174696f6e202620746f726e61646f206469736173746572-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(318,'SNR','http://simcity3000unlimited.ea.com')">Radiation & Tornado Disaster</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Batmans:						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(310,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/batmans/./snr636974792072756e6e696e6720616d697373/snr636974792072756e6e696e6720616d697373-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(310,'SNR','http://simcity3000unlimited.ea.com')">City Running Amiss</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Batmans: Okay yes another by Batmans because I like all his creations. I'd like to get some of my SimCity uploads going soon but know I will never match these guys, at least I can try but these are the best of the best listed here. :o)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailSCAsset(317,'SNR','http://simcity3000unlimited.ea.com')"><img src="/sc_exchange/b/batmans/./snr6d6f622074616b656f766572/snr6d6f622074616b656f766572-thumb.jpg" width=50 height=50 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailSCAsset(317,'SNR','http://simcity3000unlimited.ea.com')">MOB TAKEOVER</a></span><br>
+						<span class="DataLabel">Description:</span> Created by Batmans:						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

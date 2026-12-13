@@ -1,0 +1,219 @@
+# Settings of the site "simexchange" for the WaybackSiteKit build.
+# The kit README tells what each value does. Text that we write here
+# (banner, descriptions) must obey ASD-STE100 (see the kit STE-CHECKLIST.md).
+
+[site]
+id = "simexchange"
+name = "SimCity 3000 Unlimited SimExchange Archive"               # site name for search engines
+game = "SimCity 3000 Unlimited"                       # game name in the banner and the JSON-LD
+host = "simexchange.pilzbros.com"                       # our host
+original_hosts = ["simcity3000unlimited.ea.com", "simcity3000unlimited.com", "simcity.ea.com", "simcity.com", "simcity3000.ea.com"]   # first one is the main one
+language = "en"
+hugo = true                           # false: copy static/ only, no Hugo
+case_insensitive = false              # true: the old server ignored the case of paths (IIS); use lowercase paths
+ignore_query = []                     # query parameters that do not change the page, for example ["sid"]
+# The site moved from simcity.com (2000) to simcity.ea.com (2001), then to
+# simcity3000unlimited.ea.com (2002 to 2004). Each host had the same paths.
+moved_hosts = ["simcity3000unlimited.com", "simcity.ea.com", "simcity.com", "simcity3000.ea.com"]
+origin = "http://simcity3000unlimited.ea.com"   # for Wayback links
+
+[official]
+# The time when the site was official. Captures outside these dates are not
+# used as page versions (for example parked or spam pages after the domain lapsed).
+start = "2000-08-01"
+end = "2004-12-31"
+# A folder with its own official dates, for example the pages of a second
+# host in a [site] host_prefix folder. A missing start or end comes from above.
+# [[official.sections]]
+# prefix = "/forums/"
+# end = "2000-12-31"
+# EA kept the SimExchange, MySimPage and the Online Building Exchange on
+# simcity3000unlimited.ea.com after 2004. The captures of 2005 to 2011 are
+# real pages (the OBE has captures only from 2007 to 2010).
+[[official.sections]]
+prefix = "/us/simexchange/"
+end = "2011-12-31"
+[[official.sections]]
+prefix = "/mysimpage/"
+end = "2011-12-31"
+[[official.sections]]
+prefix = "/obe/"
+end = "2011-12-31"
+
+[paths]
+versions = "versions.json"
+captures = "captures"
+known_missing = "known_missing.txt"
+public = "public"
+
+[rights]
+holder = "Electronic Arts Inc."
+companies = ["Electronic Arts", "Maxis"]
+wayback = "https://web.archive.org/web/20030601000000*/simcity3000unlimited.ea.com/us/simexchange/*"
+
+[theme]
+# Colours, font and width of the banner and the PAGE HISTORY bar.
+# Take them from the old site.
+header_bg = "#AB0200"
+header_fg = "#FFFFFF"
+body_bg = "#FFFFFF"
+body_fg = "#000000"
+link = "#AB0200"
+accent = "#0700D4"                    # older-version state and year titles
+old_bg = "#EEEEFF"                    # background of the bar on an older version
+old_fg = ""                           # text of the OLDER VERSION label (default: header_fg); use a dark colour on a light accent
+strong = ""                           # bold text in the PAGE HISTORY bar (default: header_bg); use a light colour on a dark page
+muted = ""                            # grey notes in the versions menu (default: #777 and #555); use a light colour on a dark page
+font = "Arial,Helvetica,sans-serif"
+font_size = "8pt"
+width = "610px"
+
+[banner]
+label = ""                            # default: UNOFFICIAL ARCHIVE — NOT AN <first company> WEBSITE
+era = "2000 to 2004"
+text = ""                             # full text in HTML; empty = the kit text
+
+[seo]
+site_name = ""                        # default: [site] name
+title_suffix = " | SimCity 3000 Unlimited SimExchange Archive"
+image = ""                            # share image, for example "/images/share.png"
+home_description = "The SimExchange of SimCity 3000 Unlimited from 2000 to 2004, rebuilt from the Internet Archive: cities, buildings and scenarios of the players, the Online Building Exchange, Teleport and MySimPage."
+default_description = "A page from the SimExchange of the SimCity 3000 Unlimited website (simcity3000unlimited.ea.com and simcity.ea.com, 2000 to 2004), rebuilt from captures in the Internet Archive."
+noindex = ["404.html"]
+
+[seo.game]
+name = "SimCity 3000 Unlimited"
+platform = "Windows"
+date_published = "2000"
+developer = "Maxis"
+publisher = "Electronic Arts"
+
+# [[seo.descriptions]]                # first match gives the description
+# prefix = "news/"
+# text = "News page from the SimCity 3000 Unlimited website, from the Internet Archive."
+
+# [[seo.languages]]                   # hreflang between language folders
+# prefix = ""
+# lang = "en"
+# default = true
+
+[versions]
+max_versions = 50
+history = true                        # false: show only the latest capture of each page (see archive_versions)
+volatile = []                         # regex of text that changes on each visit (session codes)
+not_real_titles = ["the sims", "maxis registration system", "maxis user system"]   # the last two are login pages   # title text of captures that are not real pages
+# Empty results of the exchange: a search with no result, a lost snapshot,
+# and a building page with no building.
+not_real_text = [
+  "were found matching your specification",
+  "was either not found, is invalid, or was not specified properly",
+  "tile size: x height: 0 volume: 0",
+]
+min_text_chars = 60                   # many exchange pages are short (a list with one city has about 140 characters)
+redirects_are_pages = true             # false: a page that only redirects at once (refresh of 0 seconds) is not a version
+# Exchange entries, search results and player pages show one capture (no PAGE HISTORY).
+# The 2001 search (/us/simexchange/results/) is on the simexchange2001 site.
+exclude = ["/us/simexchange/results/"]
+no_history = ["/mysimpage/", "/obe/", "/teleport/"]
+index_to_dir = "if-page"              # "always": dir/index.html and dir/default.asp are the page dir/, also when dir/ has no capture
+files_at_page_time = false            # true: the latest version of a page also gets the files of its own time
+query_pages = []                      # query parameters that make a page with history, for example ["languageCode"]
+query_pages_missing = "page"          # a link to a query page that we do not have: "page" = to the page without the query; "own" = to its own address (lost messages of a board)
+alias_files = true                    # false: other addresses of a page go into /alias-map.json, not into redirect pages (forums)
+alias_patterns = []                   # [regex, page] pairs, for example [['^/forums/1/(\d+)/x\.aspx$', '/forums/thread/\1.aspx']]
+# The page of a capture from its content, for forums where many addresses show
+# the same page (see the kit README, "Forums"). For example:
+# [[versions.content_keys]]
+# url = '^/forums/permalink/'
+# find = ['PostID=(?P<thread>\d+)', 'Page (?P<page>\d+) of \d+']
+# defaults = { page = "1" }
+# to = "/forums/{page}/{thread}/showthread.aspx"
+
+[placeholders]
+enabled = true                        # true: a box with the alt text for each image that was not archived
+flash = false                         # true: also a box for each Flash movie (.swf) that was not archived
+fill = ""                             # default: [theme] body_bg
+border = ""                           # default: [theme] accent
+text = ""                             # default: [theme] body_fg
+spacers = ["onepixel.gif"]            # more file names of spacer images, for example ["P2.gif"]
+# A menu of links for a lost Flash menu (needs flash = true). The key is the file name
+# of the .swf; the bar says "MENU (NOT ORIGINAL)". For example:
+# [placeholders.menus]
+# "nav.swf" = [["HOME", "/index.html"], ["NEWS", "/news.html"]]
+
+[unlink]
+prefixes = []                         # folders whose pages get no links to pages that we do not have, for example ["/forums/"]
+
+[flash]
+ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+autoplay = "auto"                     # "on": start each movie with no click (muted until a click)
+unmute_overlay = "visible"            # "hidden": no mute icon over a muted movie
+
+[localize]
+wayback_hosts = []                    # links to files on these hosts go to their capture (see the requisites tool, --external)
+same_page_anchors = []                # regex of paths whose links with an anchor go to that anchor on the same page, for example ['^/forums/permalink/']
+not_own = []                          # regex of full addresses on an original host that are part of another site (see README)
+
+[crosslinks]
+enabled = true
+live = ["simexchange2001.pilzbros.com"]   # our hosts to link to before they are live in linkmap.toml, for example ["simcity4.pilzbros.com"]
+
+[contents]
+enabled = false                       # true: make a page with a link to each recovered page
+path = "/contents/"
+banner_link = true                    # buttons HOME and ALL PAGES in the archive notice
+sections = []                         # headings for folders, for example [["/gallery/", "Galleries"]]
+labels = {}                           # names for pages with an unclear old title
+intro = ""                            # text below the heading, in HTML; default: a text about a lost Flash menu
+
+[checks]
+max_files = 19000
+issue_ref_patterns = []
+
+[gaps]
+dynamic = ["/cgi-bin/", "/servlet/", "/servlets/"]   # path parts of server programs (forms, chat, search)
+
+[substitute]
+hosts = []                            # sister hosts with the same paths; their files fill gaps (see the kit README)
+note = ""                             # text of the MISSING.md block; empty = the kit text
+
+[download]
+# The SimExchange of the SimCity 3000 Unlimited site is on two of our sites,
+# because it has more files than one site can have:
+# - this site: the SimExchange pages of 2000 to 2004, the Online Building
+#   Exchange (obe/), Teleport, MySimPage and the files of the players in
+#   sc_exchange/ and userdata/.
+# - simexchange2001.pilzbros.com: the search of 2001
+#   (/us/simexchange/results/*.phtml).
+# The site simcity3000unlimited.pilzbros.com has the guide, the site map,
+# the store page and the official downloads (/us/simexchange/downloads/).
+scope = [
+  "simcity3000unlimited.ea.com/us/simexchange/",
+  "simcity3000unlimited.ea.com/obe/",
+  "simcity3000unlimited.ea.com/teleport/",
+  "simcity3000unlimited.ea.com/mysimpage/",
+  "simcity3000unlimited.ea.com/sc_exchange/",
+  "simcity.ea.com/us/simexchange/",
+  "simcity.ea.com/us/buildframes.phtml",
+  "simcity.ea.com/userdata/",
+  "simcity.com/us/simexchange/",
+  "simcity.com/us/buildframes.phtml",
+]
+match_type = "domain"
+exclude = [
+  # The official downloads are on the phase 1 site.
+  '^https?://[^/]+/us/simexchange/downloads(/|$)',
+  # In 2001, buildframes.phtml?<folder>/<page> made the frame set of a page.
+  # Only the SimExchange pages are in this site. The guide pages are in the
+  # phase 1 site.
+  '^https?://[^/]+/us/buildframes\.phtml(?!\?simexchange/)',
+  '^https?://[^/]+/us/buildframes\.phtml\?simexchange/downloads',
+  # The search of 2001 is on simexchange2001.pilzbros.com, but its city
+  # albums and building pages are on this site (the file limit of one site).
+  '^https?://[^/]+/us/simexchange/results/(?!(cityalbum|buildinginfo)\.phtml)[^/?]*\.phtml',
+  # Crawler loops: script text that a crawler read as a link.
+  '(\+\+vsParam|vsArea|%22TARGET=|/navbars/navbars/)',
+]
+store_only = []                       # regex of original URLs to download into the raw store, but not to put on the site
+more_stores = []                      # other folders of the raw store that the site also uses, for example ["game-forums"]
+store = "simcity3000unlimited"        # the raw store folder of phase 1; this site adds to it

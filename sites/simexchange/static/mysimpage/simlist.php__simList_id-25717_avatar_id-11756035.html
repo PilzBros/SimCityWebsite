@@ -1,0 +1,304 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		// Asset type: LOT or NPC
+		function DetailMMAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				/*
+				case "NPC":
+					linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+					window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+				*/
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_makinmagic/detail/index.php?lot_id=" + assetID;
+					window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+					break;
+			}
+		}
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">KnuxBabe's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">Pets Is Cool So Download These For Old Town By Cool Simmers!</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=11756035">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/unleashed_header_logo.gif" border="0" alt="Unleashed Lot Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(6782,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/b/bc103/CMT/L58_bc103_5365647563746976652053756275726269612254686520537072696e672056616c6c6579204d61726b6574706c61636522/L58_bc103_5365647563746976652053756275726269612254686520537072696e672056616c6c6579204d61726b6574706c61636522_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(6782,'CMT','http://thesims.ea.com')">Seductive Suburbia"The Spring Valley Marketplace"</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: bc103. Where would you be if there was no pet store in town until this one was built? Well duh! You'd always come here, even if you don't wanna pet, it still has great things to too!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(11853,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/o/old_towne_architect/CMT/L80_old_towne_architect_417574756d6e20537072696e67732053686f7070696e672043656e747265/L80_old_towne_architect_417574756d6e20537072696e67732053686f7070696e672043656e747265_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(11853,'CMT','http://thesims.ea.com')">Autumn Springs Shopping Centre</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: old_towne_architect. If you like gardening, come here, if you like food, come here and most of all, if you like pets, where do you come? Here of course! Duh!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(36212,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/t/tpjrdog/CMT/L70_tpjrdog_50657420506172616469736521/L70_tpjrdog_50657420506172616469736521_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(36212,'CMT','http://thesims.ea.com')">Pet Paradise!</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: tpjrdog. Lately, every single sim child in the Unleased world wants a pet! And where is there a great selection and fab deals? PET PARADISE of course! They offer great deals like this dog for $22. And this cat for ?12! COME TO PET PARADISE!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(41522,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/s/scooby_dooby_doo03/CMT/L58_scooby_dooby_doo03_4e6577204f726c65616e732053686f7070696e6720506c617a61/L58_scooby_dooby_doo03_4e6577204f726c65616e732053686f7070696e6720506c617a61_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(41522,'CMT','http://thesims.ea.com')">New Orleans Shopping Plaza</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: scooby_dooby_doo03. You are NEVER too young and NEVER too old to come to the Shopping Plaza in Old Town that features great deals off more than just lolly-pops! This teddy is half price, meaning it's $3.00!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(34828,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/w/waterfall102/CMT/L55_waterfall102_4d6f756e7461696e2056616c6c65792047726f636572792053746f7265/L55_waterfall102_4d6f756e7461696e2056616c6c65792047726f636572792053746f7265_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(34828,'CMT','http://thesims.ea.com')">Mountain Valley Grocery Store</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: waterfall102. Ever since you have been to the grocery store with your children, they never hesitate to come again! It's packed with toys and fruit (the pieces they DO enjoy!). Why not spread the word that Mountain Valley is the best store ever!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(36225,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/m/marvin_fitgers_2/CMT/L75_marvin_fitgers_2_54686520506f6f646c652050616c61636520322e30/L75_marvin_fitgers_2_54686520506f6f646c652050616c61636520322e30_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(36225,'CMT','http://thesims.ea.com')">The Poodle Palace 2.0</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: marvin_fitgers_2. As your pet grows older, it's finally time to grab some new supplys. But where to go? There are thousands of great pet shops but it's most likely you go to the new inproved Poodle Palace (and don't forget to bring the family!)						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(6674,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/T/TrexterZiam/CMT/L52_TrexterZiam_53494d706c79204c696272617279202d20412e4b2e412e202d2054686520426f6f6b576f726d/L52_TrexterZiam_53494d706c79204c696272617279202d20412e4b2e412e202d2054686520426f6f6b576f726d_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(6674,'CMT','http://thesims.ea.com')">SIMply Library - A.K.A. - The BookWorm</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: TrexterZiam. Ever since you had to bring your SIMKids to the library, you've always found there nose left in a good book. I wonder what the cause was? They have met the bookworm!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(10408,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/A/Alwaysasking/CMT/L72_Alwaysasking_4368696320436c616972272773/L72_Alwaysasking_4368696320436c616972272773_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(10408,'CMT','http://thesims.ea.com')">Chic Clair's</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: Alwaysasking. Shopping like you've not experienced before. Relaxed atmosphere, furnished dressing rooms, play area outside for the kids, lounge area upstairs for the men. More fun than you've imagined you could have whilst shopping. Grrreat!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(1912,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/V/Vivlet/CMT/L72_Vivlet_5468652050616d706572656420506574/L72_Vivlet_5468652050616d706572656420506574_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(1912,'CMT','http://thesims.ea.com')">The Pampered Pet</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: Vivlet. Uh, it seems your pet needs grooming again and you need a professional compaired to the freak that did it last time! Where do you go? Ask Vivlet for help: THE PAMPERED PET!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailULAsset(1943,'CMT','http://thesims.ea.com')"><img src="/unl_exchange/a/andrewlac/CMT/L73_andrewlac_53686f7020537175617265/L73_andrewlac_53686f7020537175617265_thumb.jpg" width=64 height=48 border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailULAsset(1943,'CMT','http://thesims.ea.com')">Shop Square</a></span><br>
+						<span class="DataLabel">Description:</span> Created By: andrewlac. This place has always been called "New Town" because of the "Old Town" repairs surrounding it! Why did the Goth family just have to dicover it?						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

@@ -1,0 +1,275 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+	<TITLE>Cities Power Search</TITLE>
+	<link rel="stylesheet" href="../../../mainstyle.css">
+	<SCRIPT SRC="../../../code/copyright.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/sharednav.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">
+		// change the image xsImageName to the xsImageSrc
+		function changeImages(xsImageName, xsImageSrc) {
+			if (document.images && (preloadFlag == true)) {
+				document.images[xsImageName].src = xsImageSrc;
+			}
+		}
+
+		// declares a new image
+		function newImage(xsSrc) {
+			if (document.images) {
+				voTheImage = new Image();
+				voTheImage.src = xsSrc;
+				return voTheImage;
+			}
+		}
+
+		var preloadFlag = false;
+		function preloadRollImages() {
+			if (document.images) {
+				// these variables never get used - just used for preloading
+				newImage("../../images/local/searchroll.gif");
+				preloadFlag = true;
+			}
+		}
+	</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="white" onload='setLeftNav("cities", 2);preloadRollImages();'>
+
+	<!-- the master table (3 rows x 1 col) -->
+	<table width="610" border="0" cellspacing="0" cellpadding="0">
+		<!-- Begin banner row-->
+		<tr>
+			<td align="center">
+				<table width="496" border="0" cellpadding="0" cellspacing="0">
+					<tr>
+						<td colspan="3"><img src="/us/images/global/bannertop.gif" border="0" alt=""></td>
+					</tr>
+					<tr>
+						<td width="18"><img src="/us/images/global/bannerleft.gif" border="0" alt=""></td>
+						<td>
+							<script language="JavaScript1.1" src="/images_common/bannerad_1of2.js"></script>
+						</td>
+						<td width="10"><img src="/us/images/global/bannerright.gif" border="0" alt=""></td>
+					</tr>
+					<tr>
+						<td colspan="3"><img src="/us/images/global/bannerbottom.gif" border="0" alt=""></td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+
+		<tr>
+			<td>&nbsp;</td>
+		</tr>
+
+		<!------------------------------ ROW 3 (Content) -------------------------------------->
+
+		<tr>
+			<td valign="top"><!---------------- content layout table, 2 rows x 3 cols ---------------->
+				<table border="0" cellpadding="0" cellspacing="0">
+					<tr>
+						<td colspan="3"><!-- header image --><img src="../images/local/powersearchheader.gif" width="566" height="24" alt="Cities Power Search"></td>
+					</tr>
+					<tr>
+						<td valign="top"><!-- vertical line --><img src="../../../images/global/longthickline.gif" width="2" height="255"></td>
+						<td valign="top"><!-- spacer --><img src="../../../images/global/onepixel.gif" width="25" height="1" border="0"></td>
+						<td valign="top"><!------------ content sub table, 4 rows x 3 cols ------------>
+							<table border="0" cellpadding="0" cellspacing="0">
+								<tr><!-- content sub table, spacer, row 1 -->
+									<td colspan="3"><img src="../../../images/global/onepixel.gif" width="1" height="10" border="0"></td>
+								</tr>
+								<!-- content sub table, intro, row 2 -->
+								<tr>
+									<td valign="top">
+										<table border="0" cellpadding="0" cellspacing="0">
+											<tr>
+												<td valign="top">
+													<img src="images/global/searchpic1.jpg" width="183" height="118" border="0" alt="">
+												</td>
+											</tr>
+										</table>
+									</td>
+									<td valign="top"><img src="../../../images/global/onepixel.gif" width="25" height="1" border="0"></td>
+									<td valign="top">
+										<p><span class="GlobalText"><i>Welcome to the Cities Power Search page. Use these categories to describe the cities you're looking for, from the most-populous Arctic cities to the richest miniature Desert towns. 
+										<p>Simply fill out the forms to narrow down the Cities database, then press the Search button.</i></span></p>
+									</td>
+								</tr>
+								
+								<tr><!-- content sub table, spacer, row 3 -->
+									<td colspan="3"><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"></td>
+								</tr>
+
+								<!-- content sub table, Search Form, row 4 -->
+								<tr>
+									<td valign="top" colspan="3">
+										<!-- THE SEARCH FORM -->
+										<form action="../../results/results.php" method="get">
+										<input type="hidden" name="assetType" value="SC3">
+										<table border="0" cellspacing="0" cellpadding="3">
+											<tr>
+												<td><img src="../../../images/global/onepixel.gif" width="175" height="1" border="0"></td>
+												<td colspan="2"><img src="../../../images/global/onepixel.gif" width="175" height="1" border="0"></td>
+												<td><img src="../../../images/global/onepixel.gif" width="175" height="1" border="0"></td>
+											</tr>
+											<!-- IncludeCitiesWithCheats -->
+											<tr>
+												<td colspan="2"><img src="images/global/cheats.gif" width=20 height=20 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Include Cities Using Cheats?</span></td>
+												<td colspan="2"><img src="images/global/tile.gif" width=17 height=17 border=0 alt="" align="absmiddle"><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">City Tile Size</span></td>
+											</tr>
+											<tr>
+												<td colspan="2">
+													<input type="radio" name="cheats" value="" checked>Yes&nbsp;&nbsp;
+													<input type="radio" name="cheats" value="0">No
+												</td>
+
+ 												<td colspan="2"><select name="tile_size" size="1">
+													<option value="">Any Size</option>
+													<option value="64">Miniature (64x64)</option>
+														<option value="128">Small (128x128)</option>
+														<option value="192">Medium (192x192)</option>
+														<option value="256">Large (256x256)</option>
+													</td>
+											</tr>
+											<tr><!-- spacer row -->
+												<td colspan="4"><hr align="center" width="90%" size="1" noshade></td>
+											</tr>
+											<!-- Population -->
+											<tr>
+												<td colspan="2"><img src="images/global/population.gif" width=19 height=19 border=0 alt="" align="absmiddle"><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Population</span></td>
+												<td colspan="2"><img src="images/global/funds.gif" width=20 height=18 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Funds</span></td>
+											</tr>
+											<tr>
+												<td colspan="2">
+													From:
+													<select name="population_min" size="1">
+														<option value="" selected>No Min</option>
+														<option value="1000">1,000</option>
+														<option value="5000">5,000</option>
+														<option value="10000">10,000</option>
+														<option value="50000">50,000</option>
+														<option value="100000">100,000</option>
+														<option value="500000">500,000</option>
+														<option value="1000000">1,000,000</option>
+													</select>
+													To:
+													<select name="population_max" size="1">
+														<option value="" selected>No Max</option>
+														<option value="1000">1,000</option>
+														<option value="5000">5,000</option>
+														<option value="10000">10,000</option>
+														<option value="50000">50,000</option>
+														<option value="100000">100,000</option>
+														<option value="500000">500,000</option>
+														<option value="1000000">1,000,000</option>
+														<option value="5000000">5,000,000</option>
+													</select>
+												</td>
+												<td colspan="2">
+													From:
+													<select name="funds_min" size="1">
+														<option value="" selected>No Min</option>
+														<option value="1000">$1,000</option>
+														<option value="5000">$5,000</option>
+														<option value="10000">$10,000</option>
+														<option value="50000">$50,000</option>
+														<option value="100000">$100,000</option>
+														<option value="500000">$500,000</option>
+														<option value="1000000">$1,000,000</option>
+													</select>
+													To:
+													<select name="funds_max" size="1">
+														<option value="" selected>No Max</option>
+														<option value="1000">$1,000</option>
+														<option value="5000">$5,000</option>
+														<option value="10000">$10,000</option>
+														<option value="50000">$50,000</option>
+														<option value="100000">$100,000</option>
+														<option value="500000">$500,000</option>
+														<option value="1000000">$1,000,000</option>
+														<option value="5000000">$5,000,000</option>
+													</select>
+												</td>
+											</tr>
+											<tr><!-- spacer row -->
+												<td colspan="4"><hr align="center" width="90%" size="1" noshade></td>
+											</tr>
+											<!-- Building Set -->
+											<tr>
+												<td><img src="images/global/set.gif" width=20 height=18 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Building Set</span></td>
+												<td colspan="2"><img src="images/global/landscape.gif" width=20 height=12 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Landscape</span></td>
+												<td><img src="images/global/trees.gif" width=17 height=17 border=0 align="absmiddle" alt=""><span class="RedSearchHeader"><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Trees</span></td>
+											</tr>
+											<tr>
+												<td valign="top">
+													<input type="radio" name="building_set" value="" checked>&nbsp;&nbsp;&nbsp;Any<br>
+													<input type="radio" name="building_set" value="0"><img src="images/global/US.gif" width="37" height="35" vspace="3" hspace="5" border="0" align="absmiddle" alt="">North American<br>
+														<input type="radio" name="building_set" value="3844338683"><img src="images/global/european.gif" width="37" height="35" vspace="3" hspace="5" border="0" align="absmiddle" alt="">European<br>
+														<input type="radio" name="building_set" value="1696854997"><img src="images/global/asian.gif" width="37" height="35" vspace="3" hspace="5" border="0" align="absmiddle" alt="">Asian<br>
+													</td>
+												<td valign="top" colspan="2">
+													<input type="radio" name="landscape_set" value="" checked>&nbsp;&nbsp;&nbsp;Any<br>
+													<input type="radio" name="landscape_set" value="0"><img src="images/global/original.gif" width="34" height="21" vspace="3" hspace="5" border="0" align="absmiddle" alt="">Original<br>
+														<input type="radio" name="landscape_set" value="3311037794"><img src="images/global/arctic.gif" width="34" height="21" vspace="3" hspace="5" border="0" align="absmiddle" alt="">Arctic<br>
+														<input type="radio" name="landscape_set" value="3311037828"><img src="images/global/desert.gif" width="34" height="21" vspace="3" hspace="5" border="0" align="absmiddle" alt="">Desert<br>
+														<input type="radio" name="landscape_set" value="1700495478"><img src="images/global/sand.gif" width="34" height="21" vspace="3" hspace="5" border="0" align="absmiddle" alt="">Sand<br>
+														<input type="radio" name="landscape_set" value="3847979093"><img src="images/global/lush.gif" width="34" height="21" vspace="3" hspace="5" border="0" align="absmiddle" alt="">Lush<br>
+													</td>
+												<td valign="top">
+													<input type="radio" name="tree_set" value="" checked>&nbsp;&nbsp;&nbsp;Any<br>
+													
+													<input type="radio" name="tree_set" value="0"><img src="images/global/original_tree.gif" width="37" height="40" hspace="5" border="0" align="absmiddle" alt="">Original<br>
+														<input type="radio" name="tree_set" value="3311037794"><img src="images/global/cacti.gif" width="37" height="40" hspace="5" border="0" align="absmiddle" alt="">Cacti<br>
+														<input type="radio" name="tree_set" value="3311037828"><img src="images/global/black_forest.gif" width="37" height="40" hspace="5" border="0" align="absmiddle" alt="">Black Forest<br>
+														<input type="radio" name="tree_set" value="2045723482"><img src="images/global/jungle.gif" width="37" height="40" hspace="5" border="0" align="absmiddle" alt="">Jungle<br>
+														<input type="radio" name="tree_set" value="971896363"><img src="images/global/redwood.gif" width="37" height="40" hspace="5" border="0" align="absmiddle" alt="">Redwood<br>
+													</td>
+											</tr>
+											<tr><!-- spacer row -->
+												<td colspan="4"><hr align="center" width="90%" size="1" noshade></td>
+											</tr>
+										<!-- Snapshots -->
+											<tr>
+												<td colspan="4"><img src="images/global/snapshots.gif" width=18 height=15 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Snapshots</span></td>
+											</tr>
+											<tr>
+												<td valign="top" colspan="4">
+													<input type="radio" name="has_snapshots" value="" checked>All Cities &nbsp;
+													<input type="radio" name="has_snapshots" value="1">Cities with Snapshots &nbsp;
+													<input type="radio" name="has_snapshots" value="0">Cities without Snapshots
+												</td>
+											</tr>
+											<tr><!-- spacer row -->
+												<td colspan="4"><hr align="center" width="90%" size="1" noshade></td>
+											</tr>
+											<!-- Text -->
+											<tr>
+												<td colspan="4" align="center" valign="middle"><span class="RedSearchHeader">Keywords:</span> <input type="text" name="keywords" value="" size="15" maxlength="64"> (optional)</td>
+											</tr>
+											<tr><!-- spacer row -->
+												<td colspan="4"><hr align="center" width="90%" size="1" noshade></td>
+											</tr>
+											<tr>
+												<td colspan="4" align="center"><input type="image" name="searchBtn" src="../../images/local/searchoff.gif" alt="Go" align="absmiddle" width="166" height="45" border="0" onMouseOver="this.src = '../../images/local/searchroll.gif';" onMouseOut="this.src = '../../images/local/searchoff.gif';"></td>
+											</tr>
+										</table>
+										</form>
+										<!-- END SEARCH FORM -->
+									</td>
+								</tr>
+							</table><!-- end content sub table -->
+						</td>
+					</tr>
+				</table><!-- end content layout table -->
+			</td>
+		</tr>
+
+	</table><!-- end master table -->
+	<SCRIPT language="Javascript">
+		writeCopyright("basic", 1);
+	</SCRIPT>
+
+<script language="JavaScript1.1" src="/images_common/bannerad_2of2.js"></script>
+</body>
+</HTML>

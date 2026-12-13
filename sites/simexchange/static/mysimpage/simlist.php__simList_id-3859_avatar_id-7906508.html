@@ -1,0 +1,302 @@
+<script language="JavaScript" type="text/javascript">
+		/*	THE SIMS	*/
+		function PopWin(url, name, props) {
+			open(url, name, props);
+		}
+
+		function Preview(family_id, assetType, destURL) {
+			
+			switch (assetType) {
+				case "ALBUM":
+				case "HOUSE":
+					var winWidth = 500;
+					var winHeight = 490;
+					break;
+				default:
+					var winWidth = 550;
+					var winHeight = 370;
+					// "FAMILY" is the default
+					break;
+			}
+			var url = destURL + "/us/exchange/detail/preview.php?family_id=" + family_id + "&assetType=" + assetType;
+			PopWin(url, assetType + family_id, "width=" + winWidth + ",height=" + winHeight + ",resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+		function ViewFamilyWebPage(family_id, action, destURL) {
+			var url = destURL + "/us/exchange/detail/album_index.php?family_id=" + family_id + "&action=" + action;
+			PopWin(url, "WebPages" + family_id, "width=725,height=635,resizable=1,scrollbars=1,status=0,toolbar=0");
+		}
+
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailHDAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_dates/detail/index.php?hd_npc_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=418,height=450'); 
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots/detail/index.php?hd_dtlot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*	Sim City	*/
+		// Pops a window
+		function SCPopWin(url, name, props) {
+			open(url, name, props);
+		}
+		// Opens asset details
+		function DetailSCAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "SC3":
+				case "BLD":
+				case "SNR":
+					PopWin(destURL + "/us/simexchange/results/detail/detail.php?assetType=" + assetType + "&assetID=" + assetID, "Details" + assetID + assetType, "width=663,height=495,resizable=1,scrollbars=1,status=0,toolbar=0");
+					break;
+			}
+		}
+</script><script language="JavaScript" type="text/javascript">
+		/*TS HD*/
+		// Asset type: LOT or NPC
+		function DetailSSAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "NPC":
+				linkSRC_detail = destURL + "/us/exchange_stars/detail/index.php?star_id=" + assetID;
+				window.open(linkSRC_detail, 'npc_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			case "LOT":
+				linkSRC_detail = destURL + "/us/exchange_lots_superstar/detail/index.php?lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=608,height=648');
+				break;
+			}
+		}		
+</script>
+
+<script language="JavaScript" type="text/javascript">
+		/*TS VAC*/
+		// Asset type: LOT
+		function DetailVACAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+				case "LOT":
+					linkSRC_detail = destURL + "/us/exchange_lots_vacation/detail/index.php?vac_lot_id=" + assetID;
+					open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+					break;
+			}
+		}
+</script>
+<script language="JavaScript" type="text/javascript">
+		/*TS UNL*/
+		// Asset type: LOT
+		function DetailULAsset(assetID, assetType, destURL) {
+			switch (assetType) {
+			case "RDT":
+			case "CMT":
+				linkSRC_detail = destURL + "/us/exchange_lots_unleashed/detail/index.php?ul_lot_id=" + assetID;
+				window.open(linkSRC_detail, 'lot_detail_' + assetID, 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=yes,width=607,height=471');
+				break;
+			}
+		}		
+</script>
+		<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+		
+		<html>
+		<head>
+			<title>SimList Details</title>
+							<link href="/mysimpage/mainstyle.css" rel="stylesheet" type="text/css">
+									<script language="JavaScript1.2" src="/mysimpage/mysimpage_windowing.js"></script>
+				</head>
+		<body bgcolor="#003399">
+						<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FFFFFF">
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="Header">mntgm74's <img src="/mysimpage/images/mysims_header_logo.gif" width="114" height="38" align="absmiddle" alt="SimPage"></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+									<tr>
+						<td style="word-wrap: break-word; width: 600;" colspan="3" align="center">
+							<span class="SubHeader">I will be making a few changes to my SimPages little by little each day if I can.</span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+														<tr>
+						<td colspan="3" align="center"><a href="simpage.php?avatar_id=7906508">Return to SimPage</a>
+</td>
+					</tr>
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+										<!-- Extra space between head and body -->
+					<tr>
+						<td colspan="3" height="10"></td>
+					</tr>
+					<tr>
+						<!-- Left gutter -->
+						<td width="10"></td>
+						<td width="580">
+							<!-- Page content -->
+				
+<div align="center">
+<img src="images/hotdate_header_logo.gif" border="0" alt="Downtown Lot Exchange"><br>
+
+<!-- SimList asset table -->
+<table border="0" cellspacing="10" cellpadding="0">
+		<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(15374,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/g/groove41/LOT/L23_groove41_5468652053706f7420746f206265206174203233/L23_groove41_5468652053706f7420746f206265206174203233_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(15374,'LOT','http://thesims.ea.com')">The Spot to be at 23</a></span><br>
+						<span class="DataLabel">Description:</span> Done by Groove41: A mindblowing experience awaits you when you visit this superb new complex. From shopping to dancing to relaxing outdoors the spot at 23 certainly is the place to be. Looks like a great lot to me.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(31887,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/v/val_33sother_page/LOT/L23_val_33sother_page_5375706572737461722053696d65706c6578202620456e7465727461696e6d656e742043656e746572/L23_val_33sother_page_5375706572737461722053696d65706c6578202620456e7465727461696e6d656e742043656e746572_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(31887,'LOT','http://thesims.ea.com')">Superstar Simeplex & Entertainment Center</a></span><br>
+						<span class="DataLabel">Description:</span> Done by Val_33sOther_Page: The newest hotspot in town features a dual screen movie theater, the zebra lounge, shopping and the corner cafe. This is how I'll be doing most of the HD lots for now into I can get a much better look at them. They look great!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(21629,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/t/tropicalwonderland/LOT/L23_tropicalwonderland_436f636f20436162616e6120426172/L23_tropicalwonderland_436f636f20436162616e6120426172_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(21629,'LOT','http://thesims.ea.com')">Coco Cabana Bar</a></span><br>
+						<span class="DataLabel">Description:</span> Done by Tropicalwonderland: Located not far from the beach with indoor air scented coconuts and a touch of pineapple every hour is Happy Hour so rinse off that sand and come join us for more fun than you can stand!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(23718,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/t/the_sim_architect_2/LOT/L28_the_sim_architect_2_546578617320526f6164686f75736520616e642053686f7073/L28_the_sim_architect_2_546578617320526f6164686f75736520616e642053686f7073_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(23718,'LOT','http://thesims.ea.com')">Texas Roadhouse and Shops</a></span><br>
+						<span class="DataLabel">Description:</span> Done by The_Sim_Architect_2: Be sure to check out the site at www.anycities.com/user/simarchitect   for many more downloads to anyone who is a fan of SA. Link is in the cool fansite list at thesims.ea.com  Go check it out, you won't be sorry!						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(24218,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/M/Megie829/LOT/L25_Megie829_53756e6b69737420436173696e6f/L25_Megie829_53756e6b69737420436173696e6f_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(24218,'LOT','http://thesims.ea.com')">Sunkist Casino</a></span><br>
+						<span class="DataLabel">Description:</span> Done by Megie829: Spend your days getting richer or spend your nights getting Sunkissed ;) Casino, lodge, pool, dining, and bar. Be sure to check out all my favorite SimPages in the list on this page for more from many who are featured on this page.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(34151,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/S/SimSlave99/LOT/L21_SimSlave99_486967686c69676874206f6620746865204e696768746c696665/L21_SimSlave99_486967686c69676874206f6620746865204e696768746c696665_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(34151,'LOT','http://thesims.ea.com')">Highlight of the Nightlife</a></span><br>
+						<span class="DataLabel">Description:</span> Done by SimSlave99: Come on out to the Highlight of the Nightlife bar and grill. Cut a rug on our spacious dance floor or regal your friends with your incredible voice in the karaoke room or you can take a relaxing swim with the fishies in new scuba pool.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(13916,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/g/gmsdms/LOT/L27_gmsdms_426f6e2046697265204772696c6c20616e6420557020546f776e20436173696e6f/L27_gmsdms_426f6e2046697265204772696c6c20616e6420557020546f776e20436173696e6f_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(13916,'LOT','http://thesims.ea.com')">Bon Fire Grill and Up Town Casino</a></span><br>
+						<span class="DataLabel">Description:</span> Done by Gmsdms: Come to the Bon Fire Grill for the best barbecue food you ever tasted. While you are here you must try your luck at the Up Town Casino. If gambling is not your thing kick up your heels on the dance floor.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(21755,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/w/wilkare/LOT/L23_wilkare_53696d5a6f6f6c79205a6f6f/L23_wilkare_53696d5a6f6f6c79205a6f6f_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(21755,'LOT','http://thesims.ea.com')">SimZooly Zoo</a></span><br>
+						<span class="DataLabel">Description:</span> Done by Wilkare: A bigger more expansive Zoo with more exotic animals! Bring your date here and see if they like to have fun at the zoo.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(26171,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/I/IBEinahpets/LOT/L30_IBEinahpets_4372756d706c65626f74746f6d205765746c616e6473205061726b202620436f6e7365727661746f7279/L30_IBEinahpets_4372756d706c65626f74746f6d205765746c616e6473205061726b202620436f6e7365727661746f7279_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(26171,'LOT','http://thesims.ea.com')">Crumplebottom Wetlands Park & Conservatory</a></span><br>
+						<span class="DataLabel">Description:</span> Done by IBEinahpets: Christabella Crumplebottom,niece of Ultra famous Robert Crumplebottom is a self-said "naturefreak" & can't bear to have these wetlands destroyed.Rumors say that she met a Frog Prince here once and has been searching for him ever since.						</td>
+		</tr>
+				<tr valign="top">
+			<td>
+				<table border="0" cellspacing="0" cellpadding="3">
+					<tr>
+								<td bgcolor="#000099"><a href="javascript:DetailHDAsset(25153,'LOT','http://thesims.ea.com')"><img src="/hd_exchange/I/Innovations_From_TSA/LOT/L24_Innovations_From_TSA_426162796c6f6e20436f757274/L24_Innovations_From_TSA_426162796c6f6e20436f757274_1thumb.jpg" border="0" alt=""></a></td>
+								</tr>
+				</table>
+			</td>
+			<td class="Data" width="300" style="word-wrap: break-word; width: 300;">
+				<span class="DataLabel"><a href="javascript:DetailHDAsset(25153,'LOT','http://thesims.ea.com')">Babylon Court</a></span><br>
+						<span class="DataLabel">Description:</span> Done by Innovations_From_TSA: This is the first court to combine restaurants from across the world including: Africa,China,Greece,Italy,Mexico,and Morocco. There is also an American diner,Starbucks,pool area, and other fine shops.						</td>
+		</tr>
+		</table>
+</div>
+
+							<!-- /Page content -->
+						</td>
+						<td width="10"></td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<img src="/mysimpage/images/maxis_logo.gif" border="0" width="113" height="75" alt="Maxis">
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3" align="center">
+							<span class="data"><a href="http://www.ea.com/global/legal/legalnotice.jsp" target="_blank">©2002 Electronic Arts Inc. All rights reserved</a> - <a href="http://www.ea.com/global/legal/tos.jsp" target="_blank">Terms of Service</a></span>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+						</body>
+		</html>
+		

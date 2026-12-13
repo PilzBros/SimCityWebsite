@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+	<TITLE>Scenarios Power Search</TITLE>
+	<link rel="stylesheet" href="../../../mainstyle.css">
+	<SCRIPT SRC="../../../code/copyright.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/sharednav.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/banner.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">
+		function Search() {
+			document.search.submit();
+		}
+	</SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">
+		// change the image xsImageName to the xsImageSrc
+		function changeImages(xsImageName, xsImageSrc) {
+			if (document.images && (preloadFlag == true)) {
+				document.images[xsImageName].src = xsImageSrc;
+			}
+		}
+
+		// declares a new image
+		function newImage(xsSrc) {
+			if (document.images) {
+				voTheImage = new Image();
+				voTheImage.src = xsSrc;
+				return voTheImage;
+			}
+		}
+
+		var preloadFlag = false;
+		function preloadRollImages() {
+			if (document.images) {
+				// these variables never get used - just used for preloading
+				newImage("../../images/local/searchroll.gif");
+				preloadFlag		 = true;
+			}
+		}
+	</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="white" onload='setLeftNav("scenarios", 2);preloadRollImages();'>
+
+	<!-- the master table (3 rows x 1 col) -->
+	<table width="610" border="0" cellspacing="0" cellpadding="0">
+
+		<!------------------------------ ROW 1 (Banner) -------------------------------------->
+	
+		<!-- Begin banner row-->
+		<tr>
+			<SCRIPT LANGUAGE="JavaScript">writeBannerHTML(2);</SCRIPT>
+		</tr>
+		<!-- End banner row -->
+
+		<!------------------------------ ROW 2 (Spacer) -------------------------------------->
+
+		<tr>
+			<td>&nbsp;</td>
+		</tr>
+
+		<!------------------------------ ROW 3 (Content) -------------------------------------->
+
+		<tr>
+			<td valign="top"><!---------------- content layout table, 2 rows x 3 cols ---------------->
+				<table border="0" cellpadding="0" cellspacing="0">
+					<tr>
+						<td colspan="3"><!-- header image --><img src="../images/local/powersearchheader.gif" width="566" height="24" border="0" alt="Scenarios Power Search"></td>
+					</tr>
+					<tr>
+						<td valign="top"><!-- vertical line --><img src="../../../images/global/longthickline.gif" width="2" height="255"></td>
+						<td valign="top"><!-- spacer --><img src="../../../images/global/onepixel.gif" width="25" height="1" border="0"></td>
+						<td valign="top"><!------------ content sub table, 4 rows x 3 cols ------------>
+							<table border="0" cellpadding="0" cellspacing="0">
+								<!-- content sub table, spacer, row 1 -->
+								<tr>
+									<td colspan="3"><img src="../../../images/global/onepixel.gif" width="1" height="10" border="0"></td>
+								</tr>
+								<!-- content sub table, intro, row 2 -->
+								<tr>
+									<td valign="top">
+										<table border="0" cellpadding="0" cellspacing="0">
+											<tr>
+												<td valign="top">
+													<img src="images/global/searchpic1.jpg" width="183" height="118" border="0" alt="">
+												</td>
+											</tr>
+										</table>
+									</td>
+									<td valign="top"><img src="../../../images/global/onepixel.gif" width="25" height="1" border="0"></td>
+									<td valign="top">
+										<p><span class="GlobalText"><i>The SimCity 3000 Unlimited Scenario Creator allows players to dream up their own original Scenarios -- and now you can download them to play yourself!
+<p>Pick the type of Scenario you're looking for, choose the level of difficulty, then click the Search button ...</i></span></p>
+									</td>
+								</tr>
+								<!-- content sub table, spacer, row 3 -->
+								<tr>
+									<td colspan="3"><img src="../../../images/global/onepixel.gif" width="15" height="10" border="0"></td>
+								</tr>
+								<!-- content sub table, search form, row 4 -->
+								<tr>
+									<td valign="top" colspan="3">
+										<!-- THE SEARCH FORM -->
+										<form name=search action="../../results/resultslist.phtml?rangelow=1&rangehigh=5&rangedelta=5" method=POST>
+										<input type=hidden name=query value='findascenario'>
+										
+										<table border="0" cellspacing="0" cellpadding="3 ">
+											<!-- Type -->
+											<tr>
+												<td valign="top"><img src="../../../images/global/onepixel.gif" width="450" height="1" border="0"><br>
+<img src="images/global/type.gif" width=16 height=16 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Type</span></td>
+											</tr>
+											<tr>
+												<td valign="top">
+													<input type=checkbox NAME=Scenario_type[] value="0" checked><span class="GlobalText">All</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="1"><span class="GlobalText">Real world event</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="2"><span class="GlobalText">Fictional event</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="4"><span class="GlobalText">Disaster</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="8"><span class="GlobalText">Strategy</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="16"><span class="GlobalText">Comic relief</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="32"><span class="GlobalText">Time waster</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="64"><span class="GlobalText">Hone your skills</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="128"><span class="GlobalText">Survival mode</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="256"><span class="GlobalText">Just for fun!</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="512"><span class="GlobalText">Avoid your homework</span>&nbsp;&nbsp;<br>
+													<INPUT TYPE=CHECKBOX NAME=Scenario_type[] VALUE="1024"><span class="GlobalText">Completely origional concept</span>&nbsp;&nbsp;<br>
+												</td>
+											<tr><!-- spacer row -->
+												<td><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"><hr align="center" width="90%" size="1" noshade><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"></td>
+											</tr>
+
+											<!-- Level of Difficulty -->
+											<tr>
+												<td valign="top"><img src="images/global/difficulty.gif" width=10 height=17 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Level of Difficulty</span></td>
+											</tr>
+											<tr>
+												<td valign="top">
+												<input type=checkbox NAME=Scenario_difficulty[] value="0" checked><span class="GlobalText">All</span>&nbsp;&nbsp;<br>
+												<INPUT TYPE=CHECKBOX NAME=Scenario_difficulty[] VALUE="1"><span class="GlobalText">It's sooo easy!</span>&nbsp;&nbsp;<br>
+												<INPUT TYPE=CHECKBOX NAME=Scenario_difficulty[] VALUE="2"><span class="GlobalText">My turtle could do this</span>&nbsp;&nbsp;<br>
+												<INPUT TYPE=CHECKBOX NAME=Scenario_difficulty[] VALUE="4"><span class="GlobalText">This could take a few minutes</span>&nbsp;&nbsp;<br>
+												<INPUT TYPE=CHECKBOX NAME=Scenario_difficulty[] VALUE="8"><span class="GlobalText">Slow and steady wins the race</span>&nbsp;&nbsp;<br>
+												<INPUT TYPE=CHECKBOX NAME=Scenario_difficulty[] VALUE="16"><span class="GlobalText">Better pack a lunch for this one</span>&nbsp;&nbsp;<br>
+												<INPUT TYPE=CHECKBOX NAME=Scenario_difficulty[] VALUE="32"><span class="GlobalText">Even SuperSim couldn't do this one</span>&nbsp;&nbsp;<br>
+												<INPUT TYPE=CHECKBOX NAME=Scenario_difficulty[] VALUE="64"><span class="GlobalText">Ouch!</span>&nbsp;&nbsp;</td>
+											</tr>
+											<tr><!-- spacer row -->
+												<td><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"><hr align="center" width="90%" size="1" noshade><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"></td>
+											</tr>
+											<tr>
+												<td><a href='javascript:Search();' onmouseover='changeImages("searchBtn", "../../images/local/searchroll.gif");' 
+													onmouseout='changeImages("searchBtn", "../../images/local/searchoff.gif");'>
+													<img src="../../images/local/searchoff.gif" alt="Search" name="searchBtn" border="0" width="166" height="45"></a></td>
+											</tr>                                                                                                         
+										</table>
+										<!-- END SEARCH FORM -->
+									</td>
+								</tr>
+							</table><!-- end content sub table -->
+						</td>
+					</tr>
+				</table><!-- end content layout table -->
+			</td>
+		</tr>
+
+	</table><!-- end master table -->
+	<SCRIPT language="Javascript">
+		writeCopyright("basic", 1);
+	</SCRIPT>
+
+</BODY>
+</HTML>

@@ -1,0 +1,273 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+	<TITLE>Buildings Power Search</TITLE>
+	<link rel="stylesheet" href="../../../mainstyle.css">
+	<SCRIPT SRC="../../../code/copyright.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/sharednav.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../../code/banner.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">
+		function Search()
+		{
+			document.search.submit();
+		}
+	</SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">
+		// change the image xsImageName to the xsImageSrc
+		function changeImages(xsImageName, xsImageSrc) {
+			if (document.images && (preloadFlag == true)) {
+				document.images[xsImageName].src = xsImageSrc;
+			}
+		}
+
+		// declares a new image
+		function newImage(xsSrc) {
+			if (document.images) {
+				voTheImage = new Image();
+				voTheImage.src = xsSrc;
+				return voTheImage;
+			}
+		}
+
+		var preloadFlag = false;
+		function preloadRollImages() {
+			if (document.images) {
+				// these variables never get used - just used for preloading
+				newImage("../../images/local/searchroll.gif");
+				preloadFlag		 = true;
+			}
+		}
+	</SCRIPT>
+
+</HEAD>
+<BODY BGCOLOR="white" onload='setLeftNav("buildings", 2);preloadRollImages();'>
+
+	<!-- the master table (4 rows x 1 col) -->
+	<table width="610" border="0" cellspacing="0" cellpadding="0">
+
+		<!------------------------------ ROW 1 (Banner) -------------------------------------->
+	
+		<!-- Begin banner row-->
+		<tr>
+			<SCRIPT LANGUAGE="JavaScript">writeBannerHTML(2);</SCRIPT>
+		</tr>
+		<!-- End banner row -->
+
+		<!------------------------------ ROW 2 (Spacer) -------------------------------------->
+
+		<tr>
+			<td>&nbsp;</td>
+		</tr>
+
+		<!------------------------------ ROW 3 (Content) -------------------------------------->
+
+		<tr>
+			<td valign="top"><!---------------- content layout table, 2 rows x 3 cols ---------------->
+				<table border="0" cellpadding="0" cellspacing="0">
+					<tr>
+						<td colspan="3"><!-- header image --><img src="../images/local/powersearchheader.gif" width="566" height="24" alt="Buildings Power Search" border="0"></td>
+					</tr>
+					<tr>
+						<td valign="top"><!-- vertical line --><img src="../../../images/global/longthickline.gif" width="2" height="255"></td>
+						<td valign="top"><!-- spacer --><img src="../../../images/global/onepixel.gif" width="25" height="1" border="0"></td>
+						<td valign="top">
+						<!------------ content sub table, 4 rows x 3 cols ------------>
+							<table border="0" cellpadding="0" cellspacing="0">
+								<!-- content sub table, spacer, row 1 -->
+								<tr>
+									<td colspan="3"><img src="../../../images/global/onepixel.gif" width="1" height="10" border="0"></td>
+								</tr>
+
+								<!-- content sub table, intro, row 2 -->
+								<tr>
+									<td valign="top">
+										<table border="0" cellpadding="0" cellspacing="0">
+											<tr>
+												<td valign="top">
+													<img src="images/global/searchpic1.jpg" width="183" height="118" border="0" alt="">
+												</td>
+											</tr>
+										</table>
+									</td>
+									<td valign="top"><img src="../../../images/global/onepixel.gif" width="25" height="1" border="0"></td>
+									<td valign="middle">
+										<p><span class="GlobalText"><i>Welcome to Building Power Search! Use this search form to find all the Building Architect Buildings you could ever want -- download them for your SimCity 3000 Unlimited Cities, edit them in Building Architect Plus, or just browse the Exchange and admire the architecture.
+										<p>First, use the categories to describe the buildings you want, then click the Search button.</i></span>
+									</td>
+								</tr>
+								
+								<tr><!-- content sub table, spacer, row 3 -->
+									<td colspan="3"><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"></td>
+								</tr>
+
+								<!-- content sub table, Search Form, row 4 -->
+								<tr>
+									<td valign="top" colspan="3">
+										<!-- THE SEARCH FORM -->
+										<form name=search action="../../results/resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10" method=POST>
+										<input type=hidden name=query value='findabuilding'>
+										<table border="0" cellspacing="4" cellpadding="0">
+
+											<!-- Building Type -->
+											<tr>
+												<td colspan="3"><img src="images/global/type.gif" width=19 height=18 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Building Type</span></td>
+											</tr>
+											<tr>
+												<td colspan="3">
+												<select name="Building_type" size="1">
+											<OPTION VALUE="0" SELECTED><span class="GlobalText">All Buildings</span>
+											<OPTION VALUE="1000"><span class="GlobalText">All Buildings - 1x1</span>
+											<OPTION VALUE="2000"><span class="GlobalText">All Buildings - 2x2</span>
+											<OPTION VALUE="3000"><span class="GlobalText">All Buildings - 3x3</span>
+											<OPTION VALUE="4000"><span class="GlobalText">All Buildings - 4x4</span>
+											<OPTION VALUE="5000"><span class="GlobalText">All Buildings - 5x5</span>
+											<OPTION VALUE="1007"><span class="GlobalText">Airport Pieces - 1x1</span>		
+											<OPTION VALUE="2004"><span class="GlobalText">Airport Pieces - 2x2</span>
+											<OPTION VALUE="1008"><span class="GlobalText">Agriculture Pieces - 1x1</span>			
+											<OPTION VALUE="2005"><span class="GlobalText">Agriculture Pieces - 2x2</span>
+											<OPTION VALUE="3004"><span class="GlobalText">Agriculture Pieces - 3x3</span>
+											<OPTION VALUE="1015"><span class="GlobalText">Bus Stop - 1x1</span>	
+											<OPTION VALUE="1003"><span class="GlobalText">Commercial - 1x1</span>			
+											<OPTION VALUE="2002"><span class="GlobalText">Commercial - 2x2</span>
+											<OPTION VALUE="3002"><span class="GlobalText">Commercial - 3x3</span>
+											<OPTION VALUE="4002"><span class="GlobalText">Commercial - 4x4</span>
+											<OPTION VALUE="5001"><span class="GlobalText">Casino Row - 5x5</span>
+											<OPTION VALUE="3005"><span class="GlobalText">City College - 3x3</span>
+											<OPTION VALUE="3006"><span class="GlobalText">City Hall - 3x3</span>
+											<OPTION VALUE="3007"><span class="GlobalText">City Jail - 3x3</span>
+											<OPTION VALUE="4006"><span class="GlobalText">City Zoo - 4x4</span>
+											<OPTION VALUE="4009"><span class="GlobalText">Community Ball Park - 4x4</span>
+											<OPTION VALUE="1004"><span class="GlobalText">Com. Filler - 1x1</span>			
+											<OPTION VALUE="3008"><span class="GlobalText">County Courthouse - 3x3</span>
+											<OPTION VALUE="5002"><span class="GlobalText">Country Club - 5x5</span>
+											<OPTION VALUE="5003"><span class="GlobalText">Defense Contractor - 5x5</span>
+											<OPTION VALUE="1011"><span class="GlobalText">Fountain - 1x1</span>
+											<OPTION VALUE="3009"><span class="GlobalText">Fire Station - 3x3</span>
+											<OPTION VALUE="1014"><span class="GlobalText">Garbage - 1x1</span>
+											<OPTION VALUE="1012"><span class="GlobalText">Gazebo - 1x1</span>	
+											<OPTION VALUE="5004"><span class="GlobalText">Geyser Park - 5x5</span>
+											<OPTION VALUE="5005"><span class="GlobalText">GigaMall 9th Wonder of the World - 5x5</span>
+											<OPTION VALUE="1013"><span class="GlobalText">Historic Statue - 1x1</span>			
+											<OPTION VALUE="3010"><span class="GlobalText">Hospital - 3x3</span>
+											<OPTION VALUE="1005"><span class="GlobalText">Industrial - 1x1</span>			
+											<OPTION VALUE="2003"><span class="GlobalText">Industrial - 2x2</span>
+											<OPTION VALUE="3003"><span class="GlobalText">Industrial - 3x3</span>
+											<OPTION VALUE="4003"><span class="GlobalText">Industrial - 4x4</span>
+											<OPTION VALUE="1006"><span class="GlobalText">Industrial Filler - 1x1</span>	
+											<OPTION VALUE="3011"><span class="GlobalText">Incinerator - 3x3</span>
+											<OPTION VALUE="3020"><span class="GlobalText">Incinerator - 3x3</span>
+											<OPTION VALUE="2006"><span class="GlobalText">Library - 2x2</span>
+											<OPTION VALUE="2007"><span class="GlobalText">Lighthouse - 2x2</span>
+											<OPTION VALUE="2008"><span class="GlobalText">Mayor's House - 2x2</span>
+											<OPTION VALUE="3012"><span class="GlobalText">Medical Research Center - 3x3</span>
+											<OPTION VALUE="3013"><span class="GlobalText">Museum - 3x3</span>
+											<OPTION VALUE="5006"><span class="GlobalText">Maximum Security Prison - 5x5</span>
+											<OPTION VALUE="5007"><span class="GlobalText">Military Base - 5x5</span>
+											<OPTION VALUE="3014"><span class="GlobalText">Newland Marina - 3x3</span>
+											<OPTION VALUE="1010"><span class="GlobalText">Park - 1x1</span>
+											<OPTION VALUE="2009"><span class="GlobalText">Performing Arts Center - 2x2</span>
+											<OPTION VALUE="2010"><span class="GlobalText">Playground - 2x2</span>
+											<OPTION VALUE="2011"><span class="GlobalText">The Pond - 2x2</span>
+											<OPTION VALUE="4004"><span class="GlobalText">Power Plants - 4x4</span>
+											<OPTION VALUE="3015"><span class="GlobalText">Parque Verde del Caballo - 3x3</span>
+											<OPTION VALUE="3016"><span class="GlobalText">Police Station - 3x3</span>
+											<OPTION VALUE="1001"><span class="GlobalText">Residential - 1x1</span>			
+											<OPTION VALUE="4001"><span class="GlobalText">Residential - 4x4</span>
+											<OPTION VALUE="2001"><span class="GlobalText">Residential - 2x2</span>
+											<OPTION VALUE="1002"><span class="GlobalText">Res. Filler - 1x1</span>			
+											<OPTION VALUE="3001"><span class="GlobalText">Residential - 3x3</span>
+											<OPTION VALUE="3017"><span class="GlobalText">Recycling Plant - 3x3</span>
+											<OPTION VALUE="1009"><span class="GlobalText">Seaport Pieces - 1x1</span>
+											<OPTION VALUE="3018"><span class="GlobalText">School - 3x3</span>
+											<OPTION VALUE="4005"><span class="GlobalText">Stock Exchange - 4x4</span>
+											<OPTION VALUE="5008"><span class="GlobalText">Science Center - 5x5</span>
+											<OPTION VALUE="5009"><span class="GlobalText">Space Port - 5x5</span>
+											<OPTION VALUE="5010"><span class="GlobalText">Stadium - 5x5</span>
+											<OPTION VALUE="2012"><span class="GlobalText">Train Station - 2x2</span>
+											<OPTION VALUE="5011"><span class="GlobalText">Toxic Waste Conversion Plant - 5x5</span>
+											<OPTION VALUE="4007"><span class="GlobalText">Theme Park - 4x4</span>
+											<OPTION VALUE="4008"><span class="GlobalText">Tomas W. MacIntyre - 4x4</span>
+											<OPTION VALUE="5012"><span class="GlobalText">University - 5x5</span>
+											<OPTION VALUE="3019"><span class="GlobalText">Waste to Energy - 3x3</span>
+											<OPTION VALUE="1016"><span class="GlobalText">Other Buildings - 1x1</span>	
+											<OPTION VALUE="2013"><span class="GlobalText">Other Buildings - 2x2</span>
+											<OPTION VALUE="3021"><span class="GlobalText">Other Buildings - 3x3</span>
+											<OPTION VALUE="4010"><span class="GlobalText">Other Buildings - 4x4</span>
+											<OPTION VALUE="5013"><span class="GlobalText">Other Buildings - 5x5</span>													</select></td>
+											</tr>
+											<tr><!-- spacer row -->
+												<td colspan="3"><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"><hr align="center" width="90%" size="1" noshade><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"></td>
+											</tr>
+											<!-- Building Style -->
+											<tr>
+												<td colspan="3"><img src="images/global/style.gif" width=19 height=18 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Building Style</span></td>
+											</tr>
+											<tr>
+												<td colspan="3">
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="1"><span class="GlobalText">Fantasy</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="2"><span class="GlobalText">Realistic</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="4"><span class="GlobalText">Real-world</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="8"><span class="GlobalText">Humor</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="16"><span class="GlobalText">Classical</span></td>
+											</tr>
+											<tr>
+												<td colspan="3">
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="32"><span class="GlobalText">Medieval</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="64"><span class="GlobalText">19th Century</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="128"><span class="GlobalText">Modern</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="256"><span class="GlobalText">Futurist</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="512"><span class="GlobalText">Asian</span></td>
+											</tr>
+											<tr>
+												<td colspan="3">
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="1024"><span class="GlobalText">N. European</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="2048"><span class="GlobalText">N. American</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="4096"><span class="GlobalText">Mediterranean</span>&nbsp;&nbsp;
+													<INPUT TYPE=CHECKBOX NAME=Building_style[] VALUE="8192"><span class="GlobalText">Other</span></td>
+											</tr>
+											<tr><!-- spacer row -->
+												<td colspan="3"><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"><hr align="center" width="90%" size="1" noshade><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"></td>
+											</tr>
+											<!-- Height -->
+											<tr>
+												<td><img src="images/global/height.gif" width=18 height=17 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Height</span></td>
+												<td><img src="images/global/volume.gif" width=14 height=14 border=0 align="absmiddle" alt=""><img src="../../../images/global/onepixel.gif" width="5" height="1" border="0"><span class="RedSearchHeader">Volume</span></td>
+												<td><img src="../../../images/global/onepixel.gif" width="100" height="1" border="0"></td>
+											</tr>
+											<tr>
+												<td>
+													<input type="radio" name=Building_height value=0 checked><span class="GlobalText">All</span><br>
+													<INPUT TYPE=RADIO NAME=Building_height VALUE=1><span class="GlobalText">Tall</span><br>
+													<INPUT TYPE=RADIO NAME=Building_height VALUE=2><span class="GlobalText">Medium</span><br>
+													<INPUT TYPE=RADIO NAME=Building_height VALUE=3><span class="GlobalText">Short</span></td>
+												<td>
+													<input type="radio" name=Building_volume value=0 checked><span class="GlobalText">All</span><br>
+													<INPUT TYPE=RADIO NAME=Building_volume VALUE=1><span class="GlobalText">Large</span><br>
+													<INPUT TYPE=RADIO NAME=Building_volume VALUE=2><span class="GlobalText">Medium</span><br>
+													<INPUT TYPE=RADIO NAME=Building_volume VALUE=3><span class="GlobalText">Small</span></td>
+												<td><img src="../../../images/global/onepixel.gif" width="100" height="1" border="0"></td>
+											</tr>
+											<tr><!-- spacer row -->
+												<td colspan="3"><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"><hr align="center" width="90%" size="1" noshade><img src="../../../images/global/onepixel.gif" width="1" height="15" border="0"></td>
+											</tr>
+											<tr>
+												<td><center><a href='javascript:Search();' onmouseover='changeImages("searchBtn", "../../images/local/searchroll.gif");' 
+													onmouseout='changeImages("searchBtn", "../../images/local/searchoff.gif");'><img src="../../images/local/searchoff.gif" width="166" height="45" alt="Search" name="searchBtn" border="0"></a></center></td>
+											</tr>  
+										</table>
+										<!-- END SEARCH FORM -->
+									</td>
+								</tr>
+							</table><!-- end content sub table -->
+						</td>
+					</tr>
+				</table><!-- end content layout table -->
+			</td>
+		</tr>
+	</table><!-- end master table -->
+	<SCRIPT language="Javascript">
+		writeCopyright("basic", 2);
+	</SCRIPT>
+
+</BODY>
+</HTML>
