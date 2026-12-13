@@ -1,0 +1,427 @@
+	
+	<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+	<HTML>
+	<HEAD>
+		<TITLE>Buildings Power Search</TITLE>
+	
+	
+		<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+		<META HTTP-EQUIV="Expires" CONTENT="0">
+	
+		<script language="JavaScript" src="../scdefs.js"></script>
+		<script language="JavaScript" src="../sniff.js"></script>
+		<script>
+		function Download(userid, contentid, contenttype, targeturl)
+		{
+			if (is_nav4)
+	//			window.location = "verify-ns.phtml?targeturl=" + escape("startdownload.phtml?userid=" + userid + "&contentid=" + contentid + "&contenttype=" + contenttype + "&targeturl2=" + escape(window.location));
+				window.location = "verify-ns.phtml?targeturl=" + escape("startdownload.phtml?userid=" + userid + "&contentid=" + contentid + "&contenttype=" + contenttype + "&targeturl2=" + escape(targeturl));
+			else if (is_ie4up)
+	//			window.location = "verify-ie.phtml?targeturl=" + escape("startdownload.phtml?userid=" + userid + "&contentid=" + contentid + "&contenttype=" + contenttype + "&targeturl2=" + escape(window.location));
+				window.location = "verify-ie.phtml?targeturl=" + escape("startdownload.phtml?userid=" + userid + "&contentid=" + contentid + "&contenttype=" + contenttype + "&targeturl2=" + escape(targeturl));
+			else
+				// LT 2
+				alert("Your browser is not supported. Please use the latest version of Internet Explorer or Netscape 4.x");
+			
+		}
+		</script>
+	
+		<link rel="stylesheet" href="../../mainstyle.css">
+		<SCRIPT SRC="../../code/copyright.js" LANGUAGE="JavaScript"></SCRIPT>
+		<SCRIPT SRC="../../code/sharednav.js" LANGUAGE="JavaScript"></SCRIPT>
+	
+		<SCRIPT LANGUAGE="JavaScript">
+			function Search(query)
+			{
+				switch (query)
+				{
+					case 'findacity':
+						window.location = '../cities/index.phtml';
+						break;
+					case 'findabuilding':
+						window.location = '../buildings/index.phtml';
+						break;
+					case 'findascenario':
+						window.location = '../scenarios/index.phtml';
+						break;
+					default:
+						window.location = '../home/mainreg.phtml';
+						break;
+				}
+			}
+		</SCRIPT>
+	
+		<SCRIPT LANGUAGE="JavaScript">
+			// change the image xsImageName to the xsImageSrc
+			function changeImages(xsImageName, xsImageSrc) {
+				if (document.images && (preloadFlag == true)) {
+					document.images[xsImageName].src = xsImageSrc;
+				}
+			}
+	
+			// declares a new image
+			function newImage(xsSrc) {
+				if (document.images) {
+					voTheImage = new Image();
+					voTheImage.src = xsSrc;
+					return voTheImage;
+				}
+			}
+	
+			var preloadFlag = false;
+			function preloadRollImages() {
+				if (document.images) {
+					// these variables never get used - just used for preloading
+					newImage("../images/local/searchroll.gif");
+					preloadFlag		 = true;
+				}
+			}
+		</SCRIPT>
+	
+	</HEAD>
+	<BODY BGCOLOR="white" onload='setLeftNav("exchange", 1);preloadRollImages();'>
+	
+	
+		
+	
+	
+		<!-- the master table (4 rows x 1 col) -->
+		<table width="600" border="0" cellspacing="0" cellpadding="0">
+	
+			<!------------------------------ ROW 1 (Banner) -------------------------------------->
+		
+			<!-- Begin banner row-->
+			<tr>
+							<td colspan="3" align="center">
+					<table width="496" border="0" cellpadding="0" cellspacing="0">
+									<tr>
+										<td colspan="3"><img src="/us/images/global/bannertop.gif" border="0" alt=""></td>
+											</tr>
+												<tr>
+													<td width="18"><img src="/us/images/global/bannerleft.gif" border="0" alt=""></td>
+														<td>
+															<script language="JavaScript1.1" src="/images_common/bannerad_1of2.js"></script>
+														</td>
+														<td width="10"><img src="/us/images/global/bannerright.gif" border="0" alt=""></td>
+											</tr>
+										<tr>
+									<td colspan="3"><img src="/us/images/global/bannerbottom.gif" border="0" alt=""></td>
+							</tr>
+					</table>
+				</td>
+			</tr>
+			<!-- End banner row -->
+	
+			<!------------------------------ ROW 2 (Spacer) -------------------------------------->
+	
+			<tr>
+				<td>&nbsp;</td>
+			</tr>
+	
+			<!------------------------------ ROW 3 (Content) -------------------------------------->
+	
+			<tr>
+				<td valign="top"><!---------------- content layout table, 2 rows x 3 cols ---------------->
+					<table border="0" cellpadding="0" cellspacing="0">
+						<tr>
+							<td colspan="2"><!-- header image --><img src="images/local/resultsheader.gif" width="566" height="24" alt="Buildings Power Search" border="0"></td>
+						</tr>
+						<tr>
+							<td valign="top"><!-- vertical line --><img src="../../images/global/longthickline.gif" width="2" height="255"></td>
+							<td valign="top">
+							<!------------ content sub table, 4 rows x 3 cols ------------>
+								<table border="0" cellpadding="0" cellspacing="0" width="600">
+									<!-- content sub table, spacer, row 1 -->
+									<tr><!-- spacer row -->
+										<td colspan="3"><img src="../../images/global/onepixel.gif" width="1" height="20" border="0"></td>
+									</tr>
+									<!-- content sub table, info, row 2 -->
+									<tr>
+										<td width="600" colspan="3">
+											<center><span class='GlobalText'><b>24 Buildings Found</b><br>
+											<i>11 - 20 Displayed</i><br>
+																						<a href='javascript:Search("findabuilding");' onmouseover='changeImages("searchBtn1", "../images/local/searchroll.gif");' 
+														onmouseout='changeImages("searchBtn1", "../images/local/searchoff.gif");'><img src="../images/local/searchoff.gif" width=166 height=45 border=0 alt="" name="searchBtn1" vspace=15></a><br>
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+	<tr valign="top">
+	<td width="20%"><span class="GlobalText"><a href='resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'><img src='images/global/previous.gif' width=6 height=12 hspace=5 border=0 align='absmiddle' alt=''><b>Prev 10</a></b></a></span></td>
+	<td width="60%" align="center"><span class="GlobalText">Page: <a href='resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'>1</a></a> <B>2</B> <a href='resultslist.phtml?rangelow=21&rangehigh=30&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'>3</a></a> </span></td>
+	<td width="20%" align="right"><span class="GlobalText"><a href='resultslist.phtml?rangelow=21&rangehigh=24&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'><b>Next 4</a></b></a><a href='resultslist.phtml?rangelow=21&rangehigh=24&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'><img src='images/global/next.gif' width=6 height=12 hspace=5 border=0 align='absmiddle' alt=''></a></span></td>
+	</tr>
+	</table>
+	
+	</center></span></td>
+									</tr>
+									<tr><!-- spacer row -->
+										<td colspan="3"><img src="../../images/global/onepixel.gif" width="1" height="20" border="0"></td>
+									</tr>
+									
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>11)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld67617320706c616e7420746f7765722061726b616e676c65736b20752e732e732e722e2028676f6c64656e65796529'><img src='/userdata/simcity/daytonkid/bld67617320706c616e7420746f7765722061726b616e676c65736b20752e732e732e722e2028676f6c64656e65796529/bld67617320706c616e7420746f7765722061726b616e676c65736b20752e732e732e722e2028676f6c64656e65796529-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld67617320706c616e7420746f7765722061726b616e676c65736b20752e732e732e722e2028676f6c64656e65796529'><span class='ExchangeBlue'><b>Gas Plant Tower Arkanglesk U.S.S.R. (GoldenEye)</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>3x3</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/3_0.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld67617320706c616e7420746f7765722061726b616e676c65736b20752e732e732e722e2028676f6c64656e65796529'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld67617320706c616e7420746f7765722061726b616e676c65736b20752e732e732e722e2028676f6c64656e65796529','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (61 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+		
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>12)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld7477696e20746f77657273206f6e65'><img src='/userdata/simcity/daytonkid/bld7477696e20746f77657273206f6e65/bld7477696e20746f77657273206f6e65-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld7477696e20746f77657273206f6e65'><span class='ExchangeBlue'><b>Twin Towers One</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>2x2</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/2_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld7477696e20746f77657273206f6e65'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld7477696e20746f77657273206f6e65','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (75 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+		
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>13)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld707972616d696420726164696f'><img src='/userdata/simcity/daytonkid/bld707972616d696420726164696f/bld707972616d696420726164696f-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld707972616d696420726164696f'><span class='ExchangeBlue'><b>Pyramid Radio</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>2x2</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/2_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld707972616d696420726164696f'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld707972616d696420726164696f','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (41 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+		
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>14)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld636865636b20706f696e74206265747765656e206d6963686967616e20616e642063616e616461'><img src='/userdata/simcity/daytonkid/bld636865636b20706f696e74206265747765656e206d6963686967616e20616e642063616e616461/bld636865636b20706f696e74206265747765656e206d6963686967616e20616e642063616e616461-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld636865636b20706f696e74206265747765656e206d6963686967616e20616e642063616e616461'><span class='ExchangeBlue'><b>Check Point between Michigan and Canada</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>2x2</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/2_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld636865636b20706f696e74206265747765656e206d6963686967616e20616e642063616e616461'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld636865636b20706f696e74206265747765656e206d6963686967616e20616e642063616e616461','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (52 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+		
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>15)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld686f6c6c6f7720686f73706974616c'><img src='/userdata/simcity/daytonkid/bld686f6c6c6f7720686f73706974616c/bld686f6c6c6f7720686f73706974616c-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld686f6c6c6f7720686f73706974616c'><span class='ExchangeBlue'><b>Hollow Hospital</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>1x1</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/2_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld686f6c6c6f7720686f73706974616c'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld686f6c6c6f7720686f73706974616c','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (74 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+		
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>16)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld6f6c642063686577696e672067756d20666163746f7279'><img src='/userdata/simcity/daytonkid/bld6f6c642063686577696e672067756d20666163746f7279/bld6f6c642063686577696e672067756d20666163746f7279-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld6f6c642063686577696e672067756d20666163746f7279'><span class='ExchangeBlue'><b>Old Chewing Gum Factory</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>1x1</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/3_0.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld6f6c642063686577696e672067756d20666163746f7279'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld6f6c642063686577696e672067756d20666163746f7279','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (60 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+		
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>17)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld7761746572207061726b'><img src='/userdata/simcity/daytonkid/bld7761746572207061726b/bld7761746572207061726b-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld7761746572207061726b'><span class='ExchangeBlue'><b>Water Park</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>4x4</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/2_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld7761746572207061726b'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld7761746572207061726b','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (67 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+		
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>18)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld756e66696e6973686564206275696c64696e67'><img src='/userdata/simcity/daytonkid/bld756e66696e6973686564206275696c64696e67/bld756e66696e6973686564206275696c64696e67-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld756e66696e6973686564206275696c64696e67'><span class='ExchangeBlue'><b>Unfinished Building</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>1x1</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/2_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld756e66696e6973686564206275696c64696e67'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld756e66696e6973686564206275696c64696e67','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (50 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+		
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>19)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld617a746563207374657020707972696d6964'><img src='/userdata/simcity/daytonkid/bld617a746563207374657020707972696d6964/bld617a746563207374657020707972696d6964-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld617a746563207374657020707972696d6964'><span class='ExchangeBlue'><b>Aztec Step Pyrimid</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>2x2</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/2_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld617a746563207374657020707972696d6964'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld617a746563207374657020707972696d6964','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (41 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+		
+		<tr><!-- Building Result -->
+			<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>20)</b></span></td>
+			<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=daytonkid&contentid=bld656779707469616e20707972616d6964'><img src='/userdata/simcity/daytonkid/bld656779707469616e20707972616d6964/bld656779707469616e20707972616d6964-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+			<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+				<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+					<tr>
+						<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=daytonkid&contentid=bld656779707469616e20707972616d6964'><span class='ExchangeBlue'><b>Egyptian Pyramid</b></span></a></td>
+					</tr>
+					<tr>
+						<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=daytonkid><span class='ExchangeBlue'>daytonkid</span></a></td>
+						<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>2x2</b></span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+						<img src='images/global/2_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+						<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=daytonkid&contentid=bld656779707469616e20707972616d6964'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+						<a href="javascript:Download('daytonkid','bld656779707469616e20707972616d6964','bld','resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&formsearch=true&formsearch=true&f18=daytonkid&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (35 kb)</span></a></td>
+					</tr>
+					<tr>
+						<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+					</tr>
+				</table></td>
+		</tr><!-- End Building Result -->
+											<tr><!-- spacer row -->
+										<td colspan="3"><img src="../../images/global/onepixel.gif" width="1" height="20" border="0"></td>
+									</tr>
+									<tr>
+										<td width="600" colspan="3">
+	<center><span class="GlobalText">									
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+	<tr valign="top">
+	<td width="20%"><span class="GlobalText"><a href='resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'><img src='images/global/previous.gif' width=6 height=12 hspace=5 border=0 align='absmiddle' alt=''><b>Prev 10</a></b></a></span></td>
+	<td width="60%" align="center"><span class="GlobalText">Page: <a href='resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'>1</a></a> <B>2</B> <a href='resultslist.phtml?rangelow=21&rangehigh=30&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'>3</a></a> </span></td>
+	<td width="20%" align="right"><span class="GlobalText"><a href='resultslist.phtml?rangelow=21&rangehigh=24&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'><b>Next 4</a></b></a><a href='resultslist.phtml?rangelow=21&rangehigh=24&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=daytonkid'><img src='images/global/next.gif' width=6 height=12 hspace=5 border=0 align='absmiddle' alt=''></a></span></td>
+	</tr>
+	</table>
+	</span><br>										
+											<a href='javascript:Search("findabuilding");' onmouseover='changeImages("searchBtn", "../images/local/searchroll.gif");' 
+														onmouseout='changeImages("searchBtn", "../images/local/searchoff.gif");'><img src="../images/local/searchoff.gif" width=166 height=45 border=0 alt="" name="searchBtn" vspace=15></a></center></td>
+									</tr>
+								</table><!-- end content sub table --></td>
+						</tr>
+					</table><!-- end content layout table --></td>
+			</tr>
+		</table><!-- end master table -->
+		<SCRIPT language="Javascript">
+			writeCopyright("privacy", 1);
+		</SCRIPT>
+	
+		<script language="JavaScript1.1" src="/images_common/bannerad_2of2.js"></script>
+</body>
+	</HTML>
+	

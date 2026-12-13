@@ -1,0 +1,182 @@
+
+<html>
+<head>
+	<!-- LT 1 -->
+	<title>Choose Building Style and Type</title>
+<LINK REL=StyleSheet HREF='../stylesheet.css' type='text/css'>
+
+<script language="JavaScript" src="../sniff.js"></script>
+
+<script>
+
+function GetDirFromFilePath(folderName)
+{
+	var nNumChars = folderName.length;
+
+	if (nNumChars <= 3)
+		return folderName;
+
+	while (nNumChars > 3 && folderName.charAt(nNumChars-1) != '\\' && folderName.charAt(nNumChars-1) != '/')
+	{
+		nNumChars-=1;
+	}
+
+	return folderName.substr(0, nNumChars);
+}
+
+function GetFileFromFilePath(folderName)
+{
+	var nNumChars = folderName.length;
+
+	if (nNumChars <= 3)
+		return folderName;
+
+	// Skip the ending slash
+	nNumChars-=1;
+
+	while (nNumChars > 3 && folderName.charAt(nNumChars-1) != '\\' && folderName.charAt(nNumChars-1) != '/')
+	{
+		nNumChars-=1;
+	}
+
+	return folderName.substr(nNumChars, folderName.length);
+}
+
+function ShowThumbnail()
+{
+
+	var thumbpath;
+
+    if (is_ie4up)
+    {
+	pubPath = GetDirFromFilePath(unescape(''));pubSubject = GetFileFromFilePath(unescape(''));pubFile = unescape('');
+		document.MaxisPublish.SetProduct("sc3ku")
+		document.MaxisPublish.SetLocalPath(pubPath);
+		document.MaxisPublish.ScanFile(pubSubject);
+		thumbpath = document.MaxisPublish.GetGameDataDir() + document.MaxisPublish.GetThumbnailFilename();
+		
+		document.thumb.src = thumbpath;
+		
+	}
+
+	
+	
+}
+
+function publish()
+{
+	var totalstyle = 0;
+
+	var checked;
+	
+	for (i = 0; i < 14; i++)
+	{
+		eval ("checked = document.buildingform.buildingstyle" + i + ".checked;");
+		if (checked)
+			totalstyle |= (1 << i);
+	}
+	
+	var type = 0;
+	
+	for (var i=0; i < document.buildingform.buildingtype.length; i++)
+	{
+		if (document.buildingform.buildingtype[i].checked)
+			type = document.buildingform.buildingtype[i].value;
+	}
+
+	url = "checkexists.phtml?filepath=&contentname=&buildingstyle=" + totalstyle + "&buildingtype=" + type;
+	uploadwin = popWindow(url, "UploadWindow", "width=400,height=300,resizable=0,scrollbars=0,status=0,toolbar=0", "content");
+
+}
+
+function popWindow(URL, winName, winProps, thisWin)
+{
+
+	var newwin = open(URL, winName, winProps);
+	if (newwin.opener == null)
+		newwin.opener = window;
+	newwin.opener.name = thisWin;
+	return newwin;
+
+}
+
+
+</script>
+</head>
+
+<body onload='ShowThumbnail()'>
+
+<!-- the pub tool, both IE and NS -->
+<object id="MaxisPublish" name="MaxisPublish"
+	classid="clsid:E344ADA2-75B6-4E7E-B221-0A04FD5B0165"
+	CODEBASE="../MaxisPublishX.cab#Version=1,1,0,20"
+	border="0"
+	width="1" height="1">
+	<embed type = application/x-maxispublish name="MaxisPublish"
+		WIDTH = 10
+		HEIGHT = 10>
+	</embed>
+</object>
+
+<script>
+if (is_ie4up)
+	document.write("<img name='thumb' width=50 height=50 ALIGN=middle>");
+
+document.write(unescape(''));
+</script>
+<hr>
+
+<br>
+<form name="buildingform">
+
+<table width=500px>
+<tr>
+<td width=50% valign=top>
+<span class=DocText>
+<!-- LT 2 -->
+<span style="color:red">Please select one or more Building Styles:</span><br>
+<!-- LT 3 -->
+<input type='checkbox' name=buildingstyle0 value=0>Fantasy<br>
+<!-- LT 4 -->
+<input type='checkbox' name=buildingstyle1 value=0>Realistic<br>
+<!-- LT 5 -->
+<input type='checkbox' name=buildingstyle2 value=0>Real-world<br>
+<!-- LT 6 -->
+<input type='checkbox' name=buildingstyle3 value=0>Humor<br>
+<!-- LT 7 -->
+<input type='checkbox' name=buildingstyle4 value=0>Classical<br>
+<!-- LT 8 -->
+<input type='checkbox' name=buildingstyle5 value=0>Medieval<br>
+<!-- LT 9 -->
+<input type='checkbox' name=buildingstyle6 value=0>19th Century<br>
+<!-- LT 10 -->
+<input type='checkbox' name=buildingstyle7 value=0>Modern<br>
+<!-- LT 11 -->
+<input type='checkbox' name=buildingstyle8 value=0>Futurist<br>
+<!-- LT 12 -->
+<input type='checkbox' name=buildingstyle9 value=0>Asian<br>
+<!-- LT 13 -->
+<input type='checkbox' name=buildingstyle10 value=0>N. European<br>
+<!-- LT 14 -->
+<input type='checkbox' name=buildingstyle11 value=0>N. American<br>
+<!-- LT 15 -->
+<input type='checkbox' name=buildingstyle12 value=0>Mediterranean<br>
+<!-- LT 16 -->
+<input type='checkbox' name=buildingstyle13 value=0>Other<br>
+</span></td>
+<td width=50% valign=top><span class=DocText>
+<!-- LT 17 -->
+<span style="color:red">Please select a Building Type:</span><br>
+
+</span></td>
+</tr>
+</table>
+</form>
+
+<!-- LT 18 -->
+<a href="javascript:publish()">Next</a><br>
+<!-- LT 19 -->
+<!--<a href="#">Back</a>-->
+
+</body>
+</html>

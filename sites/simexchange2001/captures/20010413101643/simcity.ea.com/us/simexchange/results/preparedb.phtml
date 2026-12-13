@@ -1,0 +1,219 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<!--LT 1 -->
+	<title>Processing</title>
+<LINK REL=StyleSheet HREF='../stylesheet.css' TYPE='text/css'>
+
+<script language="JavaScript" src="../scdefs.js"></script>
+
+<script>
+
+var bProceedOk = 0;
+
+function CheckClose()
+{
+	if (!bProceedOk)
+	{
+		opener.document.location = "error.phtml?filename=" + escape(pubSubject);
+		self.close();
+	}
+
+}
+
+function ScanFile(fileName, filePath)
+{
+	filePath = unescape(filePath);
+	document.MaxisPublish.SetProduct("sc3ku");
+	document.MaxisPublish.SetLocalPath(filePath);
+	document.MaxisPublish.ScanFile(fileName);
+
+	var content = "";
+		
+	var extension = fileName.substr(fileName.length - 3);
+	extension = extension.toLowerCase();
+	
+	if (extension == "sc3")
+	{
+		// CITY File
+		document.citypubdata.cityname.value = document.MaxisPublish.GetContentField(kCITYNAME);
+		document.citypubdata.mayorname.value = document.MaxisPublish.GetContentField(kMAYORNAME);
+		document.citypubdata.funds.value = document.MaxisPublish.GetContentField(kFUNDS);
+		document.citypubdata.population.value = document.MaxisPublish.GetContentField(kPOPULATION);
+		document.citypubdata.buildingset.value = document.MaxisPublish.GetContentField(kBUILDING_SET);
+		document.citypubdata.treeset.value = document.MaxisPublish.GetContentField(kTREE_SET);
+		document.citypubdata.landscapeset.value = document.MaxisPublish.GetContentField(kLANDSCAPE_SET);
+		document.citypubdata.approvalrating.value = document.MaxisPublish.GetContentField(kAPPROVALRATING);
+		document.citypubdata.tilesize.value = document.MaxisPublish.GetContentField(kTILESIZE);
+		document.citypubdata.education.value = document.MaxisPublish.GetContentField(kEDUCATION);
+		document.citypubdata.health.value = document.MaxisPublish.GetContentField(kHEALTH);
+		document.citypubdata.languageid.value = document.MaxisPublish.GetContentField(kLANGUAGE_ID);
+		document.citypubdata.description.value = document.MaxisPublish.GetContentField(kDESCRIPTION);
+		document.citypubdata.numcustombuildings.value = document.MaxisPublish.GetContentField(kNUM_CUSTOM_BLDGS);
+		document.citypubdata.custombuildinglist.value = document.MaxisPublish.GetContentField(kCUSTOM_BLGD_GUID_LIST);
+		document.citypubdata.crime.value = document.MaxisPublish.GetContentField(kCRIME);
+		document.citypubdata.pollution.value = document.MaxisPublish.GetContentField(kPOLLUTION);
+		document.citypubdata.landvalue.value = document.MaxisPublish.GetContentField(kLANDVALUE);
+		document.citypubdata.unemployment.value = document.MaxisPublish.GetContentField(kUNEMPLOYMENT);
+		document.citypubdata.traffic.value = document.MaxisPublish.GetContentField(kTRAFFIC);
+		document.citypubdata.citydate.value = document.MaxisPublish.GetContentField(kCITYDATE);
+		document.citypubdata.gameversion.value = document.MaxisPublish.GetContentField(kGAME_VERSION);
+		document.citypubdata.cheats.value = document.MaxisPublish.GetContentField(kCHEATS);
+		document.citypubdata.filename.value = document.MaxisPublish.GetContentField(kCITYFILENAME);
+		document.citypubdata.filesize.value = document.MaxisPublish.GetContentField(kCITYFILESIZE);
+		bProceedOk = 1;
+		document.citypubdata.submit();
+	}
+	else if (extension == "bld")
+	{
+		// BUILDING File
+		document.buildingpubdata.buildingname.value = document.MaxisPublish.GetContentField(kBAT_BUILDINGNAME);
+		document.buildingpubdata.architect.value = document.MaxisPublish.GetContentField(kBAT_ARCHITECTNAME);
+		document.buildingpubdata.description.value = document.MaxisPublish.GetContentField(kBAT_DESCRIPTION);
+		document.buildingpubdata.tilesize.value = document.MaxisPublish.GetContentField(kBAT_TILESIZE);
+		document.buildingpubdata.height.value = document.MaxisPublish.GetContentField(kBAT_HEIGHT);
+		document.buildingpubdata.volume.value = document.MaxisPublish.GetContentField(kBAT_VOLUME);
+		document.buildingpubdata.guid.value = document.MaxisPublish.GetContentField(kBAT_GUID);
+		document.buildingpubdata.filename.value = document.MaxisPublish.GetContentField(kBAT_FILENAME);
+		document.buildingpubdata.filesize.value = document.MaxisPublish.GetContentField(kBAT_FILESIZE);
+		document.buildingpubdata.buildingstyle.value = '';
+		document.buildingpubdata.buildingtype.value = '';
+		bProceedOk = 1;
+		document.buildingpubdata.submit();
+	}
+	else if (extension == "scn" || extension == "snr")
+	{
+		// SCENARIO File
+		document.scenariopubdata.scenarioname.value = document.MaxisPublish.GetContentField(kSNR_NAME);
+		document.scenariopubdata.author.value = document.MaxisPublish.GetContentField(kSNR_AUTHOR);
+		document.scenariopubdata.type.value = document.MaxisPublish.GetContentField(kSNR_TYPE);
+		document.scenariopubdata.difficulty.value = document.MaxisPublish.GetContentField(kSNR_LEVELOFDIFFICULTY);
+		document.scenariopubdata.description.value = document.MaxisPublish.GetContentField(kSNR_DESCRIPTION);
+		document.scenariopubdata.numcustombuildings.value = document.MaxisPublish.GetContentField(kNUM_CUSTOM_BLDGS);
+		document.scenariopubdata.custombuildinglist.value = document.MaxisPublish.GetContentField(kCUSTOM_BLGD_GUID_LIST);
+		document.scenariopubdata.filename.value = document.MaxisPublish.GetContentField(kSNR_FILENAME);
+		document.scenariopubdata.filesize.value = document.MaxisPublish.GetContentField(kSNR_FILESIZE);
+		bProceedOk = 1;
+		document.scenariopubdata.submit();
+	}
+}
+
+function GetDirFromFilePath(folderName)
+{
+	var nNumChars = folderName.length;
+
+	if (nNumChars <= 3)
+		return folderName;
+
+	while (nNumChars > 3 && folderName.charAt(nNumChars-1) != '\\' && folderName.charAt(nNumChars-1) != '/')
+	{
+		nNumChars-=1;
+	}
+
+	return folderName.substr(0, nNumChars);
+}
+
+function GetFileFromFilePath(folderName)
+{
+	var nNumChars = folderName.length;
+
+	if (nNumChars <= 3)
+		return folderName;
+
+	// Skip the ending slash
+	nNumChars-=1;
+
+	while (nNumChars > 3 && folderName.charAt(nNumChars-1) != '\\' && folderName.charAt(nNumChars-1) != '/')
+	{
+		nNumChars-=1;
+	}
+
+	return folderName.substr(nNumChars, folderName.length);
+}
+
+function GetPubData()
+{
+
+	pubPath = GetDirFromFilePath(unescape(''));pubSubject = GetFileFromFilePath(unescape(''));
+	ScanFile(pubSubject, pubPath);
+
+}
+
+</script>
+</head>
+
+<body onload="GetPubData()" onunload="CheckClose()">
+
+<!-- the pub tool, both IE and NS -->
+<object id="MaxisPublish" name="MaxisPublish"
+	classid="clsid:E344ADA2-75B6-4E7E-B221-0A04FD5B0165"
+	CODEBASE="../MaxisPublishX.cab#Version=1,1,0,20"
+	border="0"
+	width="1" height="1">
+	<embed type = application/x-maxispublish name="MaxisPublish"
+		WIDTH = 10
+		HEIGHT = 10>
+	</embed>
+</object>
+
+Almost done ...
+
+<form action="updatedb.phtml" method="post" name="citypubdata">
+<input type="hidden" name="cityname" value="">
+<input type="hidden" name="mayorname" value="">
+<input type="hidden" name="funds" value="">
+<input type="hidden" name="population" value="">
+<input type="hidden" name="buildingset" value="">
+<input type="hidden" name="treeset" value="">
+<input type="hidden" name="landscapeset" value="">
+<input type="hidden" name="approvalrating" value="">
+<input type="hidden" name="tilesize" value="">
+<input type="hidden" name="education" value="">
+<input type="hidden" name="health" value="">
+<input type="hidden" name="languageid" value="">
+<input type="hidden" name="description" value="">
+<input type="hidden" name="numcustombuildings" value="">
+<input type="hidden" name="custombuildinglist" value="">
+<input type="hidden" name="crime" value="">
+<input type="hidden" name="pollution" value="">
+<input type="hidden" name="landvalue" value="">
+<input type="hidden" name="unemployment" value="">
+<input type="hidden" name="traffic" value="">
+<input type="hidden" name="citydate" value="">
+<input type="hidden" name="gameversion" value="">
+<input type="hidden" name="cheats" value="">
+<input type="hidden" name="filename" value="">
+<input type="hidden" name="filesize" value="">
+</form>
+
+<form action="updatedb.phtml" method="post" name="buildingpubdata">
+<input type="hidden" name="buildingname" value="">
+<input type="hidden" name="architect" value="">
+<input type="hidden" name="description" value="">
+<input type="hidden" name="tilesize" value="">
+<input type="hidden" name="height" value="">
+<input type="hidden" name="volume" value="">
+<input type="hidden" name="guid" value="">
+<input type="hidden" name="filename" value="">
+<input type="hidden" name="filesize" value="">
+<input type="hidden" name="buildingstyle" value="">
+<input type="hidden" name="buildingtype" value="">
+</form>
+
+<form action="updatedb.phtml" method="post" name="scenariopubdata">
+<input type="hidden" name="scenarioname" value="">
+<input type="hidden" name="author" value="">
+<input type="hidden" name="type" value="">
+<input type="hidden" name="difficulty" value="">
+<input type="hidden" name="description" value="">
+<input type="hidden" name="numcustombuildings" value="">
+<input type="hidden" name="custombuildinglist" value="">
+<input type="hidden" name="filename" value="">
+<input type="hidden" name="filesize" value="">
+</form>
+
+
+</body>
+</html>

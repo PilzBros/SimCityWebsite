@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<!-- LT 1 -->
+	<title>Preparing Upload...</title>
+
+<LINK REL=StyleSheet HREF='../stylesheet.css' TYPE='text/css'>
+<script language="JavaScript" src="../sniff.js"></script>
+
+<script>
+
+var bProceedOk = 0;
+
+function CheckClose()
+{
+	if (!bProceedOk)
+	{
+		opener.document.location = "error.phtml?filename=" + escape(pubSubject);
+		self.close();
+	}
+
+}
+
+
+function NextPage()
+{
+	bProceedOk = 1;
+
+window.location = 'checkexists2.phtml?filepath=&contentname=&buildingstyle=0&buildingtype=0';
+}
+
+function start()
+{
+//if (is_nav4)
+//{
+//	alert("Sorry, there are too many bugs in the Netscape plugin to allow publishing right now. Please continue testing with IE 4 and IE 5. Thanks.");
+//	opener.document.location = "mycontent.phtml";
+//	self.close();
+//}
+//else if (is_ie4up)
+//{
+	opener.document.location = "processing.phtml";
+	NextPage();
+//}
+//else
+//	alert("Your browser is not supported");
+}
+
+</script>
+	
+
+</head>
+
+<body onload="start()" onunload='CheckClose()'>
+
+<center>
+<!-- LT 1 -->
+Preparing Upload ...
+</center>
+
+</body>
+</html>

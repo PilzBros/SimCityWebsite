@@ -1,0 +1,412 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD>
+	<TITLE>Buildings Power Search</TITLE>
+
+
+	<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+	<META HTTP-EQUIV="Expires" CONTENT="0">
+
+	<script language="JavaScript" src="../scdefs.js"></script>
+	<script language="JavaScript" src="../sniff.js"></script>
+	<script>
+	function Download(userid, contentid, contenttype, targeturl)
+	{
+		if (is_nav4)
+//			window.location = "verify-ns.phtml?targeturl=" + escape("startdownload.phtml?userid=" + userid + "&contentid=" + contentid + "&contenttype=" + contenttype + "&targeturl2=" + escape(window.location));
+			window.location = "verify-ns.phtml?targeturl=" + escape("startdownload.phtml?userid=" + userid + "&contentid=" + contentid + "&contenttype=" + contenttype + "&targeturl2=" + escape(targeturl));
+		else if (is_ie4up)
+//			window.location = "verify-ie.phtml?targeturl=" + escape("startdownload.phtml?userid=" + userid + "&contentid=" + contentid + "&contenttype=" + contenttype + "&targeturl2=" + escape(window.location));
+			window.location = "verify-ie.phtml?targeturl=" + escape("startdownload.phtml?userid=" + userid + "&contentid=" + contentid + "&contenttype=" + contenttype + "&targeturl2=" + escape(targeturl));
+		else
+			// LT 2
+			alert("Your browser is not supported. Please use the latest version of Internet Explorer or Netscape 4.x");
+		
+	}
+	</script>
+
+	<link rel="stylesheet" href="../../mainstyle.css">
+	<SCRIPT SRC="../../code/copyright.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../code/sharednav.js" LANGUAGE="JavaScript"></SCRIPT>
+	<SCRIPT SRC="../../code/banner.js" LANGUAGE="JavaScript"></SCRIPT>
+
+	<SCRIPT LANGUAGE="JavaScript">
+		function Search(query)
+		{
+			switch (query)
+			{
+				case 'findacity':
+					window.location = '../cities/index.phtml';
+					break;
+				case 'findabuilding':
+					window.location = '../buildings/index.phtml';
+					break;
+				case 'findascenario':
+					window.location = '../scenarios/index.phtml';
+					break;
+				default:
+					window.location = '../home/mainreg.phtml';
+					break;
+			}
+		}
+	</SCRIPT>
+
+	<SCRIPT LANGUAGE="JavaScript">
+		// change the image xsImageName to the xsImageSrc
+		function changeImages(xsImageName, xsImageSrc) {
+			if (document.images && (preloadFlag == true)) {
+				document.images[xsImageName].src = xsImageSrc;
+			}
+		}
+
+		// declares a new image
+		function newImage(xsSrc) {
+			if (document.images) {
+				voTheImage = new Image();
+				voTheImage.src = xsSrc;
+				return voTheImage;
+			}
+		}
+
+		var preloadFlag = false;
+		function preloadRollImages() {
+			if (document.images) {
+				// these variables never get used - just used for preloading
+				newImage("../images/local/searchroll.gif");
+				preloadFlag		 = true;
+			}
+		}
+	</SCRIPT>
+
+</HEAD>
+<BODY BGCOLOR="white" onload='setLeftNav("exchange", 1);preloadRollImages();'>
+
+
+
+
+
+	<!-- the master table (4 rows x 1 col) -->
+	<table width="600" border="0" cellspacing="0" cellpadding="0">
+
+		<!------------------------------ ROW 1 (Banner) -------------------------------------->
+	
+		<!-- Begin banner row-->
+		<tr>
+			<SCRIPT LANGUAGE="JavaScript">writeBannerHTML(1);</SCRIPT>
+		</tr>
+		<!-- End banner row -->
+
+		<!------------------------------ ROW 2 (Spacer) -------------------------------------->
+
+		<tr>
+			<td>&nbsp;</td>
+		</tr>
+
+		<!------------------------------ ROW 3 (Content) -------------------------------------->
+
+		<tr>
+			<td valign="top"><!---------------- content layout table, 2 rows x 3 cols ---------------->
+				<table border="0" cellpadding="0" cellspacing="0">
+					<tr>
+						<td colspan="2"><!-- header image --><img src="images/local/resultsheader.gif" width="566" height="24" alt="Buildings Power Search" border="0"></td>
+					</tr>
+					<tr>
+						<td valign="top"><!-- vertical line --><img src="../../images/global/longthickline.gif" width="2" height="255"></td>
+						<td valign="top">
+						<!------------ content sub table, 4 rows x 3 cols ------------>
+							<table border="0" cellpadding="0" cellspacing="0" width="600">
+								<!-- content sub table, spacer, row 1 -->
+								<tr><!-- spacer row -->
+									<td colspan="3"><img src="../../images/global/onepixel.gif" width="1" height="20" border="0"></td>
+								</tr>
+								<!-- content sub table, info, row 2 -->
+								<tr>
+									<td width="600" colspan="3">
+										<center><span class='GlobalText'><b>21 Buildings Found</b><br>
+										<i>1 - 10 Displayed</i><br>
+																				<a href='javascript:Search("findabuilding");' onmouseover='changeImages("searchBtn1", "../images/local/searchroll.gif");' 
+													onmouseout='changeImages("searchBtn1", "../images/local/searchoff.gif");'><img src="../images/local/searchoff.gif" width=166 height=45 border=0 alt="" name="searchBtn1" vspace=15></a><br>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr valign="top">
+<td width="20%"><span class="GlobalText"></span></td>
+<td width="60%" align="center"><span class="GlobalText">Page: <B>1</B> <a href='resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=echap'>2</a></a> <a href='resultslist.phtml?rangelow=21&rangehigh=30&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=echap'>3</a></a> </span></td>
+<td width="20%" align="right"><span class="GlobalText"><a href='resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=echap'><b>Next 10</a></b></a><a href='resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=echap'><img src='images/global/next.gif' width=6 height=12 hspace=5 border=0 align='absmiddle' alt=''></a></span></td>
+</tr>
+</table>
+
+</center></span></td>
+								</tr>
+								<tr><!-- spacer row -->
+									<td colspan="3"><img src="../../images/global/onepixel.gif" width="1" height="20" border="0"></td>
+								</tr>
+								
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>1)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld692e20736f61722070617263'><img src='/userdata/simcity/echap/bld692e20736f61722070617263/bld692e20736f61722070617263-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld692e20736f61722070617263'><span class='ExchangeBlue'><b>I. Soar Parc</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>3x3</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/3_0.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld692e20736f61722070617263'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld692e20736f61722070617263','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (187 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+	
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>2)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld6879617474206772616e74207061726b20686f74656c'><img src='/userdata/simcity/echap/bld6879617474206772616e74207061726b20686f74656c/bld6879617474206772616e74207061726b20686f74656c-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld6879617474206772616e74207061726b20686f74656c'><span class='ExchangeBlue'><b>Hyatt Grant Park Hotel</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>4x4</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/3_0.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld6879617474206772616e74207061726b20686f74656c'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld6879617474206772616e74207061726b20686f74656c','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (234 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+	
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>3)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld68696768207269736520636f6e646f6d696e69756d73'><img src='/userdata/simcity/echap/bld68696768207269736520636f6e646f6d696e69756d73/bld68696768207269736520636f6e646f6d696e69756d73-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld68696768207269736520636f6e646f6d696e69756d73'><span class='ExchangeBlue'><b>High Rise Condominiums</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>3x3</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/3_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld68696768207269736520636f6e646f6d696e69756d73'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld68696768207269736520636f6e646f6d696e69756d73','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (101 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+	
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>4)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld7468652073742e207265676973'><img src='/userdata/simcity/echap/bld7468652073742e207265676973/bld7468652073742e207265676973-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld7468652073742e207265676973'><span class='ExchangeBlue'><b>The St. Regis</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>3x3</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/3_0.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld7468652073742e207265676973'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld7468652073742e207265676973','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (170 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+	
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>5)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld73756d6d657220686f75736520696e6e'><img src='/userdata/simcity/echap/bld73756d6d657220686f75736520696e6e/bld73756d6d657220686f75736520696e6e-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld73756d6d657220686f75736520696e6e'><span class='ExchangeBlue'><b>Summer House Inn</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>4x4</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/3_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld73756d6d657220686f75736520696e6e'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld73756d6d657220686f75736520696e6e','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (379 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+	
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>6)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld77657374696e20656c206d697261646f72'><img src='/userdata/simcity/echap/bld77657374696e20656c206d697261646f72/bld77657374696e20656c206d697261646f72-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld77657374696e20656c206d697261646f72'><span class='ExchangeBlue'><b>Westin El Mirador</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>4x4</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/3_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld77657374696e20656c206d697261646f72'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld77657374696e20656c206d697261646f72','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (403 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+	
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>7)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld61726e6f207461706520616e6420636f6f6b696520636f2e20696e632e'><img src='/userdata/simcity/echap/bld61726e6f207461706520616e6420636f6f6b696520636f2e20696e632e/bld61726e6f207461706520616e6420636f6f6b696520636f2e20696e632e-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld61726e6f207461706520616e6420636f6f6b696520636f2e20696e632e'><span class='ExchangeBlue'><b>Arno Tape and Cookie Co. Inc.</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>3x3</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/2_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld61726e6f207461706520616e6420636f6f6b696520636f2e20696e632e'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld61726e6f207461706520616e6420636f6f6b696520636f2e20696e632e','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (74 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+	
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>8)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld65636f6e6f20696e6e'><img src='/userdata/simcity/echap/bld65636f6e6f20696e6e/bld65636f6e6f20696e6e-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld65636f6e6f20696e6e'><span class='ExchangeBlue'><b>Econo Inn</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>2x2</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/3_5.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld65636f6e6f20696e6e'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld65636f6e6f20696e6e','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (92 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+	
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>9)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld627573696e657373207061726b206f66666963652062756c64696e67'><img src='/userdata/simcity/echap/bld627573696e657373207061726b206f66666963652062756c64696e67/bld627573696e657373207061726b206f66666963652062756c64696e67-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld627573696e657373207061726b206f66666963652062756c64696e67'><span class='ExchangeBlue'><b>Business Park Office Bulding</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>3x3</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/3_0.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld627573696e657373207061726b206f66666963652062756c64696e67'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld627573696e657373207061726b206f66666963652062756c64696e67','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (112 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+	
+	<tr><!-- Building Result -->
+		<td width='20' align='right' valign='middle'><span class='GlobalText'><img src='../../images/global/onepixel.gif' width='20' height='1' border='0'><br><b>10)</b></span></td>
+		<td width='60' align='center' valign='middle'><A HREF='buildinginfo.phtml?userid=echap&contentid=bld636f75727479617264206279206d617272696f7474'><img src='/userdata/simcity/echap/bld636f75727479617264206279206d617272696f7474/bld636f75727479617264206279206d617272696f7474-thumb.jpg' width=50 height=50 border=0 alt='' hspace=5></a></td>
+		<td width='520' align='left' valign='middle'><img src='../../images/global/onepixel.gif' width='520' height='1' border='0'><br>
+			<table width='520' border='0' cellspacing='0' cellpadding='0' align='left'>
+				<tr>
+					<td colspan='2' bgcolor='#DDEEFF'>&nbsp;<a href='buildinginfo.phtml?userid=echap&contentid=bld636f75727479617264206279206d617272696f7474'><span class='ExchangeBlue'><b>Courtyard by Marriott</b></span></a></td>
+				</tr>
+				<tr>
+					<td width='425' align='left'><span class='GlobalText'>&nbsp;Created By:&nbsp;</span><a href=resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&repostquery=findabuilding&&formsearch=true&f18=echap><span class='ExchangeBlue'>echap</span></a></td>
+					<td width='95' align='left'><span class='GlobalText'>Tile Size:&nbsp;<b>4x4</b></span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>&nbsp;<span class='GlobalText'>Rating:&nbsp;</span>
+					<img src='images/global/3_0.gif' width=59 height=12 border=0 alt='' align='absmiddle'>
+					<img src='../../images/global/onepixel.gif' width='40' height='1' border='0'><a href='buildinginfo.phtml?userid=echap&contentid=bld636f75727479617264206279206d617272696f7474'><span class='ExchangeBlue'>View Full Building Details</span></a><img src='../../images/global/onepixel.gif' width='40' height='1' border='0'>
+					<a href="javascript:Download('echap','bld636f75727479617264206279206d617272696f7474','bld','resultslist.phtml?rangelow=1&rangehigh=10&rangedelta=10&formsearch=true&formsearch=true&f18=echap&repostquery=findabuilding')"><span class='ExchangeBlue'>Download Now! (106 kb)</span></a></td>
+				</tr>
+				<tr>
+					<td colspan='2'><img src='../../images/global/onepixel.gif' width='1' height='10' border='0'></td>
+				</tr>
+			</table></td>
+	</tr><!-- End Building Result -->
+									<tr><!-- spacer row -->
+									<td colspan="3"><img src="../../images/global/onepixel.gif" width="1" height="20" border="0"></td>
+								</tr>
+								<tr>
+									<td width="600" colspan="3">
+<center><span class="GlobalText">									
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr valign="top">
+<td width="20%"><span class="GlobalText"></span></td>
+<td width="60%" align="center"><span class="GlobalText">Page: <B>1</B> <a href='resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=echap'>2</a></a> <a href='resultslist.phtml?rangelow=21&rangehigh=30&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=echap'>3</a></a> </span></td>
+<td width="20%" align="right"><span class="GlobalText"><a href='resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=echap'><b>Next 10</a></b></a><a href='resultslist.phtml?rangelow=11&rangehigh=20&rangedelta=10&repostquery=findabuilding&formsearch=true&f18=echap'><img src='images/global/next.gif' width=6 height=12 hspace=5 border=0 align='absmiddle' alt=''></a></span></td>
+</tr>
+</table>
+</span><br>										
+										<a href='javascript:Search("findabuilding");' onmouseover='changeImages("searchBtn", "../images/local/searchroll.gif");' 
+													onmouseout='changeImages("searchBtn", "../images/local/searchoff.gif");'><img src="../images/local/searchoff.gif" width=166 height=45 border=0 alt="" name="searchBtn" vspace=15></a></center></td>
+								</tr>
+							</table><!-- end content sub table --></td>
+					</tr>
+				</table><!-- end content layout table --></td>
+		</tr>
+	</table><!-- end master table -->
+	<SCRIPT language="Javascript">
+		writeCopyright("privacy", 1);
+	</SCRIPT>
+
+	
+		
+</BODY>
+</HTML>
