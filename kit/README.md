@@ -171,7 +171,7 @@ The output goes into `sites/<site>/public`. The build does these steps. When a s
 | 7 | `crosslinks` | Changes links to original hosts into links to our live sites. |
 | 7b | `placeholders` | Shows a box with the alt text for each image that was not archived. Only when `[placeholders] enabled = true`. |
 | 7c | `unlink` | On the pages in the `[unlink] prefixes` folders, a link to an address that the site does not have is not a link any more. The text stays. |
-| 8 | `banner` | Adds the archive notice to each page. |
+| 8 | `banner` | Adds the archive notice to each page. The notice pushes the page down; a small script also moves down the parts that have `position:absolute` and a top value. |
 | 8b | `frames` | Adds a thin archive notice row to each frame set. A page in a frame of our frame set hides its notice and its PAGE HISTORY bar. See [Frame sets](#frame-sets). |
 | 8c | `compat` | Adds the style sheets of `[[compat]]` to the pages that they select. |
 | 9 | `flash` | Adds the Ruffle Flash player to the pages that have Flash, and to the pages with a Flash detection script (for example `MM_FlashDispatch`). |
@@ -232,6 +232,7 @@ A large site can have too many versions for the 20,000-file limit of Cloudflare 
 
 - Each page shows only its latest real capture. There is no PAGE HISTORY bar and no `/history/` folder.
 - `make_versions` still writes all versions to `versions.json`, but it copies only the latest capture of each page into `captures/`. Add `--prune` to remove the other copies from `captures/`.
+- To show only the latest version in some folders, set `[versions] no_history` to their path prefixes, for example `["/exchange/", "/members/"]`. The pages in these folders show only their latest real capture. The other pages keep their PAGE HISTORY. Do not use `[versions] exclude` for this: a page in an `exclude` folder is not a page of the site.
 - To keep the older versions in the repo, pack them. The tool reads them from the raw store:
 
   ```bash
@@ -359,6 +360,13 @@ When the captures of the second host are in a different folder of the raw store 
 ```toml
 [download]
 more_stores = ["game-forums"]
+```
+
+A second site can continue the download of a first site, for example the second phase of a large site on a second host. Then both sites use one raw store folder. Put the folder of the first site in `[download] store`. All tools then read and write that folder, and the download tool does not download a capture again when the first site has it:
+
+```toml
+[download]
+store = "game"      # default: the site ID
 ```
 
 A second host can also stay at the root, when its pages were in a folder that the first site does not use. Do not put the host in `host_prefix`. Put its folder in `[download] scope`. The kit then knows that the pages in that folder are from the second host:
@@ -498,6 +506,8 @@ Old download pages often link to files on a different host, for example `downloa
 - Only entries with `live = true` are used. Set `live = true` only after the site is deployed and answers correctly.
 - A site can link to one of our hosts before it is live. Put the host in `[crosslinks] live` in `site.toml`, for example `live = ["zootycoon2.pilzbros.com"]`. Use this only for a sister site that is on its way.
 - When a live entry is a folder of this site's own original host (for example `microsoft.com/games/zootycoon/zoo2/` in the Zoo Tycoon site), the build also writes `_redirects` rules for that folder. Then a link that the build cannot change, for example a link in a Flash movie, also goes to the other site.
+- One original site can be on two of our sites, when it has more files than one site can have. Then one folder can have pages of both sites, for example `/ex/results/` on one site and `/ex/results/r.php` on the other. Give each part its own entry with a `path_prefix`, also the parts of this site. Put the other site in `[crosslinks] live` of each site. A `_redirects` rule is not possible for a folder that this site also serves. Thus `404.html` gets a small script: an address of the other site's part opens on the other site. The entries to this site's own host stop the script, also when they are not live, so that the two sites do not send an address to each other.
+- When the pages of one site use files (for example player images) that are on the other site, put the other site in `[crosslinks] files_on`. The `requisites` tool then does not index these files. The build changes a link with no host (`/userdata/a.jpg`) to a file that this site does not have into a link to the other site, when the link map sends that address to it. With `linkmap.d/<host>.paths` (`bash kit/wsk crosslinks <site> --export-paths` on the other site), only the files that the other site has get the new link. The other images show as placeholders.
 - A link goes to the same path on our host. When we do not have that page, the link goes to the home page of our host.
 - When two entries have the same host, the entry with the longer `path_prefix` is used. For example, `simcity.ea.com` with `path_prefix = "/us/"` goes to the SimCity 3000 Unlimited site, and all other paths of `simcity.ea.com` go to the SimCity 4 site. The `localize` step uses the same rule.
 - `to_prefix` puts the path in a folder of our host, for an original site that is in a folder (see [More than one original site on one host](#more-than-one-original-site-on-one-host)).
@@ -529,7 +539,7 @@ Each site has its settings in `sites/<site>/site.toml`. The template from `new_s
 | `[charset]` | The charset of pages that declare none: `default` (Windows-1252), and `prefixes` for folders, for example `{ "/korea/" = "cp949" }`. A page that declares a charset is read with it. |
 | `[checks]` | File limit and extra issue-name patterns. |
 | `[gaps]` | Path parts of server programs, for the `gaps` tool. |
-| `[download]` | Hosts and paths to download, and patterns to skip. `more_stores`: other raw store folders of the site. |
+| `[download]` | Hosts and paths to download, and patterns to skip. `more_stores`: other raw store folders of the site. `store`: the raw store folder of the site (default: the site ID). |
 | `[substitute]` | Sister hosts with the same paths, whose files can fill gaps. |
 
 ## Keep the kit copy up to date

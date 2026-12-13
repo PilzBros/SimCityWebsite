@@ -50,7 +50,9 @@ Pages:
     alias_patterns then applies to the result. When a value is missing, the
     capture stays at its own path. An address belongs to the page of its
     latest capture that has a key;
-  - [versions] exclude lists path prefixes that get no history (forums);
+  - [versions] exclude lists path prefixes that are not pages (forums, which
+    use content_keys); [versions] no_history lists path prefixes of pages that
+    show only their latest capture (captures/ gets only that capture);
   - addresses with a query string get no history. When all the parameters of
     the query are in [versions] query_pages (for example ["languageCode"]),
     the address is a page with history. Its path is the query file of the
@@ -69,6 +71,7 @@ import shutil
 import urllib.parse
 
 from wsk import cdx, config, sitepaths, store
+from wsk.versions import history_on
 
 DEFAULT_NOT_REAL_TITLES = [
     "404 not found", "page not found", "file not found", "403 forbidden",
@@ -153,6 +156,16 @@ def is_real(site, data, ts, vol, allow_short=False, path=None):
     return True, text
 
 
+def shown_index(cfg, page, versions):
+    """The index of the version that the page shows: the [versions] show
+    capture of the page, else the latest one."""
+    ts = (cfg.get("show") or {}).get(page)
+    for n, v in enumerate(versions):
+        if ts and v["ts"] == ts:
+            return n
+    return len(versions) - 1
+
+
 def main():
     ap = argparse.ArgumentParser(description="Make versions.json and captures/ from the raw store.")
     ap.add_argument("site")
@@ -162,7 +175,7 @@ def main():
                          "(for example after a change of [download] exclude)")
     args = ap.parse_args()
     site = config.Site(config.site_dir(args.site))
-    sdir = os.path.join(store.root(args.store), site.id)
+    sdir = os.path.join(store.root(args.store), site.store_name)
     cfg = site["versions"]
     vol = [re.compile(v) for v in cfg["volatile"]]
     aliases = cfg.get("aliases", {})
@@ -295,7 +308,6 @@ def main():
                 all_counts[g] = all_counts.get(g, 0) + 1
 
     cap_root = site.path("captures")
-    history = bool(site["versions"].get("history", True))
     index, n_copied = [], 0
     n_short = 0
     for key in sorted(groups):
@@ -336,11 +348,14 @@ def main():
             continue
         s = slug(key)
         entries = []
+        keep = shown_index(cfg, key, versions)
         for n, v in enumerate(versions):
             dest = os.path.join(cap_root, v["capture"])
-            # With [versions] history = false, captures/ has only the latest
-            # capture of each page. The archive_versions tool packs the others.
-            if (history or n == len(versions) - 1) and not os.path.isfile(dest):
+            # With [versions] history = false, captures/ has only the capture
+            # that the page shows: the [versions] show capture, else the latest
+            # one. The same for a page in a [versions] no_history folder.
+            # The archive_versions tool packs the others.
+            if (history_on(site, key) or n == keep) and not os.path.isfile(dest):
                 os.makedirs(os.path.dirname(dest), exist_ok=True)
                 shutil.copyfile(v["src"], dest)
                 n_copied += 1
@@ -370,7 +385,8 @@ def main():
         print("  not real: %5d  %s" % (rejected[why], why))
     if args.prune:
         used = {os.path.normpath(os.path.join(cap_root, v["capture"]))
-                for p in index for v in (p["versions"] if history else p["versions"][-1:])}
+                for p in index for v in (p["versions"] if history_on(site, p["page"]) else
+                                         [p["versions"][shown_index(cfg, p["page"], p["versions"])]])}
         removed = 0
         for root, _dirs, files in os.walk(cap_root, topdown=False):
             for name in files:

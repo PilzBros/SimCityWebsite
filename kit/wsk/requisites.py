@@ -36,7 +36,7 @@ import sys
 import time
 import urllib.parse
 
-from wsk import cdx, config, lanes, sitepaths, store
+from wsk import cdx, config, crosslinks, lanes, sitepaths, store
 from wsk.versions import shown
 
 ASSET_RE = re.compile(
@@ -59,8 +59,11 @@ def asset_refs(data, rx=ASSET_RE):
 def find(site, external=None):
     """{lowercase key: original URL} of the files outside scope that pages use,
     or (with external hosts) of the files on those hosts that pages link to or
-    show (images, Flash files)."""
+    show (images, Flash files). A file at an address that the link map sends
+    to a host in [crosslinks] files_on is not a requisite: that sister site
+    has it, and the crosslinks step links to it there."""
     external = {sitepaths.norm_host(h) for h in (external or [])}
+    sisters = [] if external else crosslinks.files_on_entries(site, crosslinks.load_map())
     sp = sitepaths.SitePaths(site)
     sources = []
     vpath = site.path("versions")
@@ -98,6 +101,8 @@ def find(site, external=None):
                 continue
             if (p.path or "/").lower().endswith(PAGE_SUFFIX) or p.query:
                 continue
+            if sisters and crosslinks.sister_host(site, sisters, p.hostname, p.path):
+                continue
             host = sitepaths.norm_host(p.hostname)
             key = host + (p.path or "/").lower()
             found.setdefault(key, "%s/%s" % (host, (p.path or "/").lstrip("/")))
@@ -124,7 +129,7 @@ def main():
         return
     if not found:
         return
-    sdir = store.site_root(store.root(args.store), site.id)
+    sdir = store.site_root(store.root(args.store), site.store_name)
     names = lanes.lane_names() if args.skip_test else lanes.test_lanes()
     if not names:
         sys.exit("requisites: no lane works.")
