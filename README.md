@@ -12,9 +12,13 @@ Each site is in its own folder in `sites/`. Each site has its own Cloudflare Pag
 | --- | --- | --- | --- | --- |
 | SimCity 3000 | `sites/simcity3000/` | `simcity3000.pilzbros.com` | `simcity.com`, `simcity3000.com` | December 1998 to 2000 |
 | SimCity 3000 Unlimited | `sites/simcity3000unlimited/` | `simcity3000unlimited.pilzbros.com` | `simcity.com`, `simcity3000unlimited.com`, `simcity.ea.com`, `simcity3000unlimited.ea.com` | August 2000 to 2004 |
+| SimCity 3000 Unlimited SimExchange | `sites/simexchange/` | `simexchange.pilzbros.com` | `simcity.com`, `simcity3000unlimited.com`, `simcity.ea.com`, `simcity3000unlimited.ea.com` | August 2000 to 2004 (the OBE, MySimPage and the exchange to 2011) |
+| SimCity 3000 Unlimited SimExchange search of 2001 | `sites/simexchange2001/` | `simexchange2001.pilzbros.com` | `simcity.com`, `simcity.ea.com`, `simcity3000unlimited.ea.com` | August 2000 to 2004 (captures of 2000 and 2001) |
 | SimCity 4 and SimCity 4 Rush Hour | `sites/simcity4/` | `simcity4.pilzbros.com` | `simcity.ea.com` | May 2002 to June 2007 |
 | SimCity Societies | `sites/simcitysocieties/` | `simcitysocieties.pilzbros.com` | `simcitysocieties.ea.com` | December 2007 to 2011 |
 | SimCity hub, SimCity Classic and SimCity 2000 | `sites/hub/` | `simcity.pilzbros.com` | `maxis.com/games/simcity/`, `maxis.com/games/simcity2000/` | 1997 to 2000 |
+
+The SimExchange of SimCity 3000 Unlimited (the player exchange of cities, buildings and scenarios, the Online Building Exchange and MySimPage) has more files than one Cloudflare Pages site can have. Thus it is on two sites. `simexchange2001.pilzbros.com` has the search results of 2001 (`/us/simexchange/results/`). `simexchange.pilzbros.com` has all other SimExchange pages and the player files (`/userdata/`). The links of each site go directly to the site that has the page or the file. An old address on the wrong site opens on the other site. The guide and the official downloads are on `simcity3000unlimited.pilzbros.com`.
 
 The hub site at `simcity.pilzbros.com` links to all SimCity sites in this table. It also has the SimCity Classic, SimCity 2000 and SCURK pages of the Maxis website. In `/forums/`, it has the Maxis Forum of 1996 and the message indexes of the Maxis bulletin boards of 1998 to 2000. We wrote the hub page for this archive. It is not an original page.
 
